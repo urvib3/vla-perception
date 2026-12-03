@@ -35,3 +35,7 @@
   page -> site/interface.html. KEEP progress.json current with every piece of work; ADD new results to results.json (never
   overwrite; dated inventory copies). Inventory found: Exp 16 control/editflow evals never produced success rates (empty seed
   list); Exp 19 per-arm results (verified counts) had no write-up.
+- 2026-12-02 21:40: user: the masking sweep is inference-only, so also use the base π0.5 RoboTwin ckpt (all 50 tasks).
+  ws_mask_eval_job.sh now takes env WS_POLICY=exp16 (default) | base; output mask_eval/<TAG>/<POLICY>/<SPLIT>/...
+  Timing test (2 seeds, click_bell, raw/tint/hide_distractors, rand): 7327224 base, 7327225 exp16.
+- NEXT: read times per episode; propose the full sweep (policies x techniques x 10 tasks x 50 seeds) with its GPU-hours.
