@@ -16,3 +16,5 @@
   - Preview rerun submitted: job 7320527 (4 tasks, seed 300000, rand) -> /scratch2/ubhuwani/tmp/ws_preview/<task>_300000_rand_v2/
     (WS_PREVIEW_TAG makes preview dirs versioned; the first preview is kept).
 - NEXT: show the user the v2 preview images (check hide_distractors now hides clutter); then the 2-seed timing test.
+- 2026-12-02 (later): user asked for a clear perception test and one policy per scene type (randomized, cluttered), trained
+  like the clean exp16 control. Proposal written in docs/PLAN.md; awaiting the user's OK before collecting demos.

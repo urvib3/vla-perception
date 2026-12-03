@@ -15,6 +15,15 @@ Order:
    - validate with injected faults (wrong target tint, shifted goal dot), which must come out labelled perception.
 3. **Later:** real perception (SAM 3) in place of oracle masks; human one-entry edits.
 
+
+## Proposal (2026-12-02, user): one policy per scene type, trained the same way (needs the user's OK)
+- Already have: **clean** = exp16_mt_control @5000 (50 tasks x 50 clean demos, LR 5e-6 cosine, batch 16, EMA 0.99).
+- Add: **randomized** (task config demo_randomized: random background, lights, table height) and **cluttered** (ws_clutter:
+  clutter on, clean look otherwise). Same 50 tasks x 50 demos, same seeds-style collection as exp16, same recipe, 5000 steps.
+- Cost per split: collection ~27 min/task on 1 GPU (exp16) = ~22 GPU-h; conversion to LeRobot; training 2 GPUs, <=16 h.
+- Why: a policy trained on the scene type separates "never saw this kind of scene" from a real perception failure, so the
+  perception test is clean. Eval each policy on its own split (and cross-split), paired seeds 300000+.
+
 ---
 
 # World state as VLA input: prelim plan (2026-11-30)
