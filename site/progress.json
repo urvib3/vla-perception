@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T22:50:00-08:00",
- "now": "Main test now: clean-trained π0.5 (exp16 + base) evaluated on randomized scenes with each image edit — inference only. Timing test queued; per-scene training on hold.",
+ "updated": "2026-12-02T23:00:00-08:00",
+ "now": "Only π0.5 RoboTwin (official ckpt) on the randomized split × 10 image edits. Timing test 7327224 queued.",
  "story": "Diagnose → fix. A live world state, shared by human and machine, tells for each failure whether the frozen π0.5 SAW wrong (perception) or ACTED wrong (control), then fixes the perception failures by editing what the VLA sees.",
  "sections": [
   {
@@ -53,13 +53,13 @@
      "date": "2026-12-02"
     },
     {
-     "text": "2-seed timing test: base π0.5 RoboTwin and exp16 policies (click_bell; raw, tint, hide_distractors)",
+     "text": "2-seed timing test: π0.5 RoboTwin (click_bell; raw, tint, hide_distractors)",
      "state": "doing",
      "date": "2026-12-02",
-     "note": "jobs 7327224 (base), 7327225 (exp16)"
+     "note": "job 7327224"
     },
     {
-     "text": "Full sweep (needs user OK), then export the viewer",
+     "text": "Full sweep, π0.5 RoboTwin only: 10 tasks × 10 edits × 50 seeds, randomized (needs user OK)",
      "state": "todo"
     }
    ]
@@ -189,6 +189,10 @@
   {
    "t": "2026-12-02 22:50",
    "text": "User: train on clean, test on randomized first (inference only). Per-scene training on hold; no published matched clean/randomized checkpoint pair exists."
+  },
+  {
+   "t": "2026-12-02 23:00",
+   "text": "User: run ONLY π0.5 RoboTwin for now (no exp16, no general π0.5 base, no training)."
   }
  ]
 }

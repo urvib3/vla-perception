@@ -46,3 +46,5 @@
   each image edit (inference only, "transferability"). Per-scene-type training ON HOLD (demo collection left running unless
   the user cancels). Searched: no published matched clean-only vs randomized pi0.5 checkpoint pair exists.
 - NEXT: timing test 7327224/5 -> propose full sweep size + GPU-h to the user.
+- 2026-12-02 23:00: user: ONLY pi0.5 RoboTwin (official ckpt, WS_POLICY=base) for now. Nothing else: no exp16 evals, no
+  general pi0.5 base, no training. Asked the user to scancel 7327225 (exp16 timing) and, if wanted, the collection jobs.
