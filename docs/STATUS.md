@@ -58,3 +58,11 @@
 - Pooled (click_bell, hanging_mug, place_mouse_pad; n=130): raw 15%, plain_bg 26%, dim 17%, goal_dot 15%, grasp_dot 15%,
   hide_done 13%, hide_distractors 12%, tint 11%, outline_labels 8%, box 8%.
 - NEXT: unchanged — full table + McNemar vs raw when done (aggregate inside a job); add to results.json.
+
+## 2026-12-03 15:00 — exact n=50
+- n was 42–45, not 50: seeds 300000–300049 the RoboTwin expert cannot solve on randomized scenes are skipped (client.log "skip unstable").
+- Added EXP3_TARGET to execution_horizon/exp3_run.py (backup exp3_run_pre_target_backup.py; default off) and WS_SEED_START/WS_POOL
+  to ws_mask_eval_job.sh: draw seeds from WS_SEED_START until n episodes exist (resumes from episodes.jsonl).
+- Top-up submitted for click_bell, hanging_mug, place_mouse_pad × 10 methods (WS_SEED_START=300050), ids in
+  mask_eval/sweep_v1_topup_jobs.tsv. NEXT: same top-up for the other 7 tasks once their sweep jobs finish (no scancel allowed).
+- Dashboard: Results tab shows only the sweep + related results; everything else in the Archive tab.

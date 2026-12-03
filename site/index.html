@@ -76,14 +76,22 @@ ul.plain{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px}
 <div class="wrap">
 <header>
   <div><h1>VLA Perception</h1><div class="sub" id="upd">loading…</div></div>
-  <nav><button class="on" data-p="res">Results</button><button data-p="todo">To-do</button></nav>
+  <nav><button class="on" data-p="res">Results</button><button data-p="todo">To-do</button><button data-p="arc">Archive</button></nav>
 </header>
 
 <section id="res">
   <div class="card" id="sweep"></div>
   <div class="card">
-    <h2>All experiments</h2>
-    <p class="lead">One row per result, including unused and failed ones. Click a row for the full table.</p>
+    <h2>Related results</h2>
+    <p class="lead">Past results relevant to the current experiment. Click a row for the full table.</p>
+    <div class="scroll"><table class="all"><thead><tr><th>Experiment</th><th>Key result</th><th>Status</th><th>Date</th></tr></thead><tbody id="rel"></tbody></table></div>
+  </div>
+</section>
+
+<section id="arc" class="hide">
+  <div class="card">
+    <h2>Archive: all other experiments</h2>
+    <p class="lead">Everything else we have run, including unused and failed results. Click a row for the full table.</p>
     <div class="tools">
       <input id="q" placeholder="Search (task, policy, experiment)…">
       <select id="st"><option value="">All statuses</option><option>final</option><option>partial</option><option>smoke</option><option>abandoned</option><option>unknown</option></select>
@@ -103,7 +111,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const bust="?v="+Date.now();
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
-  ["res","todo"].forEach(id=>document.getElementById(id).classList.toggle("hide",id!==b.dataset.p));
+  ["res","todo","arc"].forEach(id=>document.getElementById(id).classList.toggle("hide",id!==b.dataset.p));
 });
 const pct=(k,n)=>Math.round(100*k/n);
 const short=t=>t.replace(/_/g," ");
@@ -147,10 +155,11 @@ Promise.all([fetch("results.json"+bust).then(r=>r.json()),fetch("progress.json"+
   document.getElementById("upd").textContent="Updated "+new Date(P.updated).toLocaleString([],{dateStyle:"medium",timeStyle:"short"})+" · "+P.now;
   const all=R.entries, feat=all.find(e=>e.matrix);
   if(feat) document.getElementById("sweep").innerHTML=sweepCard(feat,P); else document.getElementById("sweep").remove();
-  const tb=document.getElementById("rows"), q=document.getElementById("q"), st=document.getElementById("st");
-  function draw(){
-    const s=q.value.toLowerCase(), f=st.value; let h="";
+  const q=document.getElementById("q"), st=document.getElementById("st");
+  function fill(tb,keep){
+    const s=keep.search?q.value.toLowerCase():"", f=keep.search?st.value:""; let h="";
     all.forEach((e,i)=>{
+      if(e===feat||!!e.relevant!==keep.rel)return;
       if(f&&e.status!==f)return;
       if(s&&!JSON.stringify(e).toLowerCase().includes(s))return;
       h+=`<tr class="row" data-i="${i}"><td class="exp" title="${esc(e.experiment)}">${esc(e.experiment)}</td><td>${esc(e.headline)}</td><td><span class="pill ${esc(e.status)}">${esc(e.status)}</span></td><td class="num">${esc(e.date)}</td></tr>`;
@@ -164,6 +173,8 @@ Promise.all([fetch("results.json"+bust).then(r=>r.json()),fetch("progress.json"+
       tr.after(x);
     });
   }
+  const draw=()=>fill(document.getElementById("rows"),{rel:false,search:true});
+  fill(document.getElementById("rel"),{rel:true,search:false});
   q.oninput=draw; st.onchange=draw; draw();
   const order={doing:0,todo:1,hold:2,done:3};
   document.getElementById("tlist").innerHTML=[...P.todo].sort((a,b)=>order[a.state]-order[b.state]).map(t=>

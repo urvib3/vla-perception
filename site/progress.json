@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T14:00:00-08:00",
+ "updated": "2026-12-03T15:00:00-08:00",
  "now": "Measuring success rate of π0.5 RoboTwin on randomized scenes with 10 perception methods.",
  "running": {
   "what": "π0.5 RoboTwin (official checkpoint, no training) · randomized scenes · 10 perception methods × 10 hardest tasks × 50 seeds",
@@ -8,7 +8,7 @@
   "details": [
    "One SLURM job per task × method (~5–8 run at once).",
    "Same seeds for every method, so methods are compared on identical scenes (paired test vs raw).",
-   "Some seeds fail RoboTwin's start-up check, so each task has ~42–45 scored episodes.",
+   "Seeds the RoboTwin expert cannot solve on a randomized scene are skipped; a top-up pass (seeds 300050+) brings every task × method to exactly n=50. Top-up jobs in mask_eval/sweep_v1_topup_jobs.tsv.",
    "Output: mask_eval/sweep_v1/base/rand/&lt;method&gt;/&lt;task&gt;/episodes.jsonl; job ids in mask_eval/sweep_v1_jobs.tsv."
   ]
  },
@@ -17,6 +17,11 @@
    "text": "Success rate of π0.5 RoboTwin × 10 perception methods (randomized)",
    "state": "doing",
    "note": "30/100 jobs"
+  },
+  {
+   "text": "Top up every task × method to exactly 50 seeds",
+   "state": "doing",
+   "note": "30 jobs for the 3 finished tasks"
   },
   {
    "text": "Final table + significance vs raw (McNemar)",
@@ -116,6 +121,10 @@
   {
    "t": "2026-12-03 14:00",
    "text": "Dashboard simplified: results tables first, one short to-do."
+  },
+  {
+   "t": "2026-12-03 15:00",
+   "text": "n was <50 (expert-unsolvable seeds skipped). Added exact-n mode; top-up jobs submitted for 3 finished tasks. Old experiments moved to Archive tab."
   }
  ]
 }

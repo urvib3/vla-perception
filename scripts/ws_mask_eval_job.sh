@@ -29,7 +29,11 @@ ORIG=RoboTwin-lerobot_v30-aloha_agilex-joint-0
 module purge; module load gcc/13.3.0; module load cuda/12.4.0 2>/dev/null || true
 export TMPDIR=/scratch2/ubhuwani/tmp; mkdir -p $TMPDIR
 [ $POL = base ] || [ -d $CKPT/$STEP ] || { echo "missing checkpoint $CKPT/$STEP"; exit 1; }
-SEEDS=$(python3 -c "import json;print(','.join(str(s) for s in json.load(open('$EXP16/eval_seeds.json'))['$TASK'][:$NS]))")
+if [ -n "$WS_SEED_START" ]; then  # top-up / exact-n mode: draw seeds from WS_SEED_START on until NS episodes have run
+  SEEDS=$(seq -s, $WS_SEED_START $((WS_SEED_START + ${WS_POOL:-300} - 1))); export EXP3_TARGET=$NS
+else
+  SEEDS=$(python3 -c "import json;print(','.join(str(s) for s in json.load(open('$EXP16/eval_seeds.json'))['$TASK'][:$NS]))")
+fi
 FUNC=$(case $TASK in hanging_mug) echo mug,rack;; put_object_cabinet) echo cabinet;; *) echo "";; esac)
 PORT=$((20000 + RANDOM % 20000))
 SLOG=$BASE/server_logs; mkdir -p $SLOG
