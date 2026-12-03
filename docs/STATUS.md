@@ -25,3 +25,8 @@
   Test jobs on adjust_bottle: 7325186 (randomized), 7325187 (clutter); ids in world_state/demos/collect_jobs.tsv.
 - NEXT: when the test jobs save demos, submit the other 49 tasks x 2 configs; then convert to LeRobot and train
   (same recipe as exp16_mt_control; show the train sbatch first). In parallel: the 2-seed masking timing test.
+- 2026-12-02 ~20:00: test collection OK (50 seeds in ~14 min each, saving). Submitted the other 49 tasks x 2 configs
+  (98 jobs, one command); all 100 job ids in world_state/demos/collect_jobs.tsv.
+  Permission note: CARC managed settings ignore project/user allow rules; batch submissions to keep prompts to one.
+- NEXT: when collection finishes, check 50 hdf5 per task/config; write the LeRobot convert + train jobs (copy exp16's) and
+  show the train sbatch to the user.
