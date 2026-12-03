@@ -30,3 +30,8 @@
   Permission note: CARC managed settings ignore project/user allow rules; batch submissions to keep prompts to one.
 - NEXT: when collection finishes, check 50 hdf5 per task/config; write the LeRobot convert + train jobs (copy exp16's) and
   show the train sbatch to the user.
+- 2026-12-02 21:15: GitHub Pages dashboard: site/index.html (progress from site/progress.json, all results from
+  site/results.json; dated copy results/inventory_2026-12-02.json; deployed by .github/workflows/pages.yml). Old interface
+  page -> site/interface.html. KEEP progress.json current with every piece of work; ADD new results to results.json (never
+  overwrite; dated inventory copies). Inventory found: Exp 16 control/editflow evals never produced success rates (empty seed
+  list); Exp 19 per-arm results (verified counts) had no write-up.

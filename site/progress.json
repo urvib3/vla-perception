@@ -1,0 +1,172 @@
+{
+ "updated": "2026-12-02T21:15:00-08:00",
+ "now": "Collecting randomized + cluttered demos (100 jobs) for one π0.5 policy per scene type. Dashboard + results archive live.",
+ "story": "Diagnose → fix. A live world state, shared by human and machine, tells for each failure whether the frozen π0.5 SAW wrong (perception) or ACTED wrong (control), then fixes the perception failures by editing what the VLA sees.",
+ "sections": [
+  {
+   "title": "Tracking: this dashboard + results archive",
+   "items": [
+    {
+     "text": "Progress dashboard (this page), updated with every piece of work",
+     "state": "done",
+     "date": "2026-12-02"
+    },
+    {
+     "text": "Archive of all past results: 56 entries (Exp 1–19, execution horizon, robomimic)",
+     "state": "done",
+     "date": "2026-12-02"
+    },
+    {
+     "text": "Exp 16 success rates: never measured (all track evals crashed on an empty seed list) — rerun?",
+     "state": "todo",
+     "note": "needs user OK"
+    }
+   ]
+  },
+  {
+   "title": "Masking sweep: which image edit helps a frozen π0.5 most?",
+   "items": [
+    {
+     "text": "Harness: edits + live state, eval client, recorder, viewer, McNemar aggregate",
+     "state": "done",
+     "date": "2026-12-01"
+    },
+    {
+     "text": "Pick setting: randomized split (clean = reference); 10 techniques × 10 hardest tasks × 50 seeds",
+     "state": "done",
+     "date": "2026-12-02"
+    },
+    {
+     "text": "Fix hide_distractors (RoboTwin empties cluttered_objs)",
+     "state": "done",
+     "date": "2026-12-02"
+    },
+    {
+     "text": "Preview v2 checked: clutter hidden; shadows of hidden objects remain",
+     "state": "done",
+     "date": "2026-12-02",
+     "note": "job 7320527"
+    },
+    {
+     "text": "2-seed policy test to time episodes",
+     "state": "todo"
+    },
+    {
+     "text": "Full sweep (needs user OK), then export the viewer",
+     "state": "todo"
+    }
+   ]
+  },
+  {
+   "title": "One π0.5 policy per scene type (clean / randomized / cluttered)",
+   "items": [
+    {
+     "text": "Clean policy: exp16_mt_control @5000 (50 tasks × 50 clean demos)",
+     "state": "done"
+    },
+    {
+     "text": "Collection configs + job (same as clean except the scene)",
+     "state": "done",
+     "date": "2026-12-02"
+    },
+    {
+     "text": "Test collection on adjust_bottle (both scene types)",
+     "state": "done",
+     "date": "2026-12-02",
+     "note": "jobs 7325186, 7325187"
+    },
+    {
+     "text": "Collect 50 tasks × 50 demos × {randomized, cluttered}",
+     "state": "doing",
+     "date": "2026-12-02",
+     "note": "100 jobs; ids in world_state/demos/collect_jobs.tsv"
+    },
+    {
+     "text": "Check demos, convert to LeRobot",
+     "state": "todo"
+    },
+    {
+     "text": "Train both policies, same recipe as clean, 5000 steps (show sbatch first)",
+     "state": "todo"
+    },
+    {
+     "text": "Eval each policy on its own split and across splits, paired seeds 300000+",
+     "state": "todo"
+    }
+   ]
+  },
+  {
+   "title": "Failure attribution: saw wrong vs acted wrong",
+   "items": [
+    {
+     "text": "Design written (docs/PLAN.md): rewind ~2 s before failure, rerun 5× raw vs edits vs perfect hiding",
+     "state": "done",
+     "date": "2026-12-02"
+    },
+    {
+     "text": "User OK on the design",
+     "state": "todo"
+    },
+    {
+     "text": "Feasibility: SAPIEN full-state save/restore mid-episode",
+     "state": "todo"
+    },
+    {
+     "text": "Validate with injected faults (wrong tint, shifted goal dot)",
+     "state": "todo"
+    }
+   ]
+  },
+  {
+   "title": "Later",
+   "items": [
+    {
+     "text": "Real perception (SAM 3) instead of oracle masks",
+     "state": "todo"
+    },
+    {
+     "text": "Human one-entry edits through the interface",
+     "state": "todo"
+    },
+    {
+     "text": "State-as-text arm S (train ws_mt_state) — on hold",
+     "state": "todo"
+    }
+   ]
+  }
+ ],
+ "log": [
+  {
+   "t": "2026-12-01",
+   "text": "Masking harness built."
+  },
+  {
+   "t": "2026-12-02 18:19",
+   "text": "Preview 1 (job 7319627): hide_distractors hid nothing → fixed in ws_live.Scene."
+  },
+  {
+   "t": "2026-12-02 19:24",
+   "text": "Preview v2 (job 7320527) OK: clutter hidden, shadows remain."
+  },
+  {
+   "t": "2026-12-02 19:30",
+   "text": "Perception is now the main paper (diagnose → fix). Plan in docs/PLAN.md."
+  },
+  {
+   "t": "2026-12-02 19:40",
+   "text": "User OK'd randomized + cluttered policies. Test collection jobs submitted."
+  },
+  {
+   "t": "2026-12-02 20:00",
+   "text": "Test collection OK (~14 min for 50 seeds). 98 more collection jobs submitted."
+  },
+  {
+   "t": "2026-12-02 20:30",
+   "text": "Started this dashboard + an archive of all past results."
+  },
+  {
+   "t": "2026-12-02 21:15",
+   "text": "Dashboard + results archive published (56 results). Found: Exp 19 fine-tune results had no write-up; Exp 16 evals all crashed."
+  }
+ ]
+}

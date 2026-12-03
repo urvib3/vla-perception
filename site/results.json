@@ -1,0 +1,4151 @@
+{
+ "generated": "2026-12-02",
+ "entries": [
+  {
+   "id": "eh-exp1-robotwin-requery-bakeoff-clean",
+   "experiment": "Exp 1 (execution horizon, Experiment A)",
+   "thread": "execution horizon",
+   "date": "2026-10-19",
+   "title": "When to re-query: fixed H vs adaptive triggers, 6 RoboTwin tasks",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint (RoboTwin-lerobot_v30-aloha_agilex-joint-0, step 29999)",
+   "setting": "RoboTwin 2.0 demo_clean, 6 tasks, n=50/cell, expert-checked seeds 100000+, chunk 50",
+   "status": "final",
+   "headline": "6-task mean: gripper 78.0%, PACE 77.0%, fixed 25 74.7%, unc p75 72.7%; best adaptive per task (oracle) 86.0% vs best fixed per task 75.0%; click_bell gripper 100% vs fixed-25 32%",
+   "columns": [
+    "task",
+    "fixed 5",
+    "fixed 25",
+    "fixed 50",
+    "PACE",
+    "gripper",
+    "per-dim",
+    "jerk",
+    "unc p75",
+    "unc p50"
+   ],
+   "rows": [
+    [
+     "handover_mic",
+     "94 (54.5) [77.2]",
+     "98 (9.2) [97.7]",
+     "98 (4.9) [96.8]",
+     "100 (8.7) [99.4]",
+     "98 (9.2)",
+     "94 (64.8)",
+     "98 (31.0)",
+     "94 (7.6)",
+     "92 (21.0)"
+    ],
+    [
+     "click_bell",
+     "4 (77.4) [97.8]",
+     "32 (11.9) [49.2]",
+     "28 (6.4) [41.4]",
+     "54 (15.0) [91.4]",
+     "100 (3.0)",
+     "18 (87.4)",
+     "42 (40.1)",
+     "50 (20.9)",
+     "14 (85.6)"
+    ],
+    [
+     "stamp_seal",
+     "34 (66.0) [67.4]",
+     "60 (10.3) [34.2]",
+     "48 (5.7) [24.3]",
+     "66 (6.2) [47.8]",
+     "42 (10.2)",
+     "24 (93.8)",
+     "66 (36.2)",
+     "50 (9.5)",
+     "62 (18.5)"
+    ],
+    [
+     "stack_bowls_two",
+     "96 (73.3) [88.7]",
+     "94 (13.7) [88.4]",
+     "96 (6.9) [85.1]",
+     "90 (10.1) [95.6]",
+     "98 (13.1)",
+     "96 (83.5)",
+     "90 (54.1)",
+     "98 (10.1)",
+     "98 (21.4)"
+    ],
+    [
+     "stack_bowls_three",
+     "70 (143.0) [45.0]",
+     "84 (22.9) [61.0]",
+     "80 (12.3) [67.6]",
+     "82 (22.5) [79.8]",
+     "80 (23.0)",
+     "68 (169.6)",
+     "70 (98.2)",
+     "82 (16.5)",
+     "78 (46.7)"
+    ],
+    [
+     "handover_block",
+     "24 (141.6) [3.6]",
+     "80 (16.1) [33.2]",
+     "44 (11.7) [52.6]",
+     "70 (44.9) [53.1]",
+     "50 (19.6)",
+     "10 (193.8)",
+     "46 (85.3)",
+     "62 (16.4)",
+     "64 (29.3)"
+    ],
+    [
+     "MEAN success",
+     "53.7",
+     "74.7",
+     "65.7",
+     "77.0",
+     "78.0",
+     "51.7",
+     "68.7",
+     "72.7",
+     "68.0"
+    ],
+    [
+     "MEAN queries/ep",
+     "92.6",
+     "14.0",
+     "8.0",
+     "17.9",
+     "13.0",
+     "115.5",
+     "57.5",
+     "13.5",
+     "37.1"
+    ]
+   ],
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXPERIMENT1_RESULTS.md",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/RESULTS_SUMMARY.md",
+    "/scratch2/ubhuwani/robotwin/results_tables_2026-10-19.md",
+    "/scratch2/ubhuwani/robotwin/execution_horizon/tables_robotwin.md",
+    "/scratch2/ubhuwani/robotwin/execution_horizon/exp1_summary.json",
+    "/scratch2/ubhuwani/robotwin/exp1_results/run1/"
+   ],
+   "notes": "Cells = success % (avg queries/episode). [Brackets] = PACE paper Table B.3/Table 6 numbers (single-task π0.5 per task, 900 eps/cell) — different policy; PACE Step-0 replication judged to FAIL for that reason. Counts version (x/50) in tables_robotwin.md / RESULTS_SUMMARY: totals /300: fixed5 161, fixed25 224, fixed50 197, PACE 231, gripper 234, per-dim 155, jerk 206, unc p75 218, unc p50 204; best fixed per task 225, best adaptive per task 258. Unpaired seeds (expert check skips differ per run). ±7 pts per cell."
+  },
+  {
+   "id": "eh-exp1-handover-block-slide-cells",
+   "experiment": "Exp 1 (execution horizon, partner slide rows)",
+   "thread": "execution horizon",
+   "date": "2026-10-19",
+   "title": "handover_block: oracle phase-boundary vs first-phase-change vs random matched-rate re-query",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint",
+   "setting": "RoboTwin demo_clean, handover_block, n=50 per condition",
+   "status": "final",
+   "headline": "oracle phase-boundary 46% (12.8 q/ep) > first phase change 40% (12.1) > random matched rate (mean h=43.4) 36% (14.6); all lose to fixed H=25 (80%)",
+   "columns": [
+    "condition",
+    "successes",
+    "success %",
+    "queries/ep"
+   ],
+   "rows": [
+    [
+     "oracle phase-boundary",
+     "23/50",
+     "46",
+     "12.8"
+    ],
+    [
+     "first phase change only",
+     "20/50",
+     "40",
+     "12.1"
+    ],
+    [
+     "random times, matched rate (h=43.4)",
+     "18/50",
+     "36",
+     "14.6"
+    ]
+   ],
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXPERIMENT1_RESULTS.md",
+    "/scratch2/ubhuwani/robotwin/execution_horizon/tables_counts.md",
+    "/scratch2/ubhuwani/robotwin/exp2_results/slide_cells/"
+   ],
+   "notes": "Our definitions of the partner slide rows. Failures mostly stuck in reach/grasp (long chunks through grasp)."
+  },
+  {
+   "id": "eh-exp2-robotwin-handover-block-per-phase",
+   "experiment": "Exp 2 (execution horizon, Experiment B)",
+   "thread": "execution horizon",
+   "date": "2026-10-19",
+   "title": "Per-phase execution horizon sweep on handover_block (H in one phase, H=10 elsewhere)",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint",
+   "setting": "RoboTwin demo_clean, handover_block, 7 phases from sim-state detectors, n=50/cell",
+   "status": "final",
+   "headline": "H=25 in either grasp phase 44/50 (88%) vs baseline 31/50 (62%); H=5 in 2nd-arm grasp 12/50; stitched best-per-phase 37/50 (74%) does not beat uniform H=25 40/50 (80%)",
+   "columns": [
+    "phase",
+    "H=5",
+    "H=10 (baseline)",
+    "H=25",
+    "H=50"
+   ],
+   "rows": [
+    [
+     "reach+grasp",
+     "31/50 (64)",
+     "31/50 (47)",
+     "44/50 (24)",
+     "24/50 (22)"
+    ],
+    [
+     "lift",
+     "n/a",
+     "31/50 (47)",
+     "n/a",
+     "n/a"
+    ],
+    [
+     "carry to handover",
+     "28/50 (55)",
+     "31/50 (47)",
+     "40/50 (38)",
+     "37/50 (38)"
+    ],
+    [
+     "2nd-arm grasp",
+     "12/50 (92)",
+     "31/50 (47)",
+     "44/50 (30)",
+     "40/50 (35)"
+    ],
+    [
+     "1st-arm release",
+     "36/50 (46)",
+     "31/50 (47)",
+     "38/50 (38)",
+     "36/50 (40)"
+    ],
+    [
+     "carry to target",
+     "34/50 (76)",
+     "31/50 (47)",
+     "36/50 (37)",
+     "40/50 (33)"
+    ],
+    [
+     "place+open",
+     "39/50 (46)",
+     "31/50 (47)",
+     "33/50 (41)",
+     "37/50 (39)"
+    ],
+    [
+     "all (uniform)",
+     "12/50 (142)",
+     "31/50 (47)",
+     "40/50 (16)",
+     "22/50 (12)"
+    ],
+    [
+     "stitched 25/10/25/25/25/50/5",
+     "",
+     "37/50 (19)",
+     "",
+     ""
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/execution_horizon/tables_counts.md",
+    "/scratch2/ubhuwani/robotwin/results_tables_2026-10-19.md",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/RESULTS_SUMMARY.md",
+    "/scratch2/ubhuwani/robotwin/exp2_results/run1/"
+   ],
+   "notes": "Cells successes/50 (queries/ep). Baseline rerun on Endeavour 37/50 (74%) vs 31/50 (62%) on Discovery — within noise (exp2_results/endeavour_check)."
+  },
+  {
+   "id": "eh-exp2-robotwin-stack-bowls-two-per-phase",
+   "experiment": "Exp 2 (execution horizon, Experiment B)",
+   "thread": "execution horizon",
+   "date": "2026-10-19",
+   "title": "Per-phase execution horizon sweep on stack_bowls_two",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint",
+   "setting": "RoboTwin demo_clean, stack_bowls_two, 8 phases, n=50/cell",
+   "status": "final",
+   "headline": "At ceiling everywhere (45–50/50); baseline H=10 47/50; stitched best-per-phase 46/50",
+   "columns": [
+    "phase",
+    "H=5",
+    "H=10 (baseline)",
+    "H=25",
+    "H=50"
+   ],
+   "rows": [
+    [
+     "bowl1 reach+grasp",
+     "47/50 (43)",
+     "47/50 (33)",
+     "50/50 (25)",
+     "45/50 (28)"
+    ],
+    [
+     "bowl1 lift+carry",
+     "48/50 (38)",
+     "47/50 (33)",
+     "45/50 (33)",
+     "49/50 (26)"
+    ],
+    [
+     "bowl1 place+release",
+     "49/50 (33)",
+     "47/50 (33)",
+     "48/50 (31)",
+     "49/50 (27)"
+    ],
+    [
+     "bowl1 retreat",
+     "46/50 (36)",
+     "47/50 (33)",
+     "49/50 (30)",
+     "48/50 (28)"
+    ],
+    [
+     "bowl2 reach+grasp",
+     "49/50 (41)",
+     "47/50 (33)",
+     "50/50 (24)",
+     "48/50 (24)"
+    ],
+    [
+     "bowl2 lift+carry",
+     "47/50 (40)",
+     "47/50 (33)",
+     "49/50 (27)",
+     "46/50 (27)"
+    ],
+    [
+     "bowl2 place+release",
+     "49/50 (34)",
+     "47/50 (33)",
+     "48/50 (31)",
+     "47/50 (30)"
+    ],
+    [
+     "bowl2 retreat",
+     "n/a",
+     "47/50 (33)",
+     "n/a",
+     "n/a"
+    ],
+    [
+     "all (uniform)",
+     "48/50 (73)",
+     "47/50 (33)",
+     "47/50 (14)",
+     "48/50 (7)"
+    ],
+    [
+     "stitched 25/50/5/25/25/25/5/10",
+     "",
+     "46/50 (19)",
+     "",
+     ""
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/execution_horizon/tables_counts.md",
+    "/scratch2/ubhuwani/robotwin/exp2_results/run1/"
+   ],
+   "notes": "Cells successes/50 (queries/ep)."
+  },
+  {
+   "id": "eh-exp1-square-requery",
+   "experiment": "Exp 1 (execution horizon)",
+   "thread": "execution horizon (robomimic)",
+   "date": "2026-10-19",
+   "title": "Re-query trigger bakeoff on robomimic Square",
+   "policy": "robomimic Diffusion Policy square_ep150_seed1_pinned (DDIM 10, chunk 15)",
+   "setting": "robomimic Square, n=100/cell, baseline H=8",
+   "status": "final",
+   "headline": "unc p50 84% (104.7 q/ep) best; fixed 8 baseline 69%; best fixed H=1 80%; PACE 54%",
+   "columns": [
+    "method",
+    "success %",
+    "queries/ep",
+    "mean h"
+   ],
+   "rows": [
+    [
+     "fixed 1",
+     "80",
+     "",
+     1
+    ],
+    [
+     "fixed 4",
+     "79",
+     "",
+     4
+    ],
+    [
+     "fixed 8 (baseline)",
+     "69",
+     "30.8",
+     "8.0"
+    ],
+    [
+     "fixed 15",
+     "44",
+     "",
+     15
+    ],
+    [
+     "PACE",
+     "54",
+     "40.0",
+     "7.2"
+    ],
+    [
+     "gripper",
+     "60",
+     "21.6",
+     "12.7"
+    ],
+    [
+     "per-dim",
+     "73",
+     "68.9",
+     "3.4"
+    ],
+    [
+     "jerk",
+     "74",
+     "38.2",
+     "5.9"
+    ],
+    [
+     "unc p75",
+     "72",
+     "47.7",
+     "5.6"
+    ],
+    [
+     "unc p50",
+     "84",
+     "104.7",
+     "2.0"
+    ]
+   ],
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXPERIMENT1_RESULTS.md",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXECUTION_HORIZON_REPORT.md"
+   ],
+   "notes": "Fixed H≠8 rows come from Exp 2 all-phases row. Weak checkpoint (~69%)."
+  },
+  {
+   "id": "eh-exp1-toolhang-requery",
+   "experiment": "Exp 1 (execution horizon)",
+   "thread": "execution horizon (robomimic)",
+   "date": "2026-10-19",
+   "title": "Re-query trigger bakeoff on robomimic Tool Hang",
+   "policy": "robomimic Diffusion Policy toolhang_ep3614_cont_seed1_pinned",
+   "setting": "robomimic Tool Hang, n=100/cell, rollout horizon 700",
+   "status": "final",
+   "headline": "PACE 71% best (85.2 q/ep) vs best fixed H=4 66%; baseline H=8 noisy 51/53/63/63 across four runs",
+   "columns": [
+    "method",
+    "success %",
+    "queries/ep",
+    "mean h"
+   ],
+   "rows": [
+    [
+     "fixed 1",
+     "50",
+     "",
+     1
+    ],
+    [
+     "fixed 4",
+     "66",
+     "",
+     4
+    ],
+    [
+     "fixed 8 (baseline)",
+     "51",
+     "73.5",
+     "8.0"
+    ],
+    [
+     "fixed 15",
+     "49",
+     "",
+     15
+    ],
+    [
+     "PACE",
+     "71",
+     "85.2",
+     "6.5"
+    ],
+    [
+     "gripper",
+     "49",
+     "42.9",
+     "13.9"
+    ],
+    [
+     "per-dim",
+     "66",
+     "173.2",
+     "3.2"
+    ],
+    [
+     "jerk",
+     "54",
+     "98.4",
+     "5.9"
+    ],
+    [
+     "unc p75",
+     "52",
+     "90.1",
+     "7.6"
+    ],
+    [
+     "unc p50",
+     "60",
+     "174.1",
+     "3.9"
+    ]
+   ],
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXPERIMENT1_RESULTS.md",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXECUTION_HORIZON_REPORT.md"
+   ],
+   "notes": "Tool Hang demos replay open-loop at only 17%."
+  },
+  {
+   "id": "eh-exp2-square-per-phase",
+   "experiment": "Exp 2 (execution horizon)",
+   "thread": "execution horizon (robomimic)",
+   "date": "2026-10-19",
+   "title": "Per-phase execution horizon sweep on Square (H=8 elsewhere)",
+   "policy": "robomimic DP square_ep150_seed1_pinned",
+   "setting": "robomimic Square, 4 phases, n=100",
+   "status": "final",
+   "headline": "reach H=1 80% vs baseline 68%; stitched best-per-phase (1/4/15/1) 86% vs best uniform 80%",
+   "columns": [
+    "phase",
+    "H=1",
+    "H=4",
+    "H=8 (baseline)",
+    "H=15"
+   ],
+   "rows": [
+    [
+     "reach",
+     "80",
+     "73",
+     "68",
+     "48"
+    ],
+    [
+     "lift",
+     "69",
+     "69",
+     "68",
+     "68"
+    ],
+    [
+     "transport",
+     "68",
+     "67",
+     "68",
+     "69"
+    ],
+    [
+     "drop",
+     "70",
+     "68",
+     "68",
+     "67"
+    ],
+    [
+     "all phases",
+     "80",
+     "79",
+     "68",
+     "44"
+    ]
+   ],
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/RESULTS_SUMMARY.md",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXECUTION_HORIZON_REPORT.md"
+   ],
+   "notes": "Baseline rerun 69. An earlier version (EXECUTION_HORIZON_REPORT.2026-10-18.bak.md) has the same table; baseline cell was 64% and 68% across two runs."
+  },
+  {
+   "id": "eh-exp2-toolhang-per-phase",
+   "experiment": "Exp 2 (execution horizon)",
+   "thread": "execution horizon (robomimic)",
+   "date": "2026-10-19",
+   "title": "Per-phase execution horizon sweep on Tool Hang (8 learned-classifier phases)",
+   "policy": "robomimic DP toolhang_ep3614_cont_seed1_pinned",
+   "setting": "robomimic Tool Hang, n=100",
+   "status": "final",
+   "headline": "All within baseline noise (baseline 53/63/63, mean 60); stitched best-per-phase (4/4/15/1/1/4/15/4) 58%",
+   "columns": [
+    "phase",
+    "H=1",
+    "H=4",
+    "H=8 (baseline)",
+    "H=15"
+   ],
+   "rows": [
+    [
+     "0",
+     "52",
+     "60",
+     "60",
+     "49"
+    ],
+    [
+     "1",
+     "62",
+     "62",
+     "60",
+     "57"
+    ],
+    [
+     "2",
+     "58",
+     "61",
+     "60",
+     "62"
+    ],
+    [
+     "3",
+     "65",
+     "60",
+     "60",
+     "63"
+    ],
+    [
+     "4",
+     "67",
+     "62",
+     "60",
+     "55"
+    ],
+    [
+     "5",
+     "62",
+     "63",
+     "60",
+     "61"
+    ],
+    [
+     "6",
+     "59",
+     "61",
+     "60",
+     "63"
+    ],
+    [
+     "7",
+     "68",
+     "68",
+     "60",
+     "59"
+    ],
+    [
+     "all phases",
+     "50",
+     "66",
+     "60",
+     "49"
+    ]
+   ],
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/RESULTS_SUMMARY.md",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXECUTION_HORIZON_REPORT.md"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "eh-robomimic-retrain-investigation",
+   "experiment": "Exp 1/2 side investigation",
+   "thread": "execution horizon (robomimic)",
+   "date": "2026-10-19",
+   "title": "Why Square/Tool Hang DP checkpoints are weak: upstream robomimic retraining",
+   "policy": "robomimic Diffusion Policy (upstream master template)",
+   "setting": "square/ph/low_dim_v15, 3 seeds, original env and fresh pinned uv env",
+   "status": "final",
+   "headline": "Upstream DP peaks 54/50/44% around epochs 200–400 then declines to 20–30% by epoch 800; Square demos replay open-loop 88%, Tool Hang 17%",
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXECUTION_HORIZON_REPORT.md",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/RESULTS_SUMMARY.md"
+   ],
+   "notes": "Prose only. A run with hdf5_normalize_obs (500 epochs) was 'running now' on 2026-10-19; RESULTS_SUMMARY says observation normalization did not help. Published DP Square-PH ~92% is a literature reference, not ours."
+  },
+  {
+   "id": "eh-hard-randomized-3tasks",
+   "experiment": "Exp 1 hard setting",
+   "thread": "execution horizon",
+   "date": "2026-10-25",
+   "title": "Re-query triggers under RoboTwin demo_randomized (hard setting)",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint",
+   "setting": "RoboTwin demo_randomized, 3 tasks, n=50 (handover_mic f50 stopped at 31)",
+   "status": "final",
+   "headline": "click_bell gripper 48/50 vs fixed 5/25/50 11/14/15; stamp_seal PACE 25/50 best; handover_mic all methods 4–11/50 (perception failure)",
+   "columns": [
+    "task",
+    "fixed 5",
+    "fixed 25",
+    "fixed 50",
+    "PACE",
+    "gripper"
+   ],
+   "rows": [
+    [
+     "click_bell",
+     "11/50",
+     "14/50",
+     "15/50",
+     "21/50",
+     "48/50"
+    ],
+    [
+     "stamp_seal",
+     "—",
+     "21/50",
+     "16/50",
+     "25/50",
+     "9/50"
+    ],
+    [
+     "handover_mic",
+     "9/50",
+     "11/50",
+     "4/31",
+     "6/50",
+     "9/50"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp1_results/randomized/",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/NEXT_STEPS_EXECUTION_HORIZON.md"
+   ],
+   "notes": "Counts verified by grepping success:true in the jsonl files. stamp_seal fixed 5 never run. handover_mic fixed 50 partial (31 episodes)."
+  },
+  {
+   "id": "eh-exp1-smoke-and-diag",
+   "experiment": "Exp 1 smoke/diag runs",
+   "thread": "execution horizon",
+   "date": "2026-10-17",
+   "title": "Harness smoke tests and click_bell diagnosis runs",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint",
+   "setting": "RoboTwin click_bell, a few episodes",
+   "status": "smoke",
+   "headline": "smoke_v100 PACE 0/5; smoke_v100b fixed 50 1/2, PACE 1/2; diag fixed 5 2/3, gripper 3/3; video runs fixed 25 1/4, gripper 4/4",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp1_results/smoke_v100/",
+    "/scratch2/ubhuwani/robotwin/exp1_results/smoke_v100b/",
+    "/scratch2/ubhuwani/robotwin/exp1_results/diag/",
+    "/scratch2/ubhuwani/robotwin/exp1_results/videos/"
+   ],
+   "notes": "Counted from jsonl success fields; dates from file mtimes (2026-10-17..19). smoke_gpu/smoke_gpu2/smoke_debug contain no jsonl results."
+  },
+  {
+   "id": "eh-exp3-paired-rtc-bid-clean",
+   "experiment": "Exp 3 (execution horizon)",
+   "thread": "execution horizon",
+   "date": "2026-10-26",
+   "title": "Paired comparison incl. consistency-guided re-planning (RTC, BID), 4 tasks",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint",
+   "setting": "RoboTwin demo_clean, paired seeds, seeded noise, exactly 100 paired episodes per cell, exact McNemar vs fixed 25",
+   "status": "final",
+   "headline": "4-task avg: gripper 65.8%, BID10 65.8%, RTC10 65.0%, fixed25 63.2%, PACE 61.7%; per-task oracle 334/400 (83.5%); BID stamp_seal 73 vs 60 (p=0.024)",
+   "columns": [
+    "task",
+    "n",
+    "fixed 25",
+    "PACE",
+    "gripper",
+    "RTC 10",
+    "BID 10"
+   ],
+   "rows": [
+    [
+     "click_bell",
+     100,
+     "32",
+     "48 (+16, p=0.014)",
+     "100 (+68, p=6.8e-21)",
+     "41 (+9, p=0.15)",
+     "39 (+7, p=0.28)"
+    ],
+    [
+     "stamp_seal",
+     100,
+     "60",
+     "55 (-5, p=0.51)",
+     "42 (-18, p=0.011)",
+     "69 (+9, p=0.18)",
+     "73 (+13, p=0.024)"
+    ],
+    [
+     "handover_block",
+     100,
+     "75",
+     "68 (-7, p=0.23)",
+     "46 (-29, p=3.7e-09)",
+     "70 (-5, p=0.46)",
+     "69 (-6, p=0.41)"
+    ],
+    [
+     "stack_bowls_three",
+     100,
+     "86",
+     "76 (-10, p=0.087)",
+     "75 (-11, p=0.08)",
+     "80 (-6, p=0.34)",
+     "82 (-4, p=0.56)"
+    ],
+    [
+     "average",
+     "",
+     "63.2%",
+     "61.7%",
+     "65.8%",
+     "65.0%",
+     "65.8%"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp3_results/main/exp3_tables.md",
+    "/scratch2/ubhuwani/robotwin/exp3_results/main/exp3_episodes.csv",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXPERIMENT3_RESULTS.md",
+    "/home1/ubhuwani/awe-hydra-gaze/execution_horizon/results/exp3_tables.md"
+   ],
+   "notes": "Queries/ep: click_bell 11.9/17.4/3.0/26.2/26.9; stamp_seal 10.3/6.9/10.5/23.0/22.1; handover_block 16.8/43.0/20.3/42.9/42.7; stack_bowls_three 22.8/23.9/23.7/63.2/59.0. Failure tags (stall/regrasp) in exp3_tables.md."
+  },
+  {
+   "id": "eh-exp3-paired-hard-tasks",
+   "experiment": "Exp 3 (extra tasks, 'hard' dir)",
+   "thread": "execution horizon",
+   "date": "2026-10-26",
+   "title": "Paired re-query comparison on blocks_ranking_size and hanging_mug",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint",
+   "setting": "RoboTwin demo_clean (despite dir name 'hard'), paired seeds; n=26 and n=15",
+   "status": "partial",
+   "headline": "2-task avg: fixed25 37.8%, PACE 36.4%, gripper 34.5%, RTC10 35.5%, BID10 35.5% — no method helps",
+   "columns": [
+    "task",
+    "n",
+    "fixed 25",
+    "PACE",
+    "gripper",
+    "RTC 10",
+    "BID 10"
+   ],
+   "rows": [
+    [
+     "blocks_ranking_size",
+     26,
+     "11/26",
+     "12/26 (+1, p=1)",
+     "11/26 (+0, p=1)",
+     "15/26 (+4, p=0.22)",
+     "15/26 (+4, p=0.22)"
+    ],
+    [
+     "hanging_mug",
+     15,
+     "5/15",
+     "4/15 (-1, p=1)",
+     "4/15 (-1, p=1)",
+     "2/15 (-3, p=0.25)",
+     "2/15 (-3, p=0.38)"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp3_results/hard/exp3_tables.md"
+   ],
+   "notes": "Small n; table header says demo_clean. Not mentioned in EXPERIMENT3_RESULTS.md, so probably an abandoned extension."
+  },
+  {
+   "id": "eh-exp4-failure-mode-survey",
+   "experiment": "Exp 4",
+   "thread": "execution horizon / failure modes",
+   "date": "2026-10-26",
+   "title": "Per-task failure-mode survey at fixed 25 over all 50 RoboTwin tasks",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint, fixed H=25",
+   "setting": "RoboTwin demo_clean, 50 tasks, n≈4–30 per task",
+   "status": "final",
+   "headline": "Main failure-mode counts: grasp loss 21, placement precision 9, terminal-action stall 6, lost progress 4, bimanual 3; hardest: click_bell 12/30, blocks_ranking_size 11/27, hanging_mug 11/26",
+   "columns": [
+    "task",
+    "success (n)",
+    "modes"
+   ],
+   "rows": [
+    [
+     "click_bell",
+     "12/30",
+     "S"
+    ],
+    [
+     "blocks_ranking_size",
+     "11/27",
+     "GO"
+    ],
+    [
+     "hanging_mug",
+     "11/26",
+     "P"
+    ],
+    [
+     "place_mouse_pad",
+     "14/30",
+     "P"
+    ],
+    [
+     "stamp_seal",
+     "16/30",
+     "P"
+    ],
+    [
+     "pick_diverse_bottles",
+     "7/12",
+     "G"
+    ],
+    [
+     "click_alarmclock",
+     "16/26",
+     "S"
+    ],
+    [
+     "move_stapler_pad",
+     "18/29",
+     "P"
+    ],
+    [
+     "scan_object",
+     "5/8",
+     "L"
+    ],
+    [
+     "turn_switch",
+     "17/27",
+     "S"
+    ],
+    [
+     "handover_block",
+     "19/30",
+     "PG"
+    ],
+    [
+     "place_object_scale",
+     "15/23",
+     "GM"
+    ],
+    [
+     "place_dual_shoes",
+     "10/15",
+     "PS"
+    ],
+    [
+     "place_bread_basket",
+     "17/25",
+     "GL"
+    ],
+    [
+     "open_microwave",
+     "15/22",
+     "SR"
+    ],
+    [
+     "place_a2b_left",
+     "19/26",
+     "P"
+    ],
+    [
+     "place_phone_stand",
+     "15/20",
+     "P"
+    ],
+    [
+     "put_object_cabinet",
+     "3/4",
+     "B"
+    ],
+    [
+     "stack_bowls_three",
+     "23/30",
+     "GL"
+    ],
+    [
+     "place_object_basket",
+     "14/18",
+     "GL"
+    ],
+    [
+     "press_stapler",
+     "21/27",
+     "S"
+    ],
+    [
+     "place_fan",
+     "18/23",
+     "G"
+    ],
+    [
+     "put_bottles_dustbin",
+     "15/19",
+     "G"
+    ],
+    [
+     "place_a2b_right",
+     "19/24",
+     "GPM"
+    ],
+    [
+     "move_can_pot",
+     "24/29",
+     "GS"
+    ],
+    [
+     "lift_pot",
+     "11/13",
+     "BL"
+    ],
+    [
+     "move_pillbottle_pad",
+     "17/20",
+     "G"
+    ],
+    [
+     "stack_blocks_three",
+     "23/27",
+     "PO"
+    ],
+    [
+     "rotate_qrcode",
+     "24/28",
+     "GO"
+    ],
+    [
+     "dump_bin_bigbin",
+     "13/15",
+     "L"
+    ],
+    [
+     "place_cans_plasticbox",
+     "26/30",
+     "GL"
+    ],
+    [
+     "place_can_basket",
+     "20/23",
+     "L"
+    ],
+    [
+     "place_empty_cup",
+     "23/26",
+     "G"
+    ],
+    [
+     "place_bread_skillet",
+     "8/9",
+     "LB"
+    ],
+    [
+     "place_object_stand",
+     "26/29",
+     "GP"
+    ],
+    [
+     "stack_bowls_two",
+     "20/22",
+     "GL"
+    ],
+    [
+     "place_burger_fries",
+     "26/28",
+     "BG"
+    ],
+    [
+     "blocks_ranking_rgb",
+     "28/30",
+     "GO"
+    ],
+    [
+     "move_playingcard_away",
+     "28/30",
+     "G"
+    ],
+    [
+     "place_container_plate",
+     "24/25",
+     "G"
+    ],
+    [
+     "place_shoe",
+     "25/26",
+     "S"
+    ],
+    [
+     "grab_roller",
+     "27/28",
+     "GB"
+    ],
+    [
+     "pick_dual_bottles",
+     "28/29",
+     "G"
+    ],
+    [
+     "adjust_bottle",
+     "19/19",
+     "-"
+    ],
+    [
+     "beat_block_hammer",
+     "19/19",
+     "-"
+    ],
+    [
+     "handover_mic",
+     "24/24",
+     "-"
+    ],
+    [
+     "open_laptop",
+     "29/29",
+     "-"
+    ],
+    [
+     "shake_bottle",
+     "17/17",
+     "-"
+    ],
+    [
+     "shake_bottle_horizontally",
+     "17/17",
+     "-"
+    ],
+    [
+     "stack_blocks_two",
+     "30/30",
+     "-"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp4_results/exp4_labels.md",
+    "/scratch2/ubhuwani/robotwin/exp4_results/survey/"
+   ],
+   "notes": "Modes: S stall, P placement precision, G grasp loss, L lost progress, B bimanual, R reactivity, M multimodal switching, O semantic/order/orientation. Labels from videos."
+  },
+  {
+   "id": "eh-exp4-probe-diagnostics",
+   "experiment": "Exp 4 probe",
+   "thread": "execution horizon / failure modes",
+   "date": "2026-10-26",
+   "title": "Probe diagnostics (sample spread, gripper disagreement, switch, still-run) for successful vs failed episodes",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint, fixed 25",
+   "setting": "RoboTwin, 28 tasks, n=4–30",
+   "status": "final",
+   "headline": "Failed episodes have much longer still-runs (e.g. place_dual_shoes S 0.9 vs F 13.6, place_shoe 0.6 vs 13) and higher gripper disagreement",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp4_results/exp4_probe.md",
+    "/scratch2/ubhuwani/robotwin/exp4_results/exp4_probe_episodes.csv",
+    "/scratch2/ubhuwani/robotwin/exp4_results/probe_rerun/"
+   ],
+   "notes": "Full per-task table in exp4_probe.md (spread, grip_dis, switch, still_run S/F). probe_rerun re-ran 7 tasks."
+  },
+  {
+   "id": "eh-exp5-20-hardest-tasks",
+   "experiment": "Exp 5",
+   "thread": "execution horizon",
+   "date": "2026-10-29",
+   "title": "Re-query methods on the 20 hardest RoboTwin tasks, paired seeds",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint",
+   "setting": "RoboTwin demo_clean, 20 tasks, paired seeds, n≤50 (v3)",
+   "status": "final",
+   "headline": "Averages: PACE 63.7, fixed25 62.7, BID25 62.5, gripper 62.3, RTC25 62.3, unc p75 57.2; best method per task oracle 72.1 vs 67.8 if methods interchangeable (95th pct 68.7)",
+   "columns": [
+    "task",
+    "failure mode",
+    "n",
+    "fixed 25",
+    "PACE",
+    "gripper",
+    "BID 25",
+    "RTC 25",
+    "unc p75"
+   ],
+   "rows": [
+    [
+     "click_bell",
+     "stall",
+     50,
+     38,
+     54,
+     100,
+     46,
+     44,
+     34
+    ],
+    [
+     "blocks_ranking_size",
+     "grasp loss + order/orient.",
+     50,
+     46,
+     50,
+     50,
+     56,
+     50,
+     56
+    ],
+    [
+     "hanging_mug",
+     "precision",
+     50,
+     28,
+     36,
+     20,
+     28,
+     22,
+     20
+    ],
+    [
+     "place_mouse_pad",
+     "precision",
+     50,
+     46,
+     36,
+     34,
+     32,
+     48,
+     42
+    ],
+    [
+     "stamp_seal",
+     "precision",
+     50,
+     58,
+     62,
+     50,
+     60,
+     60,
+     52
+    ],
+    [
+     "pick_diverse_bottles",
+     "grasp loss",
+     50,
+     68,
+     68,
+     60,
+     72,
+     70,
+     48
+    ],
+    [
+     "click_alarmclock",
+     "stall",
+     41,
+     61,
+     80,
+     100,
+     59,
+     63,
+     78
+    ],
+    [
+     "move_stapler_pad",
+     "precision",
+     50,
+     56,
+     48,
+     44,
+     48,
+     56,
+     44
+    ],
+    [
+     "scan_object",
+     "lost progress",
+     50,
+     72,
+     54,
+     48,
+     70,
+     66,
+     68
+    ],
+    [
+     "turn_switch",
+     "stall",
+     50,
+     52,
+     54,
+     38,
+     48,
+     46,
+     42
+    ],
+    [
+     "place_object_scale",
+     "grasp loss + multimodal",
+     50,
+     76,
+     84,
+     70,
+     74,
+     74,
+     68
+    ],
+    [
+     "place_dual_shoes",
+     "precision + stall",
+     50,
+     74,
+     74,
+     68,
+     70,
+     76,
+     80
+    ],
+    [
+     "handover_block",
+     "precision + grasp loss",
+     50,
+     74,
+     74,
+     50,
+     72,
+     72,
+     52
+    ],
+    [
+     "place_bread_basket",
+     "grasp loss + lost progress",
+     50,
+     78,
+     74,
+     70,
+     76,
+     74,
+     72
+    ],
+    [
+     "open_microwave",
+     "stall + reactivity",
+     50,
+     62,
+     86,
+     96,
+     82,
+     66,
+     52
+    ],
+    [
+     "stack_bowls_three",
+     "grasp loss + lost progress",
+     50,
+     82,
+     74,
+     78,
+     76,
+     78,
+     80
+    ],
+    [
+     "place_a2b_left",
+     "precision",
+     50,
+     78,
+     74,
+     72,
+     80,
+     80,
+     76
+    ],
+    [
+     "place_phone_stand",
+     "precision",
+     50,
+     78,
+     70,
+     64,
+     78,
+     76,
+     60
+    ],
+    [
+     "put_object_cabinet",
+     "bimanual",
+     41,
+     49,
+     46,
+     54,
+     49,
+     51,
+     54
+    ],
+    [
+     "press_stapler",
+     "stall",
+     50,
+     78,
+     76,
+     80,
+     74,
+     74,
+     66
+    ],
+    [
+     "Average",
+     "",
+     "",
+     "62.7",
+     "63.7",
+     "62.3",
+     "62.5",
+     "62.3",
+     "57.2"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp5_results/exp5_table_v3.md",
+    "/scratch2/ubhuwani/robotwin/exp5_results/main/"
+   ],
+   "notes": "Date = mtime of exp5_table_v3.md (2026-10-29). Earlier versions exp5_table.md (successes/n, smaller n; averages fixed25 61.3, PACE 61.1, gripper 58.7, BID 60.4, RTC 60.5, unc 54.0) and exp5_table_v2.md are superseded partial snapshots. Per-failure-mode summary in v3: stall tasks gripper +20, precision tasks fixed25 best."
+  },
+  {
+   "id": "eh-exp5-partial-v1",
+   "experiment": "Exp 5 (early snapshot)",
+   "thread": "execution horizon",
+   "date": "2026-10-28",
+   "title": "Exp 5 first partial table (successes / n)",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint",
+   "setting": "RoboTwin 20 tasks, paired, n=8–30",
+   "status": "partial",
+   "headline": "Average %: fixed25 61.3, PACE 61.1, gripper 58.7, BID25 60.4, RTC25 60.5, unc p75 54.0",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp5_results/exp5_table.md"
+   ],
+   "notes": "Superseded by exp5_table_v3.md; date from file mtime (2026-10-28). exp5_table_v2.md (mtime 2026-10-28) is an intermediate % snapshot with n≤30."
+  },
+  {
+   "id": "eh-square-per-phase-early",
+   "experiment": "Square per-phase sweep (pre-RoboTwin)",
+   "thread": "execution horizon (robomimic)",
+   "date": "2026-10-12",
+   "title": "Earlier Square (robomimic) per-phase horizon sweep cited in design doc",
+   "policy": "robomimic DP (Square)",
+   "setting": "Square, n=100",
+   "status": "final",
+   "headline": "reach H=1 80% vs H=8 baseline 68%; uniform H=1 80%, H=15 44%; baseline cell 64% and 68% across two runs",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/EXECUTION_HORIZON_REPORT.2026-10-18.bak.md"
+   ],
+   "notes": "Same numbers as Exp 2 Square table; included because the report notes the duplicate baseline run (64 vs 68)."
+  },
+  {
+   "id": "exp6-prompt-text-pi05",
+   "experiment": "Exp 6",
+   "thread": "reasoning / language conditioning",
+   "date": "2026-11-04",
+   "title": "Does appended/replaced prompt text change π0.5 with no retraining?",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint, fixed 25",
+   "setting": "RoboTwin base, 5 tasks, 50 paired seeds per prompt (seeds.json)",
+   "status": "final",
+   "headline": "No appended prompt beat placebo (mean gain vs placebo: precise +0.5, slow -0.4, fast -4.4, correction -2.3); replacing task text: wrong task -21.0 mean; click_bell goes to 100% with any non-bell text",
+   "columns": [
+    "task",
+    "P0_rerun",
+    "P1_placebo",
+    "P2_precise",
+    "P3_slow",
+    "P4_fast",
+    "P9_no_task",
+    "P8_correction",
+    "P10_wrong_task",
+    "Exp5 baseline"
+   ],
+   "rows": [
+    [
+     "pick_diverse_bottles",
+     72,
+     74,
+     70,
+     70,
+     66,
+     76,
+     74,
+     0,
+     68
+    ],
+    [
+     "blocks_ranking_size",
+     52,
+     58,
+     56,
+     52,
+     46,
+     2,
+     44,
+     8,
+     46
+    ],
+    [
+     "hanging_mug",
+     18,
+     32,
+     31,
+     38,
+     30,
+     2,
+     30,
+     0,
+     28
+    ],
+    [
+     "click_bell",
+     40,
+     44,
+     44,
+     34,
+     38,
+     100,
+     38,
+     100,
+     38
+    ],
+    [
+     "stack_bowls_three",
+     72,
+     69,
+     78,
+     80,
+     74,
+     59,
+     80,
+     67,
+     82
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp6/results.md",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp6/README.md"
+   ],
+   "notes": "Success %, n=48–50 per cell. Speed ratios, mean steps, p-values per cell in results.md. Labeled 'rolling results, updated 2026-11-04 21:42' but all cells have n≈50. IDEAS_V2_REASONING.md calls the replaced-task arms 'Exp 6b'."
+  },
+  {
+   "id": "exp7-sft-reasoning-notes-mouse",
+   "experiment": "Exp 7",
+   "thread": "reasoning / fine-tuning π0.5",
+   "date": "2026-11-05",
+   "title": "Fine-tuning π0.5 on own successful rollouts, with vs without per-step reasoning notes (place_mouse_pad)",
+   "policy": "π0.5 RoboTwin base → full FT 5000 steps (bs16, lr 5e-6) on 100 successful fixed-25 rollouts; step 1000 selected on val",
+   "setting": "place_mouse_pad, 130 shared test seeds 300000–300129, paired McNemar vs original",
+   "status": "final",
+   "headline": "Original 41% (53/130); FT task-only 25% (−16, p<0.001); FT with notes 22–24% regardless of correct/opposite/no note",
+   "columns": [
+    "arm",
+    "success % (n)",
+    "vs original",
+    "off-target releases",
+    "never lifted",
+    "median final offset cm",
+    "median angle deg"
+   ],
+   "rows": [
+    [
+     "original checkpoint",
+     "41% (53)",
+     "–",
+     71,
+     6,
+     1.7,
+     2.7
+    ],
+    [
+     "FT task only (control)",
+     "25% (32)",
+     "−16 (p<0.001)",
+     80,
+     16,
+     2.4,
+     4.1
+    ],
+    [
+     "FT with notes, no note at test",
+     "22% (29)",
+     "−18",
+     82,
+     15,
+     2.4,
+     5.5
+    ],
+    [
+     "FT with notes, correct note",
+     "23% (30)",
+     "−18",
+     83,
+     13,
+     2.3,
+     4.5
+    ],
+    [
+     "FT with notes, opposite note",
+     "24% (31)",
+     "−17",
+     82,
+     14,
+     2.3,
+     5.1
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp7/RESULTS.md",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp7/eval/results.md",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp7/eval/exp7_final.png"
+   ],
+   "notes": "Reasoned+correct vs control −2 (p=0.77); correct vs no note +1 (p=1.0). Validation (seeds 250000–250049): control 18/18/17 and reasoned 19/17/16 of 50 at steps 1000/3000/4999 vs original 26."
+  },
+  {
+   "id": "exp8-mug-collection",
+   "experiment": "Exp 8",
+   "thread": "reasoning / fine-tuning π0.5",
+   "date": "2026-11-04",
+   "title": "hanging_mug rollout collection with correction labels (data only)",
+   "policy": "π0.5 RoboTwin base",
+   "setting": "hanging_mug, collect shards s0–s3",
+   "status": "abandoned",
+   "headline": "No result — data collection only ('Data only so far; labels wait for the user's review')",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp8/collect/",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/REASONING_RESEARCH_PLAN.md"
+   ],
+   "notes": "Superseded by Exp 9 oracle demos."
+  },
+  {
+   "id": "exp9-sft-oracle-demos-mouse",
+   "experiment": "Exp 9",
+   "thread": "reasoning / fine-tuning π0.5",
+   "date": "2026-11-05",
+   "title": "SFT on 50 oracle demos with/without notes — place_mouse_pad validation",
+   "policy": "π0.5 RoboTwin checkpoint FT (full, 'light', and from π0.5 base 'base') on 50 scripted demos",
+   "setting": "place_mouse_pad, val seeds 250000–250049, n=50 per arm",
+   "status": "final",
+   "headline": "Full FT holds level with original (26/50 at step 4999 both arms); light FT 19–23/50; FT from π0.5 base 12–15/50; π0.5 base out-of-box 0/50",
+   "columns": [
+    "checkpoint / step",
+    "arm",
+    "successes"
+   ],
+   "rows": [
+    [
+     "full FT step1000",
+     "control",
+     "22/50"
+    ],
+    [
+     "full FT step1000",
+     "reasoned+correct",
+     "24/50"
+    ],
+    [
+     "full FT step3000",
+     "control",
+     "24/50"
+    ],
+    [
+     "full FT step3000",
+     "reasoned+correct",
+     "23/50"
+    ],
+    [
+     "full FT step4999",
+     "control",
+     "26/50"
+    ],
+    [
+     "full FT step4999",
+     "reasoned+correct",
+     "26/50"
+    ],
+    [
+     "light step250",
+     "control",
+     "19/50"
+    ],
+    [
+     "light step250",
+     "reasoned+correct",
+     "23/50"
+    ],
+    [
+     "light step999",
+     "control",
+     "20/50"
+    ],
+    [
+     "light step999",
+     "reasoned+correct",
+     "20/50"
+    ],
+    [
+     "from base step5000",
+     "control",
+     "15/50"
+    ],
+    [
+     "from base step5000",
+     "reasoned+correct",
+     "15/50"
+    ],
+    [
+     "from base step5000",
+     "reasoned, no note",
+     "14/50"
+    ],
+    [
+     "from base step9999",
+     "control",
+     "13/50"
+    ],
+    [
+     "from base step9999",
+     "reasoned+correct",
+     "13/50"
+    ],
+    [
+     "from base step9999",
+     "reasoned, no note",
+     "12/50"
+    ],
+    [
+     "from base step9999",
+     "reasoned+opposite",
+     "14/50"
+    ],
+    [
+     "π0.5 base out-of-box",
+     "none",
+     "0/50"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp9/val/",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/IDEAS_V2_REASONING.md",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp7/RESULTS.md"
+   ],
+   "notes": "Counts aggregated by me from episodes.jsonl shards s0+s1 (success:true). Original checkpoint on these val seeds = 26/50 (Exp 7 RESULTS). IDEAS_V2 summary: 'Mouse: light SFT still drops (26 → 19–20)'."
+  },
+  {
+   "id": "exp9-sft-oracle-demos-mug",
+   "experiment": "Exp 9",
+   "thread": "reasoning / fine-tuning π0.5",
+   "date": "2026-11-05",
+   "title": "SFT on 50 oracle demos with/without notes — hanging_mug validation",
+   "policy": "π0.5 RoboTwin checkpoint FT (full, light, from base) on 50 scripted demos",
+   "setting": "hanging_mug, val seeds 250000+, n≈40–44 per arm",
+   "status": "final",
+   "headline": "Original 15/44; full FT step3000 control 19/44, reasoned 21/42; step4999 control 11/41, reasoned 16/43 — small non-significant gains, no clear note benefit",
+   "columns": [
+    "checkpoint / step",
+    "arm",
+    "successes"
+   ],
+   "rows": [
+    [
+     "original",
+     "none",
+     "15/44"
+    ],
+    [
+     "full FT step1000",
+     "control",
+     "17/44"
+    ],
+    [
+     "full FT step1000",
+     "reasoned+correct",
+     "14/43"
+    ],
+    [
+     "full FT step3000",
+     "control",
+     "19/44"
+    ],
+    [
+     "full FT step3000",
+     "reasoned+correct",
+     "21/42"
+    ],
+    [
+     "full FT step4999",
+     "control",
+     "11/41"
+    ],
+    [
+     "full FT step4999",
+     "reasoned+correct",
+     "16/43"
+    ],
+    [
+     "light step250",
+     "control",
+     "18/42"
+    ],
+    [
+     "light step250",
+     "reasoned+correct",
+     "14/42"
+    ],
+    [
+     "light step999",
+     "control",
+     "19/40"
+    ],
+    [
+     "light step999",
+     "reasoned+correct",
+     "19/44"
+    ],
+    [
+     "from base step5000",
+     "control",
+     "6/43"
+    ],
+    [
+     "from base step5000",
+     "reasoned+correct",
+     "10/42"
+    ],
+    [
+     "from base step5000",
+     "reasoned, no note",
+     "7/43"
+    ],
+    [
+     "from base step9999",
+     "control",
+     "14/43"
+    ],
+    [
+     "from base step9999",
+     "reasoned+correct",
+     "18/42"
+    ],
+    [
+     "from base step9999",
+     "reasoned, no note",
+     "14/40"
+    ],
+    [
+     "from base step9999",
+     "reasoned+opposite",
+     "17/43"
+    ],
+    [
+     "π0.5 base out-of-box",
+     "none",
+     "0/43"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp9/val/"
+   ],
+   "notes": "Counts aggregated by me from episodes.jsonl shards; n varies per arm (some seeds missing)."
+  },
+  {
+   "id": "exp10-delete-only-edit-refiner-offline",
+   "experiment": "Exp 10",
+   "thread": "edit flows",
+   "date": "2026-11-06",
+   "title": "Delete-only edit refiner trained offline on π0.5 drafts from Exp 7 rollouts",
+   "policy": "small refiner on π0.5 RoboTwin drafts",
+   "setting": "place_mouse_pad logged Exp 7 rollouts; 15825 samples (12845 train / 2980 test, 63 test seeds)",
+   "status": "final",
+   "headline": "horizon exact 72.5% (majority baseline 59.3%), within 5 steps 81.5%, MAE 5.21 steps; delete precision 0.569 / recall 0.384",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp10/offline.json",
+    "/scratch2/ubhuwani/robotwin/execution_horizon/exp10_drafts.py"
+   ],
+   "notes": "Offline metrics only. No prose write-up found."
+  },
+  {
+   "id": "exp10-refiner-online-val",
+   "experiment": "Exp 10",
+   "thread": "edit flows",
+   "date": "2026-11-06",
+   "title": "Online validation of Exp 10 refiner modes on place_mouse_pad",
+   "policy": "π0.5 RoboTwin original + Exp 10 refiner (modes: speed, speed_fill, horizon, both)",
+   "setting": "place_mouse_pad, fixed 25, val seeds 250000+, n=50 per mode",
+   "status": "unknown",
+   "headline": "speed 26/50, speed_fill 25/50, horizon 17/50, both 13/50 (original on same val seeds 26/50 per Exp 7)",
+   "columns": [
+    "mode",
+    "successes"
+   ],
+   "rows": [
+    [
+     "speed",
+     "26/50"
+    ],
+    [
+     "speed_fill",
+     "25/50"
+    ],
+    [
+     "horizon",
+     "17/50"
+    ],
+    [
+     "both",
+     "13/50"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp10/val/"
+   ],
+   "notes": "Counted by me from episodes.jsonl; mode semantics inferred from directory names, no write-up found. Comparison to 26/50 original is my cross-reference, not a documented claim."
+  },
+  {
+   "id": "exp11-nondeterminism-repeat",
+   "experiment": "Exp 11",
+   "thread": "failure signals / eval methodology",
+   "date": "2026-11-06",
+   "title": "Same seeds, same policy, same noise, same GPU — 10 repeats",
+   "policy": "π0.5 RoboTwin original, fixed 25",
+   "setting": "place_mouse_pad, 10 seeds 250000–250009 × 10 repeats (job 6787954)",
+   "status": "final",
+   "headline": "Not deterministic: 4 of 10 seeds change outcome across repeats (250002 6/10, 250003 3/10, 250007 6/10, 250000 1/10); 44/100 total successes; per-repeat 3–5/10",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp11/repeat/",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXP12_FAILURE_SIGNALS_PROTOCOL.md"
+   ],
+   "notes": "Actions differ ~1e-3 at step 0, ~0.1 by step 49. repeat_broken_oom = 2 broken 1-episode runs (0/1)."
+  },
+  {
+   "id": "exp12-failure-signals-anatomy",
+   "experiment": "Exp 12",
+   "thread": "failure signals",
+   "date": "2026-11-07",
+   "title": "Which signals predict and locate failure, and how early (AUROC of S0–S6 signals)",
+   "policy": "π0.5 RoboTwin original, fixed 25",
+   "setting": "6 tasks: blocks_ranking_size (150 eps), click_bell (150), hanging_mug (411), pick_diverse_bottles (50), place_mouse_pad (519), stack_bowls_three (50) + branch sets",
+   "status": "final",
+   "headline": "Latent→fail probe (S3) best general predictor (e.g. hanging_mug AUROC 0.84–0.86, click_bell 0.89 at 0 before); release-matched goal error AUROC 0.94–1.00; mouse latents encode goal offsets R² 0.67–0.75 but mug offsets not (R² <0)",
+   "columns": [
+    "task",
+    "episodes",
+    "failed",
+    "S3 lat->fail AUROC 0/25/50/100 before",
+    "release-matched S1g goal error (0 before)"
+   ],
+   "rows": [
+    [
+     "blocks_ranking_size",
+     150,
+     74,
+     "0.70/0.80/0.80/0.68",
+     "1.00"
+    ],
+    [
+     "click_bell",
+     150,
+     84,
+     "0.89/0.83/0.67/–",
+     "n/a"
+    ],
+    [
+     "hanging_mug",
+     411,
+     311,
+     "0.84/0.86/0.85/0.77",
+     "0.99"
+    ],
+    [
+     "pick_diverse_bottles",
+     50,
+     14,
+     "0.96/0.54/0.77/–",
+     "n/a"
+    ],
+    [
+     "place_mouse_pad",
+     519,
+     278,
+     "0.65/0.73/0.74/0.76",
+     "0.94"
+    ],
+    [
+     "stack_bowls_three",
+     50,
+     14,
+     "0.60/0.63/0.54/0.61",
+     "n/a"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp12/analysis/summary.md",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp12/analysis/probe_accuracy.json",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp12/analysis/results.json",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EXP12_FAILURE_SIGNALS_PROTOCOL.md"
+   ],
+   "notes": "summary.md is labeled 'auto-generated draft'. Branch flips: blocks 10/20, bell 7/20, mug 5/20, mouse 10/30 repeated seeds flip outcome. Probe accuracy (mouse tau_25 acc 0.692, mug tau_25 acc 0.739) in probe_accuracy.json. analysis_v1_test/ is an earlier buggy version (different failure-mode counts) — superseded."
+  },
+  {
+   "id": "exp13-checkpoint-image-input",
+   "experiment": "Exp 13",
+   "thread": "edit flows / subgoals",
+   "date": "2026-11-15",
+   "title": "Subgoal (checkpoint) image as a 4th camera input to fine-tuned π0.5",
+   "policy": "π0.5 RoboTwin checkpoint + 4th image slot, SFT 5k steps on 50 scripted demos/task",
+   "setting": "5 tasks, 50 paired eval seeds per task (250000+, exp13/eval_seeds.json)",
+   "status": "final",
+   "headline": "Image input helps only mug (P3 22 vs P2 17 /50); P1 SFT boosts cabinet 19→41 and switch 27→33",
+   "columns": [
+    "task",
+    "P0 base",
+    "P1 SFT",
+    "P2 slot off",
+    "P3 correct image",
+    "P4 other-seed image",
+    "P5 retrieved",
+    "P6 retrieved+replan",
+    "P7 correct+replan"
+   ],
+   "rows": [
+    [
+     "mouse",
+     26,
+     26,
+     28,
+     26,
+     24,
+     26,
+     25,
+     26
+    ],
+    [
+     "mug",
+     17,
+     13,
+     17,
+     22,
+     18,
+     16,
+     18,
+     16
+    ],
+    [
+     "bell",
+     10,
+     6,
+     9,
+     11,
+     14,
+     9,
+     8,
+     8
+    ],
+    [
+     "switch",
+     27,
+     33,
+     38,
+     38,
+     37,
+     "34/48",
+     "34/49",
+     36
+    ],
+    [
+     "cabinet",
+     19,
+     41,
+     40,
+     40,
+     37,
+     39,
+     40,
+     43
+    ]
+   ],
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/PLAN_EXP13_CHECKPOINT_IMAGES.md",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EDIT_FLOW_SUBGOALS_SUMMARY.md",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp13/val/",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp13/phase2/"
+   ],
+   "notes": "Successes out of 50. Mouse/mug P0/P1 reused from exp7/exp9 val. Raw exp13/val shard counts differ (e.g. click_bell P0 11/60, put_object_cabinet P1 47/57) because they include extra candidate seeds before the final 50-seed list — use the doc table."
+  },
+  {
+   "id": "exp14-editflow-subgoal-output",
+   "experiment": "Exp 14",
+   "thread": "edit flows / subgoals",
+   "date": "2026-11-15",
+   "title": "Edit-flow π0.5 that outputs subgoal latents (insert 0–2 subgoal blocks per chunk)",
+   "policy": "π0.5 RoboTwin + edit-flow head: E1 full FT, E1L LoRA, C1L LoRA control without subgoals",
+   "setting": "5 tasks, 50 paired eval seeds per task, 50 scripted demos/task, 5k steps",
+   "status": "final",
+   "headline": "Bell: E1 40/50, E1L 42/50 vs control C1L 7/50; same or worse on precision tasks (mouse 22/17 vs 25; switch 21/27 vs 33)",
+   "columns": [
+    "task",
+    "E1",
+    "E1L",
+    "C1L"
+   ],
+   "rows": [
+    [
+     "mouse",
+     22,
+     17,
+     25
+    ],
+    [
+     "mug",
+     13,
+     9,
+     16
+    ],
+    [
+     "bell",
+     40,
+     42,
+     7
+    ],
+    [
+     "switch",
+     21,
+     27,
+     33
+    ],
+    [
+     "cabinet",
+     36,
+     33,
+     39
+    ]
+   ],
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EDIT_FLOW_SUBGOALS_SUMMARY.md",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp14/val/",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp14/jobs.tsv"
+   ],
+   "notes": "Bell gain likely progress/memory (successful episodes longer, 117–152 vs 75 steps). Training loss fell from 0.4–0.8 to 0.2–0.3 over 5k steps (total loss only)."
+  },
+  {
+   "id": "exp14-subgoal-accuracy-analysis",
+   "experiment": "Exp 14 analysis",
+   "thread": "edit flows / subgoals",
+   "date": "2026-11-15",
+   "title": "Accuracy of generated subgoal latents (E1) and subgoal-vs-reality failure prediction",
+   "policy": "Exp 14 E1",
+   "setting": "5 tasks, eval rollouts",
+   "status": "final",
+   "headline": "Generated latents worse than average keyframe (MSE 1.43–1.92 vs 0.56–0.85); position from subgoal 2.7–9.4 cm vs 0.5–1.4 cm from true goal; subgoal-vs-live distance AUROC bell 0.82, cabinet 0.81, mouse 0.71, switch 0.67, mug 0.44",
+   "columns": [
+    "task",
+    "latent MSE",
+    "avg-keyframe MSE",
+    "rank of true goal /51",
+    "position from subgoal cm",
+    "from true goal cm",
+    "avg-position baseline cm"
+   ],
+   "rows": [
+    [
+     "mouse",
+     1.92,
+     0.85,
+     15,
+     8.0,
+     1.0,
+     9.4
+    ],
+    [
+     "mug (rack)",
+     1.88,
+     0.56,
+     18,
+     2.7,
+     0.6,
+     3.2
+    ],
+    [
+     "bell",
+     1.43,
+     0.79,
+     6,
+     5.0,
+     0.5,
+     10.4
+    ],
+    [
+     "switch",
+     1.65,
+     0.84,
+     14,
+     6.5,
+     1.4,
+     7.4
+    ],
+    [
+     "cabinet (drawer)",
+     1.55,
+     0.64,
+     12,
+     9.4,
+     1.2,
+     12.7
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp14/analysis/E1_v2/summary.md",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/EDIT_FLOW_SUBGOALS_SUMMARY.md"
+   ],
+   "notes": "E1_v1/summary.md is an earlier version (2026-11-14). Timing: inserts within 2–7 steps (switch ~15), hit rate 26–84%, false inserts 46–92%."
+  },
+  {
+   "id": "exp15-scripted-skills-gt-vs-cam",
+   "experiment": "Exp 15",
+   "thread": "skills vs VLA / agentic",
+   "date": "2026-11-17",
+   "title": "Scripted skills with GT vs camera perception, open loop vs continuous closed loop, 20 tasks",
+   "policy": "scripted skill library (no VLA)",
+   "setting": "RoboTwin 20 hard tasks, seeds 100000–100019, n=386 paired",
+   "status": "final",
+   "headline": "gt-ol 74.9%, gt-cl 69.7%, cam-ol 37.8%, cam-cl 33.4%; ~1 cm camera pose error halves success; closed loop −4 to −5 pts",
+   "columns": [
+    "task",
+    "gt-ol",
+    "gt-cl",
+    "cam-ol",
+    "cam-cl"
+   ],
+   "rows": [
+    [
+     "blocks_ranking_size",
+     "18/20",
+     "19/20",
+     "1/20",
+     "0/20"
+    ],
+    [
+     "click_alarmclock",
+     "16/20",
+     "16/20",
+     "11/20",
+     "11/20"
+    ],
+    [
+     "click_bell",
+     "20/20",
+     "20/20",
+     "18/20",
+     "18/20"
+    ],
+    [
+     "handover_block",
+     "17/20",
+     "17/20",
+     "0/20",
+     "3/20"
+    ],
+    [
+     "hanging_mug",
+     "18/20",
+     "16/20",
+     "1/20",
+     "4/20"
+    ],
+    [
+     "move_stapler_pad",
+     "18/20",
+     "17/20",
+     "7/20",
+     "7/20"
+    ],
+    [
+     "open_microwave",
+     "16/20",
+     "13/20",
+     "3/20",
+     "3/20"
+    ],
+    [
+     "pick_diverse_bottles",
+     "9/9",
+     "9/9",
+     "9/9",
+     "7/9"
+    ],
+    [
+     "place_a2b_left",
+     "17/20",
+     "15/20",
+     "17/20",
+     "13/20"
+    ],
+    [
+     "place_bread_basket",
+     "16/20",
+     "16/20",
+     "8/20",
+     "7/20"
+    ],
+    [
+     "place_dual_shoes",
+     "9/17",
+     "2/17",
+     "0/17",
+     "0/17"
+    ],
+    [
+     "place_mouse_pad",
+     "20/20",
+     "20/20",
+     "9/20",
+     "1/20"
+    ],
+    [
+     "place_object_scale",
+     "14/20",
+     "14/20",
+     "7/20",
+     "7/20"
+    ],
+    [
+     "place_phone_stand",
+     "14/20",
+     "18/20",
+     "9/20",
+     "10/20"
+    ],
+    [
+     "press_stapler",
+     "18/20",
+     "18/20",
+     "13/20",
+     "13/20"
+    ],
+    [
+     "put_object_cabinet",
+     "1/20",
+     "1/20",
+     "5/20",
+     "0/20"
+    ],
+    [
+     "scan_object",
+     "5/20",
+     "3/20",
+     "0/20",
+     "2/20"
+    ],
+    [
+     "stack_bowls_three",
+     "11/20",
+     "6/20",
+     "5/20",
+     "0/20"
+    ],
+    [
+     "stamp_seal",
+     "14/20",
+     "15/20",
+     "12/20",
+     "11/20"
+    ],
+    [
+     "turn_switch",
+     "18/20",
+     "14/20",
+     "11/20",
+     "12/20"
+    ],
+    [
+     "POOLED %",
+     "74.9",
+     "69.7",
+     "37.8",
+     "33.4"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp15/summary.md",
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/PLAN_EXP15_SKILLS.md"
+   ],
+   "notes": "Paired: gt-ol vs gt-cl p=0.00366; cam-ol vs cam-cl p=0.0533; gt vs cam p≈5e-34. Cam pose err median 1.08/1.49 cm."
+  },
+  {
+   "id": "exp15-smoke-runs",
+   "experiment": "Exp 15 smoke (exp15_smoke..smoke4, exp15b_smoke)",
+   "thread": "skills vs VLA / agentic",
+   "date": "2026-11-17",
+   "title": "Smoke runs of the skill harness",
+   "policy": "scripted skills",
+   "setting": "2–5 tasks, few seeds",
+   "status": "smoke",
+   "headline": "No summary tables written (raw dirs only)",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp15_smoke/",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp15_smoke4/",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp15b_smoke/"
+   ],
+   "notes": "Not inspected in detail."
+  },
+  {
+   "id": "exp15c-loop-rate-sweep-smoke",
+   "experiment": "Exp 15c smoke",
+   "thread": "skills vs VLA / agentic",
+   "date": "2026-11-18",
+   "title": "Loop-rate / checker sweep (ol, chk, cle, p1..p10, cl) with gt/cam perception and push disturbance",
+   "policy": "scripted skills",
+   "setting": "place_dual_shoes + place_mouse_pad, n=4 paired",
+   "status": "smoke",
+   "headline": "gt/none: ol 75%, chk 100%, p5 100%, others 75%; cam/none: all 0%; cam/push: ol 25%, all others 0%",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp15c_smoke/summary_v2.md",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp15c_smoke/summary_v1.md"
+   ],
+   "notes": "n=4 — not interpretable. Full Exp 15c never run (no exp15c dir)."
+  },
+  {
+   "id": "exp16-mt-control-training-loss",
+   "experiment": "Exp 16",
+   "thread": "edit flows (multi-task)",
+   "date": "2026-11-30",
+   "title": "Training loss of exp16_mt_control (π0.5 full FT on 50 tasks x 50 scripted demos, 30k steps)",
+   "policy": "exp16_mt_control (from π0.5 RoboTwin ckpt 29999; LR 5e-6 cosine, bs16, EMA 0.99, 2xA100)",
+   "setting": "50 RoboTwin tasks x 50 clean scripted demos (seeds 400000+), checkpoints every 5k",
+   "status": "final",
+   "headline": "Action loss 0.0014 (step 0) → 0.0012 (5000) → 0.0011 (10000) → 0.0007 (20000) → 0.0006 (25000) → 0.0007 (29900); checkpoints 5000–29999 saved",
+   "columns": [
+    "step",
+    "loss",
+    "grad_norm"
+   ],
+   "rows": [
+    [
+     0,
+     0.0014,
+     0.026
+    ],
+    [
+     1000,
+     0.0017,
+     0.0432
+    ],
+    [
+     5000,
+     0.0012,
+     0.0458
+    ],
+    [
+     10000,
+     0.0011,
+     0.0366
+    ],
+    [
+     15000,
+     0.001,
+     0.0393
+    ],
+    [
+     20000,
+     0.0007,
+     0.0301
+    ],
+    [
+     25000,
+     0.0006,
+     0.0302
+    ],
+    [
+     26000,
+     0.0006,
+     0.029
+    ],
+    [
+     29900,
+     0.0007,
+     0.0286
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/jobs/e16_tr_ctl_7111506.out",
+    "/scratch2/ubhuwani/robotwin/jobs/e16_tr_ctl2_7197594.out",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp16/checkpoints/exp16_mt_control/mt_control/"
+   ],
+   "notes": "Single logged minibatch loss every 100 steps (noisy). First job hit the 24 h limit at 26k; resumed in job 7197594, finished 2026-11-30. Step 5000 checkpoint = 'arm A' used by the world-state / vla-perception work."
+  },
+  {
+   "id": "exp16-mt-editflow-training-loss",
+   "experiment": "Exp 16",
+   "thread": "edit flows (multi-task)",
+   "date": "2026-11-28",
+   "title": "Training loss of exp16_mt_editflow (π0.5 + subgoal edit-flow heads, 50 tasks, 30k steps)",
+   "policy": "exp16_mt_editflow",
+   "setting": "same data/recipe as mt_control plus subgoal latents (SigLIP 4x4, PCA-64)",
+   "status": "final",
+   "headline": "Total loss (action + subgoal) 0.6623 (step 0) → 0.4117 (5000) → 0.2864 (10000) → 0.2095 (20000) → 0.1851 (29900)",
+   "columns": [
+    "step",
+    "loss",
+    "grad_norm"
+   ],
+   "rows": [
+    [
+     0,
+     0.6623,
+     1.0053
+    ],
+    [
+     1000,
+     0.729,
+     1.4873
+    ],
+    [
+     5000,
+     0.4117,
+     1.7128
+    ],
+    [
+     10000,
+     0.2864,
+     1.7025
+    ],
+    [
+     15000,
+     0.2432,
+     1.6517
+    ],
+    [
+     20000,
+     0.2095,
+     1.7013
+    ],
+    [
+     25000,
+     0.1946,
+     1.8329
+    ],
+    [
+     29900,
+     0.1851,
+     1.9536
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/jobs/e16_tr_ef_7111505.out",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp16/checkpoints/exp16_mt_editflow/mt_editflow/"
+   ],
+   "notes": "Not comparable to control loss (includes subgoal terms)."
+  },
+  {
+   "id": "exp16-track-eval-failed",
+   "experiment": "Exp 16",
+   "thread": "edit flows (multi-task)",
+   "date": "2026-11-29",
+   "title": "Tracking eval of exp16 control (5k,10k) and editflow (5k,10k,20k,29999) on 10 tasks",
+   "policy": "exp16_mt_control / exp16_mt_editflow",
+   "setting": "10 tasks, eval seeds 300000+",
+   "status": "abandoned",
+   "headline": "NO SUCCESS NUMBERS: all 60 eval runs crashed at start (EXP3_SEEDS empty because data/experiments/exp16/eval_seeds.json was missing at the time)",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp16/eval/track/",
+    "/scratch2/ubhuwani/robotwin/jobs/e16_trk_ctl_5000_7197604.out",
+    "/scratch2/ubhuwani/robotwin/jobs/e16_trk_ef_5000_7197600.out"
+   ],
+   "notes": "Every client.log ends with ValueError: invalid literal for int() ''. eval_seeds.json was produced later (e16_seedmerge jobs). As far as I can find, no success-rate eval of exp16_mt_control or exp16_mt_editflow exists anywhere."
+  },
+  {
+   "id": "exp16-eval-seed-validity-expert",
+   "experiment": "Exp 16",
+   "thread": "edit flows / eval methodology",
+   "date": "2026-11-30",
+   "title": "Eval seeds 300000–300049 per task: scene validity and scripted-expert success",
+   "policy": "RoboTwin scripted expert (play_once)",
+   "setting": "50 tasks x 50 seeds, never filtered on expert success",
+   "status": "final",
+   "headline": "Expert fails on 310 of 2198 valid scenes (14%); worst: put_object_cabinet expert ok 15/50, lift_pot 19/50, scan_object 21/50, stamp_seal 26/50",
+   "columns": [
+    "task",
+    "valid",
+    "expert ok"
+   ],
+   "rows": [
+    [
+     "adjust_bottle",
+     43,
+     43
+    ],
+    [
+     "beat_block_hammer",
+     50,
+     45
+    ],
+    [
+     "blocks_ranking_rgb",
+     50,
+     50
+    ],
+    [
+     "blocks_ranking_size",
+     50,
+     45
+    ],
+    [
+     "click_alarmclock",
+     50,
+     44
+    ],
+    [
+     "click_bell",
+     50,
+     50
+    ],
+    [
+     "dump_bin_bigbin",
+     21,
+     21
+    ],
+    [
+     "grab_roller",
+     50,
+     49
+    ],
+    [
+     "handover_block",
+     50,
+     46
+    ],
+    [
+     "handover_mic",
+     50,
+     46
+    ],
+    [
+     "hanging_mug",
+     50,
+     48
+    ],
+    [
+     "lift_pot",
+     50,
+     19
+    ],
+    [
+     "move_can_pot",
+     50,
+     49
+    ],
+    [
+     "move_pillbottle_pad",
+     50,
+     36
+    ],
+    [
+     "move_playingcard_away",
+     50,
+     48
+    ],
+    [
+     "move_stapler_pad",
+     50,
+     48
+    ],
+    [
+     "open_laptop",
+     50,
+     44
+    ],
+    [
+     "open_microwave",
+     50,
+     48
+    ],
+    [
+     "pick_diverse_bottles",
+     35,
+     30
+    ],
+    [
+     "pick_dual_bottles",
+     50,
+     50
+    ],
+    [
+     "place_a2b_left",
+     50,
+     44
+    ],
+    [
+     "place_a2b_right",
+     50,
+     41
+    ],
+    [
+     "place_bread_basket",
+     50,
+     49
+    ],
+    [
+     "place_bread_skillet",
+     49,
+     28
+    ],
+    [
+     "place_burger_fries",
+     50,
+     50
+    ],
+    [
+     "place_can_basket",
+     50,
+     46
+    ],
+    [
+     "place_cans_plasticbox",
+     50,
+     50
+    ],
+    [
+     "place_container_plate",
+     49,
+     40
+    ],
+    [
+     "place_dual_shoes",
+     46,
+     46
+    ],
+    [
+     "place_empty_cup",
+     50,
+     45
+    ],
+    [
+     "place_fan",
+     49,
+     48
+    ],
+    [
+     "place_mouse_pad",
+     50,
+     50
+    ],
+    [
+     "place_object_basket",
+     50,
+     38
+    ],
+    [
+     "place_object_scale",
+     50,
+     41
+    ],
+    [
+     "place_object_stand",
+     50,
+     50
+    ],
+    [
+     "place_phone_stand",
+     50,
+     42
+    ],
+    [
+     "place_shoe",
+     50,
+     44
+    ],
+    [
+     "press_stapler",
+     50,
+     49
+    ],
+    [
+     "put_bottles_dustbin",
+     50,
+     41
+    ],
+    [
+     "put_object_cabinet",
+     50,
+     15
+    ],
+    [
+     "rotate_qrcode",
+     50,
+     50
+    ],
+    [
+     "scan_object",
+     50,
+     21
+    ],
+    [
+     "shake_bottle_horizontally",
+     25,
+     25
+    ],
+    [
+     "shake_bottle",
+     25,
+     25
+    ],
+    [
+     "stack_blocks_three",
+     50,
+     50
+    ],
+    [
+     "stack_blocks_two",
+     50,
+     50
+    ],
+    [
+     "stack_bowls_three",
+     50,
+     29
+    ],
+    [
+     "stack_bowls_two",
+     50,
+     38
+    ],
+    [
+     "stamp_seal",
+     50,
+     26
+    ],
+    [
+     "turn_switch",
+     50,
+     42
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp16/eval_seeds.md",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp16/eval_seeds_status.json",
+    "/home1/ubhuwani/agentic-robotics-research/notes/research/PROPOSAL_A_diverse_self_improvement_v2.md"
+   ],
+   "notes": "310/2198 figure is from PROPOSAL_A v2 (its per-task table uses 'fails on', e.g. place_bread_skillet 15/39, which differs slightly from eval_seeds.md 49 valid / 28 ok)."
+  },
+  {
+   "id": "exp17-skill-library-selector-accuracy",
+   "experiment": "Exp 17",
+   "thread": "skill libraries (RATS portfolios)",
+   "date": "2026-11-18",
+   "title": "VLM skill selector accuracy vs library size (Qwen3-VL-8B), all 50 tasks",
+   "policy": "Qwen3-VL-8B selector over skill libraries L5–L100",
+   "setting": "50 tasks, valid scenes, seeds 100000–100019, 2718 calls per size",
+   "status": "final",
+   "headline": "Most-specialized accuracy 86.2% (L5), 89.7% (L10), 80.8% (L25), 81.4% (L50), collapses to 55.1% at L100 (24.6% too general)",
+   "columns": [
+    "library size",
+    "accuracy",
+    "too general",
+    "wrong sibling",
+    "unrelated",
+    "in tokens",
+    "latency s"
+   ],
+   "rows": [
+    [
+     5,
+     "86.2%",
+     "0.0%",
+     "0.0%",
+     "13.8%",
+     419,
+     0.156
+    ],
+    [
+     10,
+     "89.7%",
+     "0.0%",
+     "0.0%",
+     "9.6%",
+     510,
+     0.133
+    ],
+    [
+     25,
+     "80.8%",
+     "3.6%",
+     "4.5%",
+     "11.1%",
+     782,
+     0.236
+    ],
+    [
+     50,
+     "81.4%",
+     "1.3%",
+     "5.8%",
+     "11.3%",
+     1162,
+     0.352
+    ],
+    [
+     100,
+     "55.1%",
+     "24.6%",
+     "13.5%",
+     "6.0%",
+     1895,
+     0.344
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp17/RESULTS.md",
+    "/scratch2/ubhuwani/robotwin/exp17/tables/tables_20261118_182513.md",
+    "/scratch2/ubhuwani/robotwin/exp17/master_table.parquet"
+   ],
+   "notes": "Earlier table snapshots tables_20261118_133615..182513.md and master_table_2026111*_*.csv are intermediate versions."
+  },
+  {
+   "id": "exp17-oracle-execution-vs-pi05",
+   "experiment": "Exp 17",
+   "thread": "skill libraries (RATS portfolios)",
+   "date": "2026-11-18",
+   "title": "Oracle skill-library execution vs π0.5 vs scripted expert, hard-20 tasks",
+   "policy": "π0.5 RoboTwin official ckpt (task-name prompt) vs oracle skill libraries L5–L100 (GT poses) vs expert",
+   "setting": "RoboTwin demo_clean, hard-20, 386 paired (task, seed), seeds 100000–100019",
+   "status": "final",
+   "headline": "π0.5 57.5%; oracle L5 34.5 → L10 42.2 → L25 54.1 → L50 61.1 → L100 65.0%; expert 73.8%",
+   "columns": [
+    "task",
+    "pi0.5",
+    "L5",
+    "L10",
+    "L25",
+    "L50",
+    "L100",
+    "expert"
+   ],
+   "rows": [
+    [
+     "click_bell",
+     "9/20",
+     "20/20",
+     "20/20",
+     "20/20",
+     "20/20",
+     "20/20",
+     "20/20"
+    ],
+    [
+     "blocks_ranking_size",
+     "8/20",
+     "17/20",
+     "17/20",
+     "18/20",
+     "18/20",
+     "17/20",
+     "17/20"
+    ],
+    [
+     "hanging_mug",
+     "8/20",
+     "0/20",
+     "0/20",
+     "0/20",
+     "0/20",
+     "0/20",
+     "17/20"
+    ],
+    [
+     "place_mouse_pad",
+     "11/20",
+     "20/20",
+     "20/20",
+     "20/20",
+     "20/20",
+     "19/20",
+     "20/20"
+    ],
+    [
+     "stamp_seal",
+     "9/20",
+     "18/20",
+     "18/20",
+     "17/20",
+     "18/20",
+     "18/20",
+     "14/20"
+    ],
+    [
+     "pick_diverse_bottles",
+     "5/9",
+     "0/9",
+     "0/9",
+     "0/9",
+     "9/9",
+     "9/9",
+     "7/9"
+    ],
+    [
+     "click_alarmclock",
+     "15/20",
+     "4/20",
+     "17/20",
+     "16/20",
+     "16/20",
+     "16/20",
+     "16/20"
+    ],
+    [
+     "move_stapler_pad",
+     "10/20",
+     "0/20",
+     "0/20",
+     "20/20",
+     "20/20",
+     "4/20",
+     "18/20"
+    ],
+    [
+     "scan_object",
+     "9/20",
+     "0/20",
+     "0/20",
+     "0/20",
+     "0/20",
+     "0/20",
+     "5/20"
+    ],
+    [
+     "turn_switch",
+     "12/20",
+     "0/20",
+     "0/20",
+     "0/20",
+     "16/20",
+     "16/20",
+     "18/20"
+    ],
+    [
+     "place_object_scale",
+     "14/20",
+     "14/20",
+     "14/20",
+     "16/20",
+     "17/20",
+     "17/20",
+     "14/20"
+    ],
+    [
+     "place_dual_shoes",
+     "13/17",
+     "0/17",
+     "0/17",
+     "0/17",
+     "0/17",
+     "0/17",
+     "12/17"
+    ],
+    [
+     "handover_block",
+     "12/20",
+     "0/20",
+     "2/20",
+     "0/20",
+     "0/20",
+     "13/20",
+     "17/20"
+    ],
+    [
+     "place_bread_basket",
+     "13/20",
+     "12/20",
+     "12/20",
+     "13/20",
+     "13/20",
+     "15/20",
+     "16/20"
+    ],
+    [
+     "open_microwave",
+     "12/20",
+     "0/20",
+     "4/20",
+     "4/20",
+     "4/20",
+     "18/20",
+     "16/20"
+    ],
+    [
+     "stack_bowls_three",
+     "16/20",
+     "0/20",
+     "0/20",
+     "18/20",
+     "18/20",
+     "19/20",
+     "8/20"
+    ],
+    [
+     "place_a2b_left",
+     "13/20",
+     "15/20",
+     "15/20",
+     "15/20",
+     "15/20",
+     "17/20",
+     "17/20"
+    ],
+    [
+     "place_phone_stand",
+     "12/20",
+     "12/20",
+     "12/20",
+     "20/20",
+     "20/20",
+     "14/20",
+     "14/20"
+    ],
+    [
+     "put_object_cabinet",
+     "4/20",
+     "0/20",
+     "0/20",
+     "0/20",
+     "0/20",
+     "1/20",
+     "1/20"
+    ],
+    [
+     "press_stapler",
+     "17/20",
+     "1/20",
+     "12/20",
+     "12/20",
+     "12/20",
+     "18/20",
+     "18/20"
+    ],
+    [
+     "TOTAL %",
+     "57.5",
+     "34.5",
+     "42.2",
+     "54.1",
+     "61.1",
+     "65.0",
+     "73.8"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp17/RESULTS.md",
+    "/scratch2/ubhuwani/robotwin/exp17/pi05_ref/",
+    "/scratch2/ubhuwani/robotwin/exp17/per_task/"
+   ],
+   "notes": "McNemar vs π0.5: L100 p=0.027 (+95/-66); expert p=8.86e-07. π0.5 rows here used the task NAME as prompt; Exp 19 with official prompts gives blocks 31/50, stamp 17/50 on other seeds."
+  },
+  {
+   "id": "exp17-flat-vs-hier-selection",
+   "experiment": "Exp 17 Stage 5",
+   "thread": "skill libraries (RATS portfolios)",
+   "date": "2026-11-22",
+   "title": "Flat vs hierarchical skill selection (selection only)",
+   "policy": "Qwen3-VL-8B",
+   "setting": "13,590 slots, all 50 tasks, 5 sizes",
+   "status": "final",
+   "headline": "At L100: hier 63.8% vs flat2 58.1% vs flat v1 55.1% (hard-20: hier 72.4%); hier over-descends at L25/L50 (72.8/78.3)",
+   "columns": [
+    "structure",
+    "L5",
+    "L10",
+    "L25",
+    "L50",
+    "L100"
+   ],
+   "rows": [
+    [
+     "flat v1",
+     86.2,
+     89.7,
+     80.8,
+     81.4,
+     55.1
+    ],
+    [
+     "flat2",
+     88.2,
+     90.9,
+     78.0,
+     81.7,
+     58.1
+    ],
+    [
+     "hier",
+     89.9,
+     89.6,
+     72.8,
+     78.3,
+     63.8
+    ],
+    [
+     "hier (hard-20 only)",
+     92.0,
+     92.0,
+     77.9,
+     83.8,
+     72.4
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp17/RESULTS.md",
+    "/scratch2/ubhuwani/robotwin/exp17/tables/S5_scores_20261122_094339.md"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "exp17-chain-plan-selection",
+   "experiment": "Exp 17",
+   "thread": "skill libraries (RATS portfolios)",
+   "date": "2026-11-22",
+   "title": "Chain / plan selection scores (whole skill chains chosen by the VLM)",
+   "policy": "Qwen3-VL-8B",
+   "setting": "4750 calls per mode, all50 and hard20",
+   "status": "final",
+   "headline": "chain mode all50 slot acc 89.6/92.9/82.0/86.2/58.7% (L5..L100), chain all-correct 79.6→41.7%; plan mode slot acc 84.8→47.5%",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp17/tables/chain_plan_scores_20261122_011611.md"
+   ],
+   "notes": "Full table in source."
+  },
+  {
+   "id": "exp17-chain-sanity-vs-expert",
+   "experiment": "Exp 17 sanity",
+   "thread": "skill libraries (RATS portfolios)",
+   "date": "2026-11-18",
+   "title": "Skill-chain sanity: chain with expert params vs chain with L5 labels vs RoboTwin expert",
+   "policy": "scripted skill chains",
+   "setting": "50 tasks, seeds 100000–100002, 145 valid (task, seed)",
+   "status": "final",
+   "headline": "expert 114/145, chain_exp 114/145 (133/145 agree), chain_L5 29/145 (v1); L5 v2 57/145",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp17/chains/sanity_L5_vs_expert.md",
+    "/scratch2/ubhuwani/robotwin/exp17/BUILD_LOG.md",
+    "/scratch2/ubhuwani/robotwin/data/experiments/exp17_sanity_v1/"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "exp17-v2-predebug-3seed",
+   "experiment": "Exp 17 v2",
+   "thread": "skill libraries (perception-based primitives)",
+   "date": "2026-11-22",
+   "title": "v2 library 3-seed oracle check (pre-debug)",
+   "policy": "v2 skill library",
+   "setting": "50 tasks, seeds 100000–100002, demo_clean",
+   "status": "partial",
+   "headline": "L5 38/145, L10 43/145, L25 38/145, L50 34/145, L100 25/66, expert 114/145",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp17/v2/sanity/summary_predebug_v1.md",
+    "/scratch2/ubhuwani/robotwin/exp17/BUILD_LOG.md"
+   ],
+   "notes": "Pre-debug snapshot (code bbd3591e); later v2 debug runs not summarized."
+  },
+  {
+   "id": "exp18-strategy-gates",
+   "experiment": "Exp 18 pilot",
+   "thread": "diverse strategies / failure recovery",
+   "date": "2026-11-23",
+   "title": "Grasp-strategy pilot (T/F/L/O corridors) under blockers — gates G1/G2",
+   "policy": "scripted v2 grasp strategies (perception-only)",
+   "setting": "move_can_pot, place_empty_cup, move_pillbottle_pad; seeds 400001–400010, n=10",
+   "status": "abandoned",
+   "headline": "Gate 2 clean: can F 8 T 4 L 4 O 9; cup F 10 T 4 L 2 O 6; pill F 5 T 3 L 0 O 2 (G1 pass on can+cup); G2 with blockers FAILED (can 0 everywhere; cup only P3 meets G2) — arm comparison never run",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp18/BUILD_LOG.md"
+   ],
+   "notes": "Gate 1 (earlier design) failed: all ≤20%. 6 jobs, 3.1 GPU-h."
+  },
+  {
+   "id": "exp19-pilot-data-arms",
+   "experiment": "Exp 19",
+   "thread": "self-improvement / repair data",
+   "date": "2026-11-23",
+   "title": "Data generation: π0.5 rollouts with privileged failure monitor, branches A (continue) / C (takeover) / D (repair one slot)",
+   "policy": "π0.5 RoboTwin official ckpt + expert-API repair/takeover skills",
+   "setting": "blocks_ranking_size 160 seeds, stamp_seal 240 seeds (400000+)",
+   "status": "final",
+   "headline": "blocks: first failures 89, C recovers 3/89 vs D 29/89 (p~3e-8); stamp: first failures 133, C 72/133 vs D 60/133 (p=0.023 for C)",
+   "columns": [
+    "task",
+    "seeds ok",
+    "pi0.5 success",
+    "first failures",
+    "A success",
+    "A recovers after flag",
+    "C success",
+    "D success"
+   ],
+   "rows": [
+    [
+     "blocks_ranking_size",
+     "160/160",
+     71,
+     89,
+     91,
+     "20/89",
+     "3/89",
+     "29/89"
+    ],
+    [
+     "stamp_seal",
+     "240/240",
+     107,
+     133,
+     113,
+     "6/133",
+     "72/133",
+     "60/133"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp19/DATA_ARMS_20261123_114348.md",
+    "/scratch2/ubhuwani/robotwin/exp19/BUILD_LOG.md"
+   ],
+   "notes": "Earlier snapshots DATA_ARMS_20261122_225557.md and DATA_ARMS_20261123_114034.md."
+  },
+  {
+   "id": "exp19-finetuned-arms-eval",
+   "experiment": "Exp 19",
+   "thread": "self-improvement / repair data",
+   "date": "2026-11-29",
+   "title": "π0.5 fine-tuned on 50 stamp_seal demos from 4 sources: (a) self-imitation, (b) expert from scratch, (c) takeover, (d) repair",
+   "policy": "exp19_{a,b,c,d}_stamp_v1 @5000 (Exp16-control recipe, from π0.5 RoboTwin ckpt) vs base",
+   "setting": "Exp16 eval seeds 300000–300049, official prompts, fixed H=25, seeded noise; stamp_seal (on-task) + blocks_ranking_size (off-task interference)",
+   "status": "final",
+   "headline": "stamp_seal: base 17/50, (a) self-imitation 21/50, (b) expert 30/50, (c) takeover 35/50, (d) repair 32/50; blocks (off-task): base 31/50 → a 19, b 26, c 27, d 22",
+   "columns": [
+    "arm",
+    "stamp_seal",
+    "blocks_ranking_size (off-task)",
+    "final train loss (step 4900)"
+   ],
+   "rows": [
+    [
+     "base π0.5",
+     "17/50",
+     "31/50",
+     ""
+    ],
+    [
+     "(a) self-imitation",
+     "21/50",
+     "19/50",
+     0.0003
+    ],
+    [
+     "(b) expert demos",
+     "30/50",
+     "26/50",
+     0.0002
+    ],
+    [
+     "(c) takeover",
+     "35/50",
+     "27/50",
+     0.0006
+    ],
+    [
+     "(d) repair",
+     "32/50",
+     "22/50",
+     0.0003
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp19/eval/",
+    "/scratch2/ubhuwani/robotwin/exp19/RESULTS_20261122_225557.md",
+    "/scratch2/ubhuwani/robotwin/exp19/logs/e19_train_a_7093957.out",
+    "/scratch2/ubhuwani/robotwin/exp19/logs/e19_train_c_7093956.out"
+   ],
+   "notes": "LIKELY 'LOST' RESULT: never written up in any doc I found. Counts computed by me from eval/<arm>/<task>/index_e*.jsonl (50 unique seeds each; base stamp excludes index_smoke.jsonl which adds 1/2). No McNemar computed. Pilot power: only ≥~15pp differences detectable. Training: 5k steps, 2 GPUs; d first run (7093955) hung/timed out, d2 7095596 is the one evaluated."
+  },
+  {
+   "id": "finetune-losses-exp7-9-13-14",
+   "experiment": "Exp 7 / 9 / 13 / 14 training",
+   "thread": "π0.5 fine-tuning",
+   "date": "2026-11-14",
+   "title": "First/last logged training loss of single-task π0.5 fine-tunes",
+   "policy": "π0.5 RoboTwin ckpt (or π0.5 base for *_base) fine-tunes",
+   "setting": "per-task, 5k steps (10k for *_base, ≤1k for *_light)",
+   "status": "final",
+   "headline": "Action-only FT losses end at 0.0001–0.0010; edit-flow (subgoal) FT ends 0.20–0.32 full, 0.25–0.45 LoRA",
+   "columns": [
+    "job",
+    "loss step 0",
+    "last logged step",
+    "last loss"
+   ],
+   "rows": [
+    [
+     "exp7 control",
+     "0.0054",
+     "4900",
+     "0.0005"
+    ],
+    [
+     "exp7 reasoned",
+     "0.0055",
+     "4900",
+     "0.0005"
+    ],
+    [
+     "exp9 mouse control",
+     "0.0023",
+     "4900",
+     "0.0002"
+    ],
+    [
+     "exp9 mouse reasoned",
+     "0.0031",
+     "4900",
+     "0.0002"
+    ],
+    [
+     "exp9 mug control",
+     "0.0031",
+     "4900",
+     "0.0004"
+    ],
+    [
+     "exp9 mug reasoned",
+     "0.0030",
+     "4900",
+     "0.0004"
+    ],
+    [
+     "exp9 mouse control base",
+     "0.0918",
+     "9900",
+     "0.0005"
+    ],
+    [
+     "exp9 mouse reasoned base",
+     "0.0883",
+     "9900",
+     "0.0005"
+    ],
+    [
+     "exp9 mug control base",
+     "0.1253",
+     "9900",
+     "0.0007"
+    ],
+    [
+     "exp9 mug reasoned base",
+     "0.1241",
+     "9900",
+     "0.0007"
+    ],
+    [
+     "exp9 mouse control light",
+     "0.0023",
+     "900",
+     "0.0005"
+    ],
+    [
+     "exp9 mouse reasoned light",
+     "0.0030",
+     "900",
+     "0.0005"
+    ],
+    [
+     "exp9 mug control light",
+     "0.0031",
+     "900",
+     "0.0010"
+    ],
+    [
+     "exp9 mug reasoned light",
+     "0.0030",
+     "900",
+     "0.0010"
+    ],
+    [
+     "exp13 bell ckpt",
+     "0.0042",
+     "4900",
+     "0.0001"
+    ],
+    [
+     "exp13 bell control",
+     "0.0007",
+     "4900",
+     "0.0001"
+    ],
+    [
+     "exp13 cabinet ckpt",
+     "0.0722",
+     "4900",
+     "0.0004"
+    ],
+    [
+     "exp13 cabinet control",
+     "0.0560",
+     "4900",
+     "0.0004"
+    ],
+    [
+     "exp13 mouse ckpt",
+     "0.0230",
+     "4900",
+     "0.0003"
+    ],
+    [
+     "exp13 mug ckpt",
+     "0.0177",
+     "4900",
+     "0.0005"
+    ],
+    [
+     "exp13 switch ckpt",
+     "0.0098",
+     "4900",
+     "0.0002"
+    ],
+    [
+     "exp13 switch control",
+     "0.0041",
+     "4900",
+     "0.0002"
+    ],
+    [
+     "exp14 bell editflow",
+     "0.8074",
+     "4900",
+     "0.3205"
+    ],
+    [
+     "exp14 bell editflow lora",
+     "0.8076",
+     "4900",
+     "0.4529"
+    ],
+    [
+     "exp14 bell control lora r2",
+     "0.0006",
+     "4900",
+     "0.0001"
+    ],
+    [
+     "exp14 cabinet editflow",
+     "0.5516",
+     "4900",
+     "0.2322"
+    ],
+    [
+     "exp14 cabinet editflow lora",
+     "0.5521",
+     "4900",
+     "0.2953"
+    ],
+    [
+     "exp14 cabinet control lora",
+     "0.0563",
+     "4900",
+     "0.0006"
+    ],
+    [
+     "exp14 mouse editflow",
+     "0.4047",
+     "4900",
+     "0.2131"
+    ],
+    [
+     "exp14 mouse editflow lora r2",
+     "0.4048",
+     "4900",
+     "0.2708"
+    ],
+    [
+     "exp14 mouse control lora",
+     "0.0023",
+     "4900",
+     "0.0003"
+    ],
+    [
+     "exp14 mug editflow",
+     "0.5010",
+     "4900",
+     "0.2027"
+    ],
+    [
+     "exp14 mug editflow lora",
+     "0.5012",
+     "4900",
+     "0.2465"
+    ],
+    [
+     "exp14 mug control lora",
+     "0.0031",
+     "4900",
+     "0.0006"
+    ],
+    [
+     "exp14 switch editflow",
+     "0.5890",
+     "4900",
+     "0.2855"
+    ],
+    [
+     "exp14 switch editflow lora",
+     "0.5891",
+     "4900",
+     "0.3849"
+    ],
+    [
+     "exp14 switch control lora",
+     "0.0041",
+     "4900",
+     "0.0002"
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/jobs/ (exp7_train_*, exp9_train_*, exp13_train_*, exp14_train_* .out)"
+   ],
+   "notes": "Single-minibatch losses from the openpi log lines 'Step N: grad_norm=…, loss=…'; noisy. Several earlier attempts crashed/were preempted (empty logs or stopped at step 200–2500) and are omitted. exp10_train log has no loss lines."
+  },
+  {
+   "id": "eh-exp3-fixed10-extra",
+   "experiment": "Exp 3 (extra fixed-10 cells)",
+   "thread": "execution horizon",
+   "date": "2026-10-26",
+   "title": "Extra fixed H=10 runs on click_bell and stamp_seal (Exp 3 harness)",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint",
+   "setting": "RoboTwin demo_clean, Exp 3 paired seeds",
+   "status": "partial",
+   "headline": "click_bell fixed 10: 16/37; stamp_seal fixed 10: 5/6",
+   "source": [
+    "/scratch2/ubhuwani/robotwin/exp3_results/main/click_bell_fixed_10_sf10_*.jsonl",
+    "/scratch2/ubhuwani/robotwin/exp3_results/main/stamp_seal_fixed_10_sf10_*.jsonl"
+   ],
+   "notes": "Counted by me; not reported in exp3_tables.md (incomplete)."
+  },
+  {
+   "id": "task-catalog-pi05-fixed25",
+   "experiment": "Task catalog",
+   "thread": "failure modes / task selection",
+   "date": "2026-11-04",
+   "title": "Per-task π0.5 success (fixed 25, demo_clean) pooled over earlier experiments, with failure families",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint, fixed 25",
+   "setting": "50 RoboTwin tasks, 9–109 seeds per task",
+   "status": "final",
+   "headline": "Lowest: hanging_mug 31%, click_bell 32%, place_mouse_pad 40%, put_object_cabinet 40%, turn_switch 52%, blocks_ranking_size 53%",
+   "columns": [
+    "task",
+    "family",
+    "success %",
+    "seeds"
+   ],
+   "rows": [
+    [
+     "hanging_mug",
+     "A",
+     31,
+     70
+    ],
+    [
+     "place_mouse_pad",
+     "A",
+     40,
+     67
+    ],
+    [
+     "move_stapler_pad",
+     "A",
+     55,
+     66
+    ],
+    [
+     "stamp_seal",
+     "A",
+     58,
+     105
+    ],
+    [
+     "place_dual_shoes",
+     "A",
+     74,
+     69
+    ],
+    [
+     "handover_block",
+     "A",
+     76,
+     107
+    ],
+    [
+     "place_phone_stand",
+     "A",
+     78,
+     72
+    ],
+    [
+     "place_a2b_left",
+     "A",
+     81,
+     64
+    ],
+    [
+     "stack_blocks_three",
+     "A",
+     85,
+     27
+    ],
+    [
+     "place_object_stand",
+     "A",
+     90,
+     29
+    ],
+    [
+     "place_container_plate",
+     "A",
+     96,
+     25
+    ],
+    [
+     "blocks_ranking_size",
+     "B",
+     53,
+     72
+    ],
+    [
+     "pick_diverse_bottles",
+     "B",
+     70,
+     56
+    ],
+    [
+     "place_object_basket",
+     "B",
+     78,
+     18
+    ],
+    [
+     "put_bottles_dustbin",
+     "B",
+     79,
+     19
+    ],
+    [
+     "move_can_pot",
+     "B",
+     83,
+     29
+    ],
+    [
+     "stack_bowls_three",
+     "B",
+     85,
+     109
+    ],
+    [
+     "place_empty_cup",
+     "B",
+     88,
+     26
+    ],
+    [
+     "stack_bowls_two",
+     "B",
+     91,
+     22
+    ],
+    [
+     "blocks_ranking_rgb",
+     "B",
+     93,
+     30
+    ],
+    [
+     "grab_roller",
+     "B",
+     96,
+     28
+    ],
+    [
+     "pick_dual_bottles",
+     "B",
+     97,
+     29
+    ],
+    [
+     "click_bell",
+     "C",
+     32,
+     100
+    ],
+    [
+     "turn_switch",
+     "C",
+     52,
+     61
+    ],
+    [
+     "open_microwave",
+     "C",
+     64,
+     75
+    ],
+    [
+     "click_alarmclock",
+     "C",
+     70,
+     69
+    ],
+    [
+     "press_stapler",
+     "C",
+     81,
+     70
+    ],
+    [
+     "open_laptop",
+     "C",
+     100,
+     29
+    ],
+    [
+     "beat_block_hammer",
+     "C",
+     100,
+     19
+    ],
+    [
+     "place_fan",
+     "D",
+     78,
+     23
+    ],
+    [
+     "place_object_scale",
+     "D",
+     79,
+     71
+    ],
+    [
+     "place_a2b_right",
+     "D",
+     79,
+     24
+    ],
+    [
+     "move_pillbottle_pad",
+     "D",
+     85,
+     20
+    ],
+    [
+     "rotate_qrcode",
+     "D",
+     86,
+     28
+    ],
+    [
+     "move_playingcard_away",
+     "D",
+     93,
+     30
+    ],
+    [
+     "scan_object",
+     "E",
+     66,
+     76
+    ],
+    [
+     "place_bread_basket",
+     "E",
+     72,
+     69
+    ],
+    [
+     "dump_bin_bigbin",
+     "E",
+     87,
+     15
+    ],
+    [
+     "place_cans_plasticbox",
+     "E",
+     87,
+     30
+    ],
+    [
+     "place_can_basket",
+     "E",
+     87,
+     23
+    ],
+    [
+     "place_bread_skillet",
+     "E",
+     89,
+     9
+    ],
+    [
+     "place_burger_fries",
+     "E",
+     93,
+     28
+    ],
+    [
+     "put_object_cabinet",
+     "F",
+     40,
+     83
+    ],
+    [
+     "lift_pot",
+     "F",
+     85,
+     13
+    ],
+    [
+     "place_shoe",
+     "-",
+     96,
+     26
+    ],
+    [
+     "adjust_bottle",
+     "-",
+     100,
+     19
+    ],
+    [
+     "handover_mic",
+     "-",
+     100,
+     24
+    ],
+    [
+     "shake_bottle",
+     "-",
+     100,
+     17
+    ],
+    [
+     "shake_bottle_horizontally",
+     "-",
+     100,
+     17
+    ],
+    [
+     "stack_blocks_two",
+     "-",
+     100,
+     30
+    ]
+   ],
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/task_catalog/task_catalog.md",
+    "/scratch2/ubhuwani/robotwin/data/task_catalog/task_catalog.csv",
+    "/scratch2/ubhuwani/robotwin/data/task_catalog/precision_tasks.csv",
+    "/scratch2/ubhuwani/robotwin/data/catalog.csv"
+   ],
+   "notes": "Families: A center before release, B lift clear, C press fully, D grip/carry, E continue to next stage, F coordinate arms. data/catalog.csv (3.2 MB) is the per-episode union of Exp1–5 runs (experiment, subset, task, condition, H, seed, success, …) — the raw source for such pools."
+  },
+  {
+   "id": "overnight-exp5-derived-facts",
+   "experiment": "Exp 1/3/4/5 re-analysis",
+   "thread": "execution horizon / diagnosis",
+   "date": "2026-10-29",
+   "title": "Derived facts from existing data: method plateau, seed all-or-nothing, retry flips, uncertainty AUROC, throughput",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint",
+   "setting": "Exp 5 (702 paired seeds), Exp 1/3/4 repeats, Exp 4 probes (24 tasks), 4,533 Exp 5 episodes",
+   "status": "final",
+   "headline": "Methods plateau (fixed 63.0, PACE 62.4, BID 61.7, RTC 62.0, gripper 61.5, unc 55.7); per-task oracle 71.0 vs permutation null 68.1; seeds 0/6 methods succeed 15%, 6/6 31%; P(fail again|fail) 0.68; spread→failure AUROC 0.56–0.68; ~43 episodes/GPU-h",
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/OVERNIGHT_FINAL_REPORT.md"
+   ],
+   "notes": "Numbers from an intermediate Exp 5 snapshot (n=29–50/task), slightly different from final exp5_table_v3.md. π0.5 inference ≈6% of episode time, ~90% SAPIEN physics + rendering."
+  },
+  {
+   "id": "modes-strategy-debug",
+   "experiment": "Modes (diverse strategies) debug",
+   "thread": "diverse strategies",
+   "date": "2026-11-26",
+   "title": "Scripted alternative strategies S1–S4 on 5 tasks: debug success",
+   "policy": "scripted strategies (src/modes/strategies.py)",
+   "setting": "5 tasks, 3–4 seeds (jobs 7126732, 7127996)",
+   "status": "smoke",
+   "headline": "OK ≥30%: mouse S1 3/3, S2 2/4, S3 3/4, S4 2/4; stapler S1 3/3, S2 3/3, S3 3/4; cup S1 2/3; phone S1 2/3, S3 2/4; bowls S1 3/3, S3 2/3. Broken: stapler S4 0/4, cup S2 1/4, S3 0/4, S4 0/4, phone S2 0/4, S4 0/4, bowls S2 1/4, S4 0/4",
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/modes/docs/STATUS.md",
+    "/home1/ubhuwani/repos/diverse-strategies/docs/STATUS.md",
+    "/scratch2/ubhuwani/robotwin/data/experiments/modes/"
+   ],
+   "notes": "No VLA training/eval done for modes. Smoke 7111492 trials in data/experiments/modes/trials/."
+  },
+  {
+   "id": "world-state-masking-prelim",
+   "experiment": "World-state masking prelim (vla-perception)",
+   "thread": "perception / world state",
+   "date": "2026-12-02",
+   "title": "Image-edit (masking) sweep on frozen exp16 control @5000",
+   "policy": "exp16_mt_control @5000",
+   "setting": "10 hardest tasks, 50 seeds, randomized split (planned)",
+   "status": "unknown",
+   "headline": "No results yet — harness built, previews only; demo collection for randomized/cluttered policies submitted 2026-12-02",
+   "source": [
+    "/home1/ubhuwani/repos/vla-perception/docs/STATUS.md",
+    "/home1/ubhuwani/repos/vla-perception/docs/PRELIM_MASKING.md"
+   ],
+   "notes": "Included so the page shows it as pending."
+  },
+  {
+   "id": "robomimic-curriculum-square-epochs",
+   "experiment": "Dense-segment curriculum analysis",
+   "thread": "robomimic / MSK curriculum",
+   "date": "2026-08-25",
+   "title": "robomimic Square PH/MH success vs training epoch (100 matched-seed rollouts per checkpoint)",
+   "policy": "robomimic policy, 200 epochs, bs 256",
+   "setting": "Square PH and MH",
+   "status": "final",
+   "headline": "PH: 10% (ep25) → 58 → 75 → 77 → 86 → 88 → 87 → 89% (ep200); MH: 1% → 15 → 47 → 62 → 77 → 81 → 78 → 78%",
+   "columns": [
+    "dataset",
+    "25",
+    "50",
+    "75",
+    "100",
+    "125",
+    "150",
+    "175",
+    "200"
+   ],
+   "rows": [
+    [
+     "PH",
+     "10%",
+     "58%",
+     "75%",
+     "77%",
+     "86%",
+     "88%",
+     "87%",
+     "89%"
+    ],
+    [
+     "MH",
+     "1%",
+     "15%",
+     "47%",
+     "62%",
+     "77%",
+     "81%",
+     "78%",
+     "78%"
+    ]
+   ],
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/CURRICULUM_LEARNING_REPORT.md"
+   ],
+   "notes": "Date from file mtime. Report also has MSK dense-segment quality metrics per epoch (dense % PH 54.9→44.7)."
+  },
+  {
+   "id": "robomimic-weighted-resampling-square",
+   "experiment": "Dense/sparse weighted resampling (Table 1)",
+   "thread": "robomimic / MSK curriculum",
+   "date": "2026-09-01",
+   "title": "Square success vs dense-resampling probability p and #demos (3 seeds)",
+   "policy": "robomimic policy trained with MSK dense/sparse resampling",
+   "setting": "Square, demos {50,100,200}, p ∈ {0.3..0.7}, 3 seeds, 100 eval eps",
+   "status": "final",
+   "headline": "200 demos: 0.843 (p=0.3) → 0.910 (p=0.6); 100 demos: 0.827 (p=0.3) → 0.740 (p=0.7); significant opposite slopes",
+   "columns": [
+    "# demos",
+    "p=0.3",
+    "p=0.4",
+    "p=0.5",
+    "p=0.6",
+    "p=0.7"
+   ],
+   "rows": [
+    [
+     "50",
+     "0.620±0.041",
+     "0.577±0.031",
+     "0.627±0.012",
+     "0.600±0.029",
+     "0.587±0.031"
+    ],
+    [
+     "100",
+     "0.827±0.021",
+     "0.820±0.016",
+     "0.780±0.014",
+     "0.753±0.026",
+     "0.740±0.028"
+    ],
+    [
+     "200",
+     "0.843±0.046",
+     "0.867±0.005",
+     "0.900±0.022",
+     "0.910±0.016",
+     "0.897±0.021"
+    ]
+   ],
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/WEIGHTED_RESAMPLING_REPORT.md"
+   ],
+   "notes": "Regression: 100 demos slope −0.204 (p=0.007); 200 demos +0.150 (p=0.020). Tool Hang rows withheld (anomalies)."
+  },
+  {
+   "id": "robomimic-targeted-collection-square",
+   "experiment": "Targeted-collection ablation (Exp 2 of resampling report)",
+   "thread": "robomimic / MSK curriculum",
+   "date": "2026-09-01",
+   "title": "Adding 50 dense-only vs sparse-only demos to 50 Square demos",
+   "policy": "robomimic policy",
+   "setting": "Square, 3 seeds",
+   "status": "final",
+   "headline": "50 baseline 0.627±0.012; +50 dense-only 0.647±0.005; +50 sparse-only 0.777±0.053; 100 full 0.780±0.014",
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/WEIGHTED_RESAMPLING_REPORT.md"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "robomimic-toolhang-resampling-anomaly",
+   "experiment": "Tool Hang dense resampling sweep",
+   "thread": "robomimic / MSK curriculum",
+   "date": "2026-09-01",
+   "title": "Tool Hang dense-resampling sweep (45 runs queued)",
+   "policy": "robomimic policy, horizon 1000",
+   "setting": "Tool Hang, p×seed×demos",
+   "status": "abandoned",
+   "headline": "All 3 completed runs (p=0.3, 200 demos, seeds 1–3) success_rate=0.0 — unexplained; Table 1 withheld",
+   "source": [
+    "/home1/ubhuwani/agentic-robotics-research/notes/claude_notes/TOOL_HANG_REPORT.md"
+   ],
+   "notes": "Raw files dense_resample_results/ToolHang_*.json not located on disk."
+  }
+ ]
+}

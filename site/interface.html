@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One State, Two Readers: a live world state for VLAs</title>
+<style>
+  :root { --bg:#0b0f17; --panel:#121826; --line:#243049; --ink:#e6ecf5; --mute:#8a97ad; --accent:#4fc3ff; --held:#ffb547; --done:#5b6478; --dest:#7ee0a1; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:28px 32px 8px; max-width:1200px; margin:auto; }
+  h1 { margin:0 0 4px; font-size:24px; letter-spacing:.2px; }
+  .sub { color:var(--mute); margin:0; }
+  main { max-width:1200px; margin:auto; padding:16px 32px 40px; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .panel h2 { font-size:12px; text-transform:uppercase; letter-spacing:1.2px; color:var(--mute); margin:0 0 8px; font-weight:600; }
+  canvas { width:100%; display:block; border-radius:6px; }
+  .controls { display:flex; align-items:center; gap:10px; margin:14px 0 4px; flex-wrap:wrap; }
+  button { background:#1b2436; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; font:inherit; }
+  button.on { border-color:var(--accent); color:var(--accent); }
+  input[type=range] { flex:1; min-width:200px; accent-color:var(--accent); }
+  .mono { font:12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space:pre-wrap; color:#cfe3ff; }
+  .legend span { display:inline-block; margin-right:14px; color:var(--mute); font-size:12px; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  #events div { color:var(--mute); font-size:12px; }
+  #events b { color:var(--ink); font-weight:600; }
+  section.text { max-width:1200px; margin:auto; padding:0 32px 40px; color:#c7d0de; }
+  section.text h3 { color:var(--ink); margin:22px 0 6px; font-size:16px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  td, th { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { color:var(--mute); font-weight:600; }
+  .note { color:var(--mute); font-size:12px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>One State, Two Readers</h1>
+  <p class="sub">A live, labelled world state that the robot policy acts on and people can read and correct. Mock interface replaying a real RoboTwin demo (<span id="taskname"></span>), with ground-truth state.</p>
+</header>
+
+<main>
+  <div class="grid">
+    <div class="panel">
+      <h2>What the robot's cameras see (head + wrists) · <span id="viewmode">raw</span></h2>
+      <canvas id="cam"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Live world state (digital twin, top-down)</h2>
+      <canvas id="twin"></canvas>
+      <div class="legend" style="margin-top:8px">
+        <span><i class="dot" style="background:var(--accent)"></i>object</span>
+        <span><i class="dot" style="background:var(--held)"></i>held</span>
+        <span><i class="dot" style="background:var(--dest)"></i>destination</span>
+        <span><i class="dot" style="background:var(--done)"></i>done (masked for the VLA)</span>
+        <span><i class="dot" style="background:#ff5c8a"></i>grippers</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="play">Pause</button>
+    <input id="slider" type="range" min="0" value="0">
+    <span id="tlabel" class="note"></span>
+  </div>
+  <div class="controls">
+    <span class="note">What the VLA is shown:</span>
+    <button data-mode="raw" class="on">Raw</button>
+    <button data-mode="outline">Labels (human view)</button>
+    <button data-mode="mask">State masking (done objects hidden)</button>
+  </div>
+
+  <div class="grid" style="margin-top:12px">
+    <div class="panel">
+      <h2>State text (what a state-reading VLA receives)</h2>
+      <div id="stext" class="mono"></div>
+      <div class="note" style="margin-top:8px">Instruction: <span id="instr"></span></div>
+    </div>
+    <div class="panel">
+      <h2>Events (detected from the state, between VLA calls)</h2>
+      <div id="events"></div>
+    </div>
+  </div>
+</main>
+
+<section class="text">
+  <h3>Problem</h3>
+  <p>When a vision-language-action model (VLA) fails, the cause is invisible. It may have <b>misperceived</b> (wrong idea of where things are), <b>misattended</b> (right scene, wrong object), or <b>mis-acted</b> (right scene and focus, bad motion). Today all three look the same, so the default fix is more demonstrations, the most expensive one.</p>
+  <h3>Idea</h3>
+  <p>Keep a live world state: tracked objects with poses, held-by, roles and relations, built from the robot's 3 cameras by fast perception running in parallel to the slow VLA. The same state is shown to people. It drives what the VLA sees (masking distractors and finished objects, which gives the VLA memory without retraining), and it can be corrected with a click. Every method we found masks per frame with no memory, or needs a policy trained on its edits.</p>
+  <h3>Prelims (frozen π0.5, no VLA training)</h3>
+  <table>
+    <tr><th>#</th><th>Question</th><th>Test</th><th>Kill if</th></tr>
+    <tr><td>P1</td><td>How much failure is "seeing the wrong things"? Which edit style helps?</td><td>Oracle masks, 7 styles (hide, black, dim, blur, tint, …) on 14 tasks, clean vs clutter</td><td>no style closes ≥25% of the clutter gap</td></tr>
+    <tr><td>P2</td><td>Does a live state beat per-frame masking?</td><td>Hide finished objects using state roles vs per-frame noun masking, on sequential tasks with look-alike objects</td><td>gain &lt; 5 pp</td></tr>
+    <tr><td>P3</td><td>Can the state come from 3 cameras, and how much gain survives?</td><td>SAM 3 + depth + fusion + tracking vs ground truth (cm error, ID switches, held-by), then closed loop with perceived masks</td><td>&lt; 30% of the oracle gain</td></tr>
+  </table>
+  <p class="note">Ground truth here comes from replaying the demo in simulation. The deployed state comes from cameras only. Roles in this mock use a simple rule: containers are destinations, and an object released after being held is done.</p>
+</section>
+
+<script>
+const DATA = "data/place_cans_plasticbox_ep0/";
+const DEST = /(box|basket|plate|pad|bin|dustbin|skillet|tray|cabinet|stand|scale)/;
+let D, imgs = [], k = 0, playing = true, mode = "raw", roles = [];
+const cam = document.getElementById("cam"), twin = document.getElementById("twin");
+const cx = cam.getContext("2d"), tx = twin.getContext("2d");
+
+function computeRoles() {
+  // Per frame: role per object. Destination = container-like name; done = was held, now released and still.
+  const wasHeld = {};
+  roles = D.frames.map(f => {
+    const r = {};
+    for (const o of f.objects) {
+      if (o.held !== "-") wasHeld[o.name] = true;
+      r[o.name] = DEST.test(o.name) ? "dest" : (o.held !== "-" ? "held" : (wasHeld[o.name] ? "done" : "obj"));
+    }
+    return r;
+  });
+}
+function events() {
+  const out = [];
+  for (let i = 1; i < D.frames.length; i++) {
+    const a = D.frames[i - 1].objects, b = D.frames[i].objects;
+    b.forEach((o, j) => {
+      if (a[j] && a[j].held !== o.held) {
+        out.push({ i, txt: o.held === "-" ? `<b>${o.name}</b> released by ${a[j].held === "L" ? "left" : "right"} gripper`
+                                          : `<b>${o.name}</b> grasped by ${o.held === "L" ? "left" : "right"} gripper` });
+      }
+    });
+  }
+  return out;
+}
+let EV = [];
+
+function drawCam() {
+  const im = imgs[k]; if (!im || !im.complete) return;
+  cam.width = im.naturalWidth * 2; cam.height = im.naturalHeight * 2;
+  cx.imageSmoothingEnabled = true;
+  cx.drawImage(im, 0, 0, cam.width, cam.height);
+  const f = D.frames[k], R = roles[k], s = 2;
+  if (mode === "mask") {
+    // Mock: grey out finished objects (the real system removes them from the image the VLA sees).
+    for (const o of f.objects) if (R[o.name] === "done" && o.px) {
+      cx.fillStyle = "rgba(235,238,242,0.92)";
+      cx.beginPath(); cx.ellipse(o.px[0]*s, (o.px[1]-12)*s, 34, 46, 0, 0, 7); cx.fill();
+    }
+  }
+  if (mode !== "raw") {
+    for (const o of f.objects) if (o.px) {
+      const role = R[o.name]; if (mode === "mask" && role === "done") continue;
+      const col = role === "held" ? "#ffb547" : role === "dest" ? "#7ee0a1" : role === "done" ? "#8b93a7" : "#4fc3ff";
+      const x = o.px[0]*s, y = (o.px[1]-10)*s, w = DEST.test(o.name) ? 90 : 36, h = DEST.test(o.name) ? 60 : 46;
+      cx.strokeStyle = col; cx.lineWidth = 2; cx.shadowColor = col; cx.shadowBlur = 8;
+      // corner brackets
+      const L = 10, x0 = x - w, y0 = y - h, x1 = x + w, y1 = y + h;
+      cx.beginPath();
+      [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([px,py,dx,dy]) => { cx.moveTo(px+dx*L,py); cx.lineTo(px,py); cx.lineTo(px,py+dy*L); });
+      cx.stroke(); cx.shadowBlur = 0;
+      cx.font = "600 13px -apple-system, Segoe UI, sans-serif";
+      const tag = `${o.name}${o.held !== "-" ? " · held " + o.held : ""}`;
+      const tw = cx.measureText(tag).width + 10;
+      cx.fillStyle = "rgba(11,15,23,0.8)"; cx.fillRect(x0, y0 - 20, tw, 18);
+      cx.fillStyle = col; cx.fillText(tag, x0 + 5, y0 - 6);
+    }
+  }
+  document.getElementById("viewmode").textContent = { raw: "raw", outline: "labels", mask: "state masking" }[mode];
+}
+
+// Twin: world x in [-55,55] cm, y in [-45,25] cm, top-down (far side of the table at the top).
+const XR = [-55, 55], YR = [-45, 25];
+function W2C(x, y) { return [(x - XR[0]) / (XR[1] - XR[0]) * twin.width, (1 - (y - YR[0]) / (YR[1] - YR[0])) * twin.height]; }
+const trails = { L: [], R: [] };
+function drawTwin() {
+  twin.width = 640; twin.height = Math.round(640 * (YR[1]-YR[0]) / (XR[1]-XR[0]));
+  tx.fillStyle = "#0e1422"; tx.fillRect(0, 0, twin.width, twin.height);
+  // grid
+  tx.strokeStyle = "#1a2337"; tx.lineWidth = 1;
+  for (let x = -50; x <= 50; x += 10) { const [a] = W2C(x, 0); tx.beginPath(); tx.moveTo(a, 0); tx.lineTo(a, twin.height); tx.stroke(); }
+  for (let y = -40; y <= 20; y += 10) { const [, b] = W2C(0, y); tx.beginPath(); tx.moveTo(0, b); tx.lineTo(twin.width, b); tx.stroke(); }
+  // table edge
+  const [t0x, t0y] = W2C(-50, 20), [t1x, t1y] = W2C(50, -40);
+  tx.strokeStyle = "#2c3a58"; tx.lineWidth = 2; tx.strokeRect(t0x, t0y, t1x - t0x, t1y - t0y);
+  const f = D.frames[k], R = roles[k];
+  // gripper trails
+  const trailUpTo = (key, arr) => D.frames.slice(Math.max(0, k - 25), k + 1).map(fr => fr[key]);
+  [["left_tcp", "L"], ["right_tcp", "R"]].forEach(([key]) => {
+    const pts = trailUpTo(key);
+    tx.strokeStyle = "rgba(255,92,138,0.35)"; tx.lineWidth = 2; tx.beginPath();
+    pts.forEach((p, i) => { const [a, b] = W2C(p[0], p[1]); i ? tx.lineTo(a, b) : tx.moveTo(a, b); }); tx.stroke();
+  });
+  for (const o of f.objects) {
+    const role = R[o.name], [a, b] = W2C(o.x, o.y), sc = twin.width / (XR[1] - XR[0]);
+    const col = role === "held" ? "#ffb547" : role === "dest" ? "#7ee0a1" : role === "done" ? "#5b6478" : "#4fc3ff";
+    tx.save(); tx.translate(a, b); tx.rotate(-o.yaw * Math.PI / 180);
+    tx.strokeStyle = col; tx.lineWidth = 2; tx.shadowColor = col; tx.shadowBlur = role === "done" ? 0 : 12;
+    tx.fillStyle = col + "22";
+    if (DEST.test(o.name)) { const w = 26 * sc, h = 18 * sc; tx.fillRect(-w/2, -h/2, w, h); tx.strokeRect(-w/2, -h/2, w, h); }
+    else { tx.beginPath(); tx.arc(0, 0, 3.5 * sc, 0, 7); tx.fill(); tx.stroke(); }
+    tx.restore();
+    tx.font = "600 12px -apple-system, Segoe UI, sans-serif"; tx.fillStyle = col;
+    const z = o.z > 80 ? ` ↑${Math.round(o.z - 74)}cm` : "";
+    tx.fillText(`${o.name}${o.held !== "-" ? " · held " + o.held : ""}${role === "done" ? " · done" : ""}${z}`, a + 4.5 * sc, b - 4.5 * sc);
+  }
+  [["left_tcp", "L"], ["right_tcp", "R"]].forEach(([key, n]) => {
+    const p = f[key], [a, b] = W2C(p[0], p[1]);
+    tx.fillStyle = "#ff5c8a"; tx.shadowColor = "#ff5c8a"; tx.shadowBlur = 10;
+    tx.beginPath(); tx.moveTo(a, b - 8); tx.lineTo(a + 7, b + 6); tx.lineTo(a - 7, b + 6); tx.closePath(); tx.fill(); tx.shadowBlur = 0;
+    tx.font = "11px -apple-system, Segoe UI, sans-serif"; tx.fillText(n === "L" ? "left gripper" : "right gripper", a + 9, b + 10);
+  });
+  // robot base line
+  const [, by] = W2C(0, -45); tx.fillStyle = "#1b2436"; tx.fillRect(0, by - 6, twin.width, 6);
+}
+
+function drawText() {
+  const f = D.frames[k];
+  document.getElementById("stext").textContent = f.text.replace("Objects: ", "Objects:\n  ").split("; ").join(";\n  ");
+  document.getElementById("tlabel").textContent = `frame ${f.t} · t = ${(f.t / 15).toFixed(1)} s`;
+  document.getElementById("events").innerHTML = EV.filter(e => e.i <= k).slice(-8).map(e =>
+    `<div>t = ${(D.frames[e.i].t / 15).toFixed(1)} s · ${e.txt}</div>`).join("") || '<div>(none yet)</div>';
+}
+function render() { drawCam(); drawTwin(); drawText(); document.getElementById("slider").value = k; }
+
+fetch(DATA + "state.json").then(r => r.json()).then(d => {
+  D = d; computeRoles(); EV = events();
+  document.getElementById("taskname").textContent = `${d.task}, episode ${d.episode}`;
+  document.getElementById("instr").textContent = d.instruction;
+  const sl = document.getElementById("slider"); sl.max = d.frames.length - 1;
+  sl.oninput = () => { k = +sl.value; render(); };
+  imgs = d.frames.map((_, i) => { const im = new Image(); im.src = `${DATA}frame_${String(i).padStart(3, "0")}.jpg`; return im; });
+  imgs[0].onload = render;
+  setInterval(() => { if (playing && D) { k = (k + 1) % D.frames.length; render(); } }, 1000 / d.fps);
+});
+document.getElementById("play").onclick = e => { playing = !playing; e.target.textContent = playing ? "Pause" : "Play"; };
+document.querySelectorAll("button[data-mode]").forEach(b => b.onclick = () => {
+  mode = b.dataset.mode; document.querySelectorAll("button[data-mode]").forEach(x => x.classList.toggle("on", x === b)); render();
+});
+</script>
+</body>
+</html>
