@@ -52,3 +52,9 @@
   10 tasks x 10 techniques x 50 seeds, one job per task x technique (100 jobs, 6 h limit, resumable).
   Out: world_state/mask_eval/sweep_v1/base/rand/<tech>/<task>/episodes.jsonl; ids in mask_eval/sweep_v1_jobs.tsv.
 - NEXT: when done, table of success per method x task + McNemar vs raw (ws_mask_aggregate.py, in a job); add to results.json.
+
+## 2026-12-03 13:30 — sweep_v1 partial (3/10 tasks)
+- 30/100 jobs done, 8 running, 62 pending; no crashes. 42-45 valid seeds per task (same seeds across methods).
+- Pooled (click_bell, hanging_mug, place_mouse_pad; n=130): raw 15%, plain_bg 26%, dim 17%, goal_dot 15%, grasp_dot 15%,
+  hide_done 13%, hide_distractors 12%, tint 11%, outline_labels 8%, box 8%.
+- NEXT: unchanged — full table + McNemar vs raw when done (aggregate inside a job); add to results.json.

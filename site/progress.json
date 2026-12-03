@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T23:10:00-08:00",
- "now": "Measuring success rate of π0.5 RoboTwin on randomized scenes with each of the 10 perception methods (10 tasks × 50 seeds). 100 jobs queued.",
+ "updated": "2026-12-03T13:40:00-08:00",
+ "now": "Measuring success rate of π0.5 RoboTwin on randomized scenes with each of the 10 perception methods. 3/10 tasks done (pooled: raw 15%, plain_bg 26%, box/outline 8%); rest expected by tomorrow morning.",
  "story": "Diagnose → fix. A live world state, shared by human and machine, tells for each failure whether the frozen π0.5 SAW wrong (perception) or ACTED wrong (control), then fixes the perception failures by editing what the VLA sees.",
  "sections": [
   {
@@ -54,15 +54,15 @@
     },
     {
      "text": "2-seed timing test: π0.5 RoboTwin (click_bell; raw, tint, hide_distractors)",
-     "state": "doing",
+     "state": "done",
      "date": "2026-12-02",
-     "note": "job 7327224"
+     "note": "job 7327224: runs end to end, ~2-3 min/episode"
     },
     {
      "text": "Full sweep, π0.5 RoboTwin only: 10 tasks × 10 edits × 50 seeds, randomized (needs user OK)",
      "state": "doing",
      "date": "2026-12-02",
-     "note": "100 jobs (task × method), ids in mask_eval/sweep_v1_jobs.tsv"
+     "note": "30/100 jobs done at 13:30 (click_bell, hanging_mug, place_mouse_pad)"
     }
    ]
   },
@@ -199,6 +199,14 @@
   {
    "t": "2026-12-02 23:10",
    "text": "Launched the success-rate sweep: π0.5 RoboTwin, randomized, 10 methods × 10 tasks × 50 seeds (100 jobs)."
+  },
+  {
+   "t": "2026-12-03 07:36",
+   "text": "Sweep running; first episodes recorded, no crashes."
+  },
+  {
+   "t": "2026-12-03 13:30",
+   "text": "Sweep 3/10 tasks done. Pooled success: plain_bg 26% vs raw 15%; box and outline_labels 8% (hurt)."
   }
  ]
 }
