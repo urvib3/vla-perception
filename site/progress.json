@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T21:40:00-08:00",
- "now": "Timing test of the masking sweep on base π0.5 (all 50 tasks) and the exp16 policy; demo collection running.",
+ "updated": "2026-12-02T22:05:00-08:00",
+ "now": "Demo collection 1,079 / 5,000 (24 of 100 tasks started; 8 jobs running, 74 queued). Timing test for base + exp16 policies is queued.",
  "story": "Diagnose → fix. A live world state, shared by human and machine, tells for each failure whether the frozen π0.5 SAW wrong (perception) or ACTED wrong (control), then fixes the perception failures by editing what the VLA sees.",
  "sections": [
   {
@@ -86,7 +86,7 @@
      "text": "Collect 50 tasks × 50 demos × {randomized, cluttered}",
      "state": "doing",
      "date": "2026-12-02",
-     "note": "100 jobs; ids in world_state/demos/collect_jobs.tsv"
+     "note": "randomized 537/2500, cluttered 542/2500 demos at 22:05; ids in world_state/demos/collect_jobs.tsv"
     },
     {
      "text": "Check demos, convert to LeRobot",
@@ -178,6 +178,10 @@
   {
    "t": "2026-12-02 21:40",
    "text": "User: use the base π0.5 RoboTwin checkpoint for the inference sweep. Eval job now takes WS_POLICY; timing test submitted for both policies."
+  },
+  {
+   "t": "2026-12-02 22:05",
+   "text": "Collection: 537 randomized + 542 cluttered demos saved. Timing test (7327224/5) still queued."
   }
  ]
 }

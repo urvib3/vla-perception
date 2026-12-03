@@ -39,3 +39,6 @@
   ws_mask_eval_job.sh now takes env WS_POLICY=exp16 (default) | base; output mask_eval/<TAG>/<POLICY>/<SPLIT>/...
   Timing test (2 seeds, click_bell, raw/tint/hide_distractors, rand): 7327224 base, 7327225 exp16.
 - NEXT: read times per episode; propose the full sweep (policies x techniques x 10 tasks x 50 seeds) with its GPU-hours.
+- 2026-12-02 22:25: dashboard also published as a private claude.ai artifact https://claude.ai/artifact/22QrTyCbCGVpdHx4AHrWix
+  (slug 084b950f-7f4a-4a28-81f5-c9e775c0b41d; files index.html, progress.json, results.json). Republish with publish_files
+  (slug + base_version) after each update, alongside the git push for GitHub Pages.
