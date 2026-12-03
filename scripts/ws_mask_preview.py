@@ -21,7 +21,8 @@ import ws_live as L  # noqa: E402
 
 def main(task, seed, split="rand"):
     cfg = L.SPLITS[split]
-    out = f"/scratch2/ubhuwani/tmp/ws_preview/{task}_{seed}_{split}"
+    tag = os.environ.get("WS_PREVIEW_TAG", "")  # versioned dirs: never overwrite an earlier preview
+    out = f"/scratch2/ubhuwani/tmp/ws_preview/{task}_{seed}_{split}" + (f"_{tag}" if tag else "")
     os.makedirs(out, exist_ok=True)
     args, _ = E.load_task_args({"task_name": task, "task_config": cfg, "policy_name": "Pi_05"})
     args.update(eval_mode=True, render_freq=0, eval_video_log=False)

@@ -1,3 +1,22 @@
+# MAIN PAPER (2026-12-02, from the coordinator): diagnose -> fix
+Perception is now the user's main paper. The live world state:
+1. tells, for each failure, whether the VLA **saw/attended wrong** (perception) or **acted wrong** (control). The user specifically
+   values this "thinking wrong vs manipulation wrong" distinction, which the interface makes visible;
+2. fixes the perception failures by editing what the frozen π0.5 sees.
+
+Order:
+1. **Masking sweep** (docs/PRELIM_MASKING.md, randomized split): verify the clutter fix with a preview and show the user, then a
+   2-seed timing test, then the full run with the user's OK.
+2. **Failure attribution by intervention** (design only; needs the user's OK before code or jobs):
+   - take arm A's failures on the randomized split; rewind ~2 s before each failure. This needs SAPIEN full-state save/restore
+     mid-episode, so check feasibility first;
+   - rerun each 5x (same-seed reruns flip ~40%) under raw vs the best edits vs perfect hiding;
+   - fixed by edits = perception failure; still fails = control. Report the split per task and per scene type;
+   - validate with injected faults (wrong target tint, shifted goal dot), which must come out labelled perception.
+3. **Later:** real perception (SAM 3) in place of oracle masks; human one-entry edits.
+
+---
+
 # World state as VLA input: prelim plan (2026-11-30)
 
 ## Claim
