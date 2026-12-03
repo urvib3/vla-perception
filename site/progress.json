@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T15:00:00-08:00",
+ "updated": "2026-12-03T16:30:00-08:00",
  "now": "Measuring success rate of π0.5 RoboTwin on randomized scenes with 10 perception methods.",
  "running": {
   "what": "π0.5 RoboTwin (official checkpoint, no training) · randomized scenes · 10 perception methods × 10 hardest tasks × 50 seeds",
@@ -125,6 +125,10 @@
   {
    "t": "2026-12-03 15:00",
    "text": "n was <50 (expert-unsolvable seeds skipped). Added exact-n mode; top-up jobs submitted for 3 finished tasks. Old experiments moved to Archive tab."
+  },
+  {
+   "t": "2026-12-03 16:30",
+   "text": "Hover images on the sweep table; failure analysis: click_bell = wrong target (perception), hanging_mug and place_mouse_pad = control/placement."
   }
  ]
 }

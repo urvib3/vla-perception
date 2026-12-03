@@ -66,3 +66,12 @@
 - Top-up submitted for click_bell, hanging_mug, place_mouse_pad × 10 methods (WS_SEED_START=300050), ids in
   mask_eval/sweep_v1_topup_jobs.tsv. NEXT: same top-up for the other 7 tasks once their sweep jobs finish (no scancel allowed).
 - Dashboard: Results tab shows only the sweep + related results; everything else in the Archive tab.
+
+## 2026-12-03 16:30 — failure analysis (3 finished tasks) + hover images
+- scripts/ws_sweep_media.py (+ ws_sweep_media_job.sh): head-cam thumbnails per task x method -> site/img/sweep/, per-episode
+  trajectory features + filmstrips -> mask_eval/sweep_v1/analysis/. (Ran on login node with approval; nlp queue was full.)
+- click_bell = wrong target (perception): failures never get within ~13 cm of the bell; arm goes to e.g. the toy car.
+  hide_distractors leaves shadows of hidden clutter; arm reaches toward them.
+- hanging_mug = control: mug grasped + lifted in all failures, left beside the rack. place_mouse_pad = placement precision
+  (4–6 cm off pad); box breaks the mouse grasp.
+- Related work noted: BYOVLA, ARRO, PEEK, OBEYED-VLA, CGVD, HSC-VLA, RobustVLA.

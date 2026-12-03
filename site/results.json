@@ -244,7 +244,12 @@
     "mask_eval/sweep_v1_jobs.tsv"
    ],
    "notes": "Partial snapshot 2026-12-03 13:30. Will be replaced by the final table with McNemar vs raw.",
-   "relevant": true
+   "relevant": true,
+   "why": [
+    "click_bell (perception): failed episodes never get closer than ~13 cm to the bell. In the filmstrips the arm goes to a different object (e.g. the blue toy car), so the policy picks the wrong target. plain_bg helps (6→18/43). hide_distractors removes the clutter but leaves its shadows, and the arm still reaches toward them (3/43).",
+    "hanging_mug (control): the mug is grasped and lifted (~30 cm) in every failed episode, then left next to the rack instead of on the hook. Perception edits do not help because the policy already sees and grabs the mug; the hang itself is the failure.",
+    "place_mouse_pad (mostly control): the mouse is grasped in ~all failures and put down ~4–6 cm from the pad center, i.e. off the pad. box drops success to 0/42 because the box drawn around the mouse breaks the grasp (mouse lift 1 cm vs 11 cm in raw)."
+   ]
   },
   {
    "id": "eh-exp1-robotwin-requery-bakeoff-clean",

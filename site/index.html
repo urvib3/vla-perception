@@ -70,6 +70,10 @@ ul.plain{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px}
 .todo .n{color:var(--mute);font-size:12px;white-space:nowrap}
 .log{font-size:12.5px;color:var(--mute)} .log div{padding:3px 0} .log b{color:var(--ink);font-weight:500;font-family:"JetBrains Mono",monospace;font-size:11.5px;margin-right:8px}
 .hide{display:none}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.18);display:none;width:440px}
+#tip img{width:100%;border-radius:6px;display:block}
+#tip div{font-size:11.5px;color:var(--mute);padding:5px 2px 0}
+.heat td.num[data-img]{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -105,6 +109,7 @@ ul.plain{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px}
   <div class="card"><details><summary>Update log</summary><div class="log" id="log"></div></details></div>
 </section>
 </div>
+<div id="tip"><img alt=""><div></div></div>
 
 <script>
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -131,12 +136,13 @@ function sweepCard(e,prog){
     m.tasks.forEach(t=>{
       if(!m.n[t]){h+=`<td class="num pend">…</td>`;return}
       const k=m.succ[me][t], p=pct(k,m.n[t]), b=k===best[t];
-      h+=`<td class="num" style="background:rgba(var(--heat),${Math.min(.55,p/100*1.1)})" title="${k}/${m.n[t]}">${b?"<b>":""}${p}%${b?"</b>":""}${me==="raw"?"":delta(p-pct(m.succ.raw[t],m.n[t]))}</td>`;
+      h+=`<td class="num" style="background:rgba(var(--heat),${Math.min(.55,p/100*1.1)})" title="" data-img="img/sweep/${t}/${me}.jpg" data-cap="${esc(short(me))} · ${esc(short(t))} · ${k}/${m.n[t]} succeeded">${b?"<b>":""}${p}%${b?"</b>":""}${me==="raw"?"":delta(p-pct(m.succ.raw[t],m.n[t]))}</td>`;
     });
     const pp=Math.round(100*pooled[me]), b=pooled[me]===bestPool;
     h+=`<td class="num pool" style="background:rgba(var(--heat),${Math.min(.55,pooled[me]*1.1)})">${b?"<b>":""}${pp}%${b?"</b>":""}${me==="raw"?"":delta(pp-Math.round(100*pooled.raw))}</td></tr>`;
   });
   h+=`</tbody></table></div>`;
+  if(e.why&&e.why.length) h+=`<details open><summary>Why episodes fail (from the recorded trajectories)</summary><ul class="plain">${e.why.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`;
   if(prog&&prog.running){const r=prog.running;
     const mm=/(\d+)\s*\/\s*(\d+)/.exec(r.progress||""), f=mm?100*mm[1]/mm[2]:0;
     h+=`<div class="bar"><i style="width:${f}%"></i></div><div class="meta">${esc(r.progress)} · expected done <b>${esc(r.eta)}</b></div>
@@ -155,6 +161,13 @@ Promise.all([fetch("results.json"+bust).then(r=>r.json()),fetch("progress.json"+
   document.getElementById("upd").textContent="Updated "+new Date(P.updated).toLocaleString([],{dateStyle:"medium",timeStyle:"short"})+" · "+P.now;
   const all=R.entries, feat=all.find(e=>e.matrix);
   if(feat) document.getElementById("sweep").innerHTML=sweepCard(feat,P); else document.getElementById("sweep").remove();
+  const tip=document.getElementById("tip"), ti=tip.querySelector("img"), tc=tip.querySelector("div");
+  document.querySelectorAll("td[data-img]").forEach(td=>{
+    td.onmouseenter=()=>{ti.src=td.dataset.img+bust;tc.textContent=td.dataset.cap+" — what the policy's head camera saw (left: start, right: mid-episode, same seed for every method)";tip.style.display="block"};
+    td.onmousemove=ev=>{const w=450,x=ev.clientX+16+w>innerWidth?ev.clientX-w-16:ev.clientX+16;tip.style.left=x+"px";tip.style.top=Math.min(ev.clientY+16,innerHeight-tip.offsetHeight-10)+"px"};
+    td.onmouseleave=()=>tip.style.display="none";
+  });
+  ti.onerror=()=>{tc.textContent="Image not made yet for this cell."};
   const q=document.getElementById("q"), st=document.getElementById("st");
   function fill(tb,keep){
     const s=keep.search?q.value.toLowerCase():"", f=keep.search?st.value:""; let h="";
