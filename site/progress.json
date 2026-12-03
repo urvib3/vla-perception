@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T23:00:00-08:00",
- "now": "Only π0.5 RoboTwin (official ckpt) on the randomized split × 10 image edits. Timing test 7327224 queued.",
+ "updated": "2026-12-02T23:10:00-08:00",
+ "now": "Measuring success rate of π0.5 RoboTwin on randomized scenes with each of the 10 perception methods (10 tasks × 50 seeds). 100 jobs queued.",
  "story": "Diagnose → fix. A live world state, shared by human and machine, tells for each failure whether the frozen π0.5 SAW wrong (perception) or ACTED wrong (control), then fixes the perception failures by editing what the VLA sees.",
  "sections": [
   {
@@ -60,7 +60,9 @@
     },
     {
      "text": "Full sweep, π0.5 RoboTwin only: 10 tasks × 10 edits × 50 seeds, randomized (needs user OK)",
-     "state": "todo"
+     "state": "doing",
+     "date": "2026-12-02",
+     "note": "100 jobs (task × method), ids in mask_eval/sweep_v1_jobs.tsv"
     }
    ]
   },
@@ -193,6 +195,10 @@
   {
    "t": "2026-12-02 23:00",
    "text": "User: run ONLY π0.5 RoboTwin for now (no exp16, no general π0.5 base, no training)."
+  },
+  {
+   "t": "2026-12-02 23:10",
+   "text": "Launched the success-rate sweep: π0.5 RoboTwin, randomized, 10 methods × 10 tasks × 50 seeds (100 jobs)."
   }
  ]
 }
