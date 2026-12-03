@@ -1,0 +1,16 @@
+# Rules for every research session (from the user)
+- **Concise answers** unless the user asks for detail.
+- **Notion is read-only.** Never write to it unless explicitly asked.
+- **Never use `rm`.** Never run scancel. mkdir and sbatch are fine.
+- **SLURM:**
+  - Pass `--account=jessetho_1732` on the sbatch command line. The shell's SBATCH_ACCOUNT=biyik_1165 overrides `#SBATCH --account`.
+  - Partition: nlp_hiprio,nlp.
+  - No heavy Python on the login node (numpy/OpenBLAS thread limits). Use jobs.
+- **Evaluation:**
+  - Fixed, shared seed lists for every method. **Never filter seeds to ones where a baseline succeeds.**
+  - Demo seeds (400000+) never overlap eval seeds (100000+, 250000+).
+  - Report paired stats (McNemar).
+- **Results:** never overwrite old ones. Write new, versioned files.
+- **Pilots:** don't launch exploratory ones the user didn't ask for. Propose them instead.
+- **No API keys.** Don't create or handle them.
+- **Coordinator:** the main Claude session in ~/awe-hydra-gaze. Post short status updates in your folder's STATUS.md.

@@ -1,0 +1,50 @@
+# World state as VLA input: prelim plan (2026-11-30)
+
+## Claim
+A π0.5 policy that reads an explicit 3D object state (Waymo-style), written as text, is more robust than the same policy reading
+images only. Step 1 uses the sim's true state as an **upper bound**. Step 2 swaps in perceived state (SAM 3 + depth).
+
+## Arms (same data, same recipe; the only difference is the prompt text)
+- **A**: plain π0.5. This is the existing Exp 16 control checkpoint at step 5000: `exp16/checkpoints/exp16_mt_control/mt_control/5000`.
+  - Base: the RoboTwin π0.5 checkpoint.
+  - Data: all 50 tasks × 50 clean demos.
+  - Recipe: LR 5e-6 cosine (warmup 200), batch 16, EMA 0.99.
+- **S**: identical config, plus a state line appended to the prompt every frame. Trained 5000 steps on the same schedule, so its LR
+  path matches A's step for step.
+  - The state line is `Objects: <name> x y z cm, yaw deg, held=L/R/-; ...`.
+  - Positions are in the world frame, with whole-centimetre values.
+  - Objects are the task's own actors (as in Exp 6 `_signals`).
+  - held means the object is in contact with that arm's gripper links.
+
+## Data
+- Exp 16 demos: 50 tasks × 50, at `exp16/exp16_oracle/<task>`. They have no object poses.
+- To recover the poses: replay each demo's saved `_traj_data` with the same seed, logging object poses and contacts at every saved
+  frame, with no rendering.
+- Alignment check: the replayed joint state must match the hdf5 `state` at every frame.
+
+## Test splits (eval: A vs S, same fixed seeds, no expert filtering)
+| # | Split | How | Phase |
+|---|---|---|---|
+| 0 | clean | exp16 eval seeds, as trained | 1 |
+| 1 | clutter + same-looking objects | `cluttered_table: true` | 1 |
+| 2 | camera shift | `random_head_camera_dis` > 0 | 1 |
+| 3 | precision | final placement error from logged poses on split 0 (no extra rollouts) | 1 |
+| 4 | hidden object | occluder over the next object | 2 |
+| 5 | missed grasp | open the gripper once mid-carry | 2 |
+
+- Prediction: on split 0, S ≈ A. The gap S − A grows on splits 1–5.
+- Shuffle check: S is given another seed's state, and success should drop.
+
+## Checklist
+- [x] Design agreed (GT first; all 50 tasks; low LR, short fine-tune)
+- [x] A identified: exp16 control @5000, no extra training
+- [x] `ws_replay_poses.py`: replay demos and log poses and contacts
+- [x] Debug replay (job 7209086): joints match the hdf5 to 5e-5 from frame 0; the replay has 1 extra trailing frame (truncated). Fixed held-by ambiguity: two `071_can` meshes now resolve to their attribute names (`poses_v2`)
+- [x] Replay all 50 tasks: 2500/2500 episodes, all aligned
+- [x] State table v2 (`state_table_v2.json.gz`): held = both fingers; readable names (can 1, can 2); max 161 chars
+- [x] openpi: `training/ws_state.py` + config `ws_mt_state` (backup `config.py.pre_ws_bak`)
+- [ ] Train S, 5000 steps (show the sbatch first)
+- [ ] Eval harness: append the live GT state to the prompt each step (S only)
+- [ ] Eval phase 1: splits 0–3, A and S, 10 seeds × 50 tasks
+- [ ] Phase 2 splits (4, 5)
+- [ ] Step 2: perceived state

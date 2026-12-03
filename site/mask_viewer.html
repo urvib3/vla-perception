@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the VLA sees: masking prelim viewer</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --line:#1f262e; --ink:#e7edf3; --ink2:#9aa7b4; --ink3:#5d6976;
+          --tgt:#52d273; --goal:#4fa3ff; --held:#ffb547; --done:#5b6478; --obj:#9fd4ff; --bad:#ff5d5d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 -apple-system, "Segoe UI", Inter, sans-serif; }
+  header { padding:22px 28px 6px; }
+  h1 { font-size:20px; margin:0 0 4px; font-weight:600; letter-spacing:.2px; }
+  .sub { color:var(--ink2); max-width:980px; }
+  main { padding:8px 28px 40px; display:grid; gap:18px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.2px; color:var(--ink2); margin:0 0 10px; font-weight:600; }
+  table.mx { border-collapse:separate; border-spacing:2px; font-variant-numeric:tabular-nums; }
+  table.mx th { color:var(--ink2); font-weight:500; font-size:12px; padding:4px 6px; text-align:center; }
+  table.mx th.row { text-align:right; }
+  table.mx td { width:64px; height:30px; text-align:center; border-radius:4px; cursor:pointer; font-size:12px; color:var(--ink); }
+  table.mx td.sel { outline:2px solid var(--ink); }
+  table.mx td .d { display:block; font-size:10px; color:var(--ink2); }
+  .legend { color:var(--ink3); font-size:12px; margin-top:8px; }
+  .viewer { display:grid; grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.15fr); gap:18px; }
+  .lbl { color:var(--ink3); font-size:11px; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+  canvas { width:100%; display:block; border-radius:8px; background:#06080a; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .tab { background:#171c22; border:1px solid var(--line); color:var(--ink2); border-radius:16px; padding:3px 11px;
+         font-size:12px; cursor:pointer; }
+  .tab.on { color:var(--bg); background:var(--ink); border-color:var(--ink); }
+  .tab .dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-left:6px; vertical-align:1px; }
+  .controls { display:flex; gap:10px; align-items:center; margin-top:10px; }
+  .controls input[type=range] { flex:1; accent-color:#cfd8e1; }
+  button { background:#1b2128; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:5px 12px; cursor:pointer; }
+  select { background:#1b2128; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:4px 8px; }
+  .kv { display:grid; grid-template-columns:110px 1fr; gap:3px 10px; font-size:13px; }
+  .kv div:nth-child(odd) { color:var(--ink3); }
+  .badge { padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+  .ok { background:#183a26; color:var(--tgt); } .no { background:#3a1b1b; color:var(--bad); }
+  .key span { display:inline-flex; align-items:center; gap:5px; margin-right:12px; color:var(--ink2); font-size:12px; }
+  .key i { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size:12px; color:var(--ink2); }
+  .row2 { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>What the VLA sees: masking prelim</h1>
+  <div class="sub">Frozen π0.5 (arm A). Every policy query, the live state picks the current target and goal; one edit is applied to
+  all 3 camera images before they reach the VLA. Left: exactly what the VLA saw. Right: the live digital twin (sim state).
+  All masks and points are oracle (sim segmentation, the expert's own grasp and release points at the same seed).</div>
+</header>
+<main>
+  <section class="panel">
+    <h2>Success by task × technique <span id="tag" class="mono"></span></h2>
+    <div id="matrix"></div>
+    <div class="legend">Cell: success % (n episodes); small number: change vs raw on the same seeds, in points.
+      Colour: green = better than the baseline, red = worse, grey = no change. Click a cell to open its episodes.</div>
+  </section>
+
+  <section class="panel">
+    <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px; flex-wrap:wrap">
+      <h2 style="margin:0">Episode</h2>
+      <select id="task"></select>
+      <select id="seed"></select>
+      <span id="result"></span>
+      <span class="mono" id="instr"></span>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="viewer">
+      <div>
+        <div class="lbl">VLA input at the latest query (head · left wrist · right wrist)</div>
+        <canvas id="cam" width="640" height="720"></canvas>
+      </div>
+      <div>
+        <div class="lbl">Live twin (top-down, table frame)</div>
+        <canvas id="twin" width="760" height="560"></canvas>
+        <div class="key" style="margin-top:8px">
+          <span><i style="background:var(--tgt)"></i>current target</span>
+          <span><i style="background:var(--goal)"></i>goal object / goal point</span>
+          <span><i style="background:var(--held)"></i>held</span>
+          <span><i style="background:var(--done)"></i>done</span>
+          <span><i style="background:var(--obj)"></i>other task object</span>
+          <span><i style="background:#ff5050"></i>grasp point</span>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="play">Play</button>
+      <input type="range" id="t" min="0" max="0" value="0">
+      <span class="mono" id="tlabel"></span>
+    </div>
+  </section>
+
+  <section class="row2">
+    <div class="panel"><h2>Live state at this step</h2><div class="kv" id="state"></div></div>
+    <div class="panel"><h2>Events</h2><div class="mono" id="events"></div></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let S = null, EP = null, IMG = null, cur = {task:null, tech:'raw', seed:null}, playing = null;
+
+const pct = (s, n) => n ? Math.round(100 * s / n) : null;
+function deltaColor(d) {
+  if (d === null) return '#171c22';
+  const a = Math.min(Math.abs(d) / 30, 1);
+  if (Math.abs(d) < 3) return '#22282f';
+  return d > 0 ? `rgba(82,210,115,${0.15 + 0.55 * a})` : `rgba(255,93,93,${0.15 + 0.55 * a})`;
+}
+function baseOf(tech) { return 'raw'; }
+
+function drawMatrix() {
+  const T = S.techniques;
+  let h = '<table class="mx"><tr><th></th>' + T.map(t => `<th>${t.replace('_', ' ')}</th>`).join('') + '</tr>';
+  for (const task of S.tasks) {
+    h += `<tr><th class="row">${task}</th>`;
+    for (const tech of T) {
+      const c = S.cells[`${task}|${tech}`], b = S.cells[`${task}|${baseOf(tech)}`];
+      if (!c) { h += '<td style="background:#101418;color:#3a444e">–</td>'; continue; }
+      const p = pct(c.succ, c.n), d = (b && tech !== baseOf(tech)) ? p - pct(b.succ, b.n) : null;
+      const sel = cur.task === task && cur.tech === tech ? ' sel' : '';
+      h += `<td class="${sel}" style="background:${d === null ? '#1a2027' : deltaColor(d)}" data-task="${task}" data-tech="${tech}"
+             title="${task} · ${tech}: ${c.succ}/${c.n}">${p}%<span class="d">${d === null ? 'n=' + c.n : (d > 0 ? '+' : '') + d}</span></td>`;
+    }
+    h += '</tr>';
+  }
+  $('matrix').innerHTML = h + '</table>';
+  document.querySelectorAll('table.mx td[data-task]').forEach(td => td.onclick = () => {
+    cur.task = td.dataset.task; cur.tech = td.dataset.tech; syncTask(); loadEp();
+  });
+}
+
+function syncTask() {
+  $('task').value = cur.task;
+  const seeds = new Set();
+  Object.values(S.episodes[cur.task] || {}).forEach(a => a.forEach(s => seeds.add(s)));
+  const list = [...seeds].sort();
+  $('seed').innerHTML = list.map(s => `<option>${s}</option>`).join('');
+  if (!list.includes(+cur.seed)) cur.seed = list[0];
+  $('seed').value = cur.seed;
+  drawTabs(); drawMatrix();
+}
+
+function drawTabs() {
+  $('tabs').innerHTML = S.techniques.map(t => {
+    const c = S.cells[`${cur.task}|${t}`];
+    const ok = c && c.by_seed[cur.seed] !== undefined ? (c.by_seed[cur.seed] ? 'var(--tgt)' : 'var(--bad)') : 'var(--ink3)';
+    return `<span class="tab ${t === cur.tech ? 'on' : ''}" data-t="${t}">${t.replace('_', ' ')}<span class="dot" style="background:${ok}"></span></span>`;
+  }).join('');
+  document.querySelectorAll('.tab').forEach(el => el.onclick = () => { cur.tech = el.dataset.t; drawTabs(); drawMatrix(); loadEp(); });
+}
+
+async function loadEp() {
+  const base = `data/ep/${cur.task}/${cur.tech}/${cur.seed}`;
+  try { EP = await (await fetch(base + '.json')).json(); } catch (e) { EP = null; }
+  if (!EP) { $('result').innerHTML = '<span class="mono">not exported for this technique / seed</span>'; clearCanvases(); return; }
+  IMG = new Image(); IMG.src = base + '.jpg';
+  IMG.onload = () => render();
+  $('result').innerHTML = `<span class="badge ${EP.success ? 'ok' : 'no'}">${EP.success ? 'success' : 'failure'}</span>`;
+  $('instr').textContent = '“' + (EP.instruction || '') + '”';
+  const T = EP.rows.length ? EP.rows[EP.rows.length - 1].t : 0;
+  $('t').max = T; $('t').value = Math.min(+$('t').value, T);
+  buildEvents(); render();
+}
+function clearCanvases() { for (const id of ['cam', 'twin']) { const c = $(id); c.getContext('2d').clearRect(0, 0, c.width, c.height); } }
+
+function rowAt(t) { let r = EP.rows[0]; for (const x of EP.rows) { if (x.t <= t) r = x; else break; } return r; }
+function queryAt(t) { let k = -1; EP.queries.forEach((q, i) => { if (q.t <= t) k = i; }); return k; }
+const name = a => (EP.display && EP.display[a]) || a;
+
+function render() {
+  if (!EP) return;
+  const t = +$('t').value, r = rowAt(t), qi = queryAt(t), q = qi >= 0 ? EP.queries[qi] : null;
+  $('tlabel').textContent = `step ${t} · query ${qi + 1}/${EP.queries.length}`;
+  // camera sprite
+  const c = $('cam'), g = c.getContext('2d');
+  g.clearRect(0, 0, c.width, c.height);
+  if (IMG && IMG.complete && qi >= 0 && EP.frame_w) {
+    c.height = Math.round(c.width * EP.frame_h / EP.frame_w);
+    g.drawImage(IMG, 0, qi * EP.frame_h, EP.frame_w, EP.frame_h, 0, 0, c.width, c.height);
+  }
+  drawTwin(r, q && q.state);
+  drawState(r, q);
+}
+
+function drawTwin(r, st) {
+  const c = $('twin'), g = c.getContext('2d'), W = c.width, H = c.height;
+  const X0 = -0.6, X1 = 0.6, Y0 = -0.42, Y1 = 0.3, sx = W / (X1 - X0), sy = H / (Y1 - Y0);
+  const P = (x, y) => [(x - X0) * sx, H - (y - Y0) * sy];
+  g.fillStyle = '#06080a'; g.fillRect(0, 0, W, H);
+  // table + grid
+  g.strokeStyle = '#141a20'; g.lineWidth = 1;
+  for (let x = -0.6; x <= 0.6001; x += 0.1) { const [a] = P(x, 0); g.beginPath(); g.moveTo(a, 0); g.lineTo(a, H); g.stroke(); }
+  for (let y = -0.4; y <= 0.3001; y += 0.1) { const [, b] = P(0, y); g.beginPath(); g.moveTo(0, b); g.lineTo(W, b); g.stroke(); }
+  const [tx0, ty0] = P(-0.6, 0.35), [tx1, ty1] = P(0.6, -0.35);
+  g.strokeStyle = '#2a333d'; g.strokeRect(tx0, ty0, tx1 - tx0, ty1 - ty0);
+  if (!r) return;
+  // gripper trails
+  const upto = EP.rows.filter(x => x.t <= r.t);
+  for (const [key, col] of [['ltcp', '#c792ea'], ['rtcp', '#7fdbca']]) {
+    g.strokeStyle = col + '88'; g.lineWidth = 1.5; g.beginPath();
+    upto.forEach((x, i) => { const [a, b] = P(x[key][0], x[key][1]); i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.stroke();
+  }
+  // goal point
+  if (st && st.goal) {
+    const [a, b] = P(st.goal[0], st.goal[1]);
+    g.strokeStyle = '#4fa3ff'; g.lineWidth = 2; g.setLineDash([4, 3]);
+    g.beginPath(); g.arc(a, b, 14, 0, 7); g.stroke(); g.setLineDash([]);
+  }
+  // objects
+  const held = r.held || {}, done = new Set(st ? st.done : []);
+  for (const [a, v] of Object.entries(r.obj)) {
+    const [x, y, z, yaw] = v, [u, w] = P(x, y);
+    let col = 'var(--obj)';
+    col = '#9fd4ff';
+    if (st && st.goal_obj === a) col = '#4fa3ff';
+    if (done.has(a)) col = '#5b6478';
+    if (st && st.target === a) col = '#52d273';
+    if (held[a]) col = '#ffb547';
+    g.save(); g.translate(u, w); g.rotate(-yaw * Math.PI / 180);
+    g.fillStyle = col + '33'; g.strokeStyle = col; g.lineWidth = 2;
+    g.beginPath(); g.roundRect(-13, -10, 26, 20, 4); g.fill(); g.stroke();
+    g.restore();
+    g.fillStyle = '#e7edf3'; g.font = '12px -apple-system, sans-serif';
+    g.fillText(`${name(a)}${held[a] ? ' · held ' + held[a] : ''}${z > 0.8 ? ' ↑' + Math.round((z - 0.74) * 100) + 'cm' : ''}`, u + 16, w - 8);
+  }
+  // grasp point
+  if (st && st.grasp) {
+    const [a, b] = P(st.grasp[0], st.grasp[1]);
+    g.strokeStyle = '#ff5050'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(a - 6, b - 6); g.lineTo(a + 6, b + 6); g.moveTo(a + 6, b - 6); g.lineTo(a - 6, b + 6); g.stroke();
+  }
+  // grippers
+  for (const [key, col, lab] of [['ltcp', '#c792ea', 'L'], ['rtcp', '#7fdbca', 'R']]) {
+    const [a, b] = P(r[key][0], r[key][1]);
+    g.fillStyle = col; g.beginPath(); g.moveTo(a, b - 8); g.lineTo(a - 7, b + 6); g.lineTo(a + 7, b + 6); g.closePath(); g.fill();
+    g.fillStyle = '#0b0d10'; g.font = 'bold 9px sans-serif'; g.fillText(lab, a - 3, b + 4);
+  }
+}
+
+function drawState(r, q) {
+  const st = q && q.state, ov = q && q.overlay;
+  const held = r ? Object.entries(r.held || {}).map(([a, h]) => `${name(a)} (${h})`).join(', ') : '';
+  const cues = ov && ov.cams ? Object.entries(ov.cams).map(([k, v]) => `${k.replace('cam_', '')}: ${Object.keys(v).join(',') || '–'}`).join(' · ') : '–';
+  $('state').innerHTML = [
+    ['technique', cur.tech], ['target', st && st.target ? name(st.target) : '–'],
+    ['goal object', st && st.goal_obj ? name(st.goal_obj) : '–'], ['held', held || '–'],
+    ['done', st && st.done.length ? st.done.map(name).join(', ') : '–'],
+    ['grasp point', st && st.grasp ? st.grasp.map(v => (v * 100).toFixed(1)).join(', ') + ' cm' : '–'],
+    ['goal point', st && st.goal ? st.goal.map(v => (v * 100).toFixed(1)).join(', ') + ' cm' : '–'],
+    ['drawn on', cues], ['edit errors', EP.edit_errors || 0],
+  ].map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join('');
+}
+
+function buildEvents() {
+  const ev = []; let prev = {};
+  for (const r of EP.rows) {
+    const h = r.held || {};
+    for (const a of Object.keys(h)) if (!prev[a]) ev.push(`t=${r.t}  grasp  ${name(a)} (${h[a]})`);
+    for (const a of Object.keys(prev)) if (!h[a]) ev.push(`t=${r.t}  release ${name(a)}`);
+    prev = h;
+  }
+  let pt = null;
+  EP.queries.forEach(q => { const t = q.state && q.state.target; if (t !== pt) { ev.push(`t=${q.t}  target → ${t ? name(t) : 'none'}`); pt = t; } });
+  ev.sort((a, b) => +a.split(/[= ]/)[1] - +b.split(/[= ]/)[1]);
+  $('events').innerHTML = ev.join('<br>') || '–';
+}
+
+$('t').oninput = render;
+$('task').onchange = () => { cur.task = $('task').value; syncTask(); loadEp(); };
+$('seed').onchange = () => { cur.seed = +$('seed').value; drawTabs(); loadEp(); };
+$('play').onclick = () => {
+  if (playing) { clearInterval(playing); playing = null; $('play').textContent = 'Play'; return; }
+  $('play').textContent = 'Pause';
+  playing = setInterval(() => { const t = +$('t').value + 4; if (t > +$('t').max) { $('t').value = 0; } else $('t').value = t; render(); }, 60);
+};
+
+(async () => {
+  S = await (await fetch('data/summary.json')).json();
+  $('tag').textContent = '· ' + S.tag;
+  $('task').innerHTML = S.tasks.map(t => `<option>${t}</option>`).join('');
+  cur.task = S.tasks[0];
+  syncTask(); loadEp();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[project]
+name = "vla-perception"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["shared", "numpy", "opencv-python-headless", "h5py"]
+
+[tool.uv.sources]
+shared = { path = "shared", editable = true }
+
+# Sim and policy stacks are NOT in this env: eval jobs use the RoboTwin venv (/scratch2/ubhuwani/robotwin/.venv) and the
+# openpi venv (RoboTwin/XPolicyLab/policy/Pi_05/openpi/.venv), exactly as before.
+
+[tool.uv]
+package = false  # scripts only, nothing to build

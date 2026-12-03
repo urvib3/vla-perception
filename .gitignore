@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*_bak
+*.hdf5
+*.npz
+*.parquet
+*.mp4
+checkpoints/
+data/
+wandb/
+.env
+.claude_session_started
