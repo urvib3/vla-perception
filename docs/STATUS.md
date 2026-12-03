@@ -42,3 +42,7 @@
 - 2026-12-02 22:25: dashboard also published as a private claude.ai artifact https://claude.ai/artifact/22QrTyCbCGVpdHx4AHrWix
   (slug 084b950f-7f4a-4a28-81f5-c9e775c0b41d; files index.html, progress.json, results.json). Republish with publish_files
   (slug + base_version) after each update, alongside the git push for GitHub Pages.
+- 2026-12-02 22:50: user: FIRST test clean-trained policies (exp16 @5000 + base pi0.5 RoboTwin) on the randomized split with
+  each image edit (inference only, "transferability"). Per-scene-type training ON HOLD (demo collection left running unless
+  the user cancels). Searched: no published matched clean-only vs randomized pi0.5 checkpoint pair exists.
+- NEXT: timing test 7327224/5 -> propose full sweep size + GPU-h to the user.

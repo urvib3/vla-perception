@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T22:05:00-08:00",
- "now": "Demo collection 1,079 / 5,000 (24 of 100 tasks started; 8 jobs running, 74 queued). Timing test for base + exp16 policies is queued.",
+ "updated": "2026-12-02T22:50:00-08:00",
+ "now": "Main test now: clean-trained π0.5 (exp16 + base) evaluated on randomized scenes with each image edit — inference only. Timing test queued; per-scene training on hold.",
  "story": "Diagnose → fix. A live world state, shared by human and machine, tells for each failure whether the frozen π0.5 SAW wrong (perception) or ACTED wrong (control), then fixes the perception failures by editing what the VLA sees.",
  "sections": [
   {
@@ -65,7 +65,7 @@
    ]
   },
   {
-   "title": "One π0.5 policy per scene type (clean / randomized / cluttered)",
+   "title": "On hold: one π0.5 policy per scene type (clean / randomized / cluttered)",
    "items": [
     {
      "text": "Clean policy: exp16_mt_control @5000 (50 tasks × 50 clean demos)",
@@ -90,15 +90,18 @@
     },
     {
      "text": "Check demos, convert to LeRobot",
-     "state": "todo"
+     "state": "todo",
+     "note": "on hold (user, 2026-12-02): try clean-trained → randomized first"
     },
     {
      "text": "Train both policies, same recipe as clean, 5000 steps (show sbatch first)",
-     "state": "todo"
+     "state": "todo",
+     "note": "on hold (user, 2026-12-02): try clean-trained → randomized first"
     },
     {
      "text": "Eval each policy on its own split and across splits, paired seeds 300000+",
-     "state": "todo"
+     "state": "todo",
+     "note": "on hold (user, 2026-12-02): try clean-trained → randomized first"
     }
    ]
   },
@@ -182,6 +185,10 @@
   {
    "t": "2026-12-02 22:05",
    "text": "Collection: 537 randomized + 542 cluttered demos saved. Timing test (7327224/5) still queued."
+  },
+  {
+   "t": "2026-12-02 22:50",
+   "text": "User: train on clean, test on randomized first (inference only). Per-scene training on hold; no published matched clean/randomized checkpoint pair exists."
   }
  ]
 }
