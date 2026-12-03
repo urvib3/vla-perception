@@ -18,3 +18,10 @@
 - NEXT: show the user the v2 preview images (check hide_distractors now hides clutter); then the 2-seed timing test.
 - 2026-12-02 (later): user asked for a clear perception test and one policy per scene type (randomized, cluttered), trained
   like the clean exp16 control. Proposal written in docs/PLAN.md; awaiting the user's OK before collecting demos.
+- 2026-12-02 19:40: preview v2 (7320527) OK: hide_distractors now hides the clutter; the hidden objects' shadows remain
+  (shown to the user). hanging_mug seed 300000: expert failed at that seed (preview only).
+- User OK'd per-scene-type policies. Collection configs configs/ws_{randomized,clutter}_collect.yml (= the eval configs
+  ws_randomized / ws_clutter, save_path -> world_state/demos), job scripts/ws_collect_job.sh TASK CFG, seeds 400000+.
+  Test jobs on adjust_bottle: 7325186 (randomized), 7325187 (clutter); ids in world_state/demos/collect_jobs.tsv.
+- NEXT: when the test jobs save demos, submit the other 49 tasks x 2 configs; then convert to LeRobot and train
+  (same recipe as exp16_mt_control; show the train sbatch first). In parallel: the 2-seed masking timing test.
