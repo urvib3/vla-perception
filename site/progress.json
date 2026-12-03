@@ -1,150 +1,55 @@
 {
- "updated": "2026-12-03T13:40:00-08:00",
- "now": "Measuring success rate of π0.5 RoboTwin on randomized scenes with each of the 10 perception methods. 3/10 tasks done (pooled: raw 15%, plain_bg 26%, box/outline 8%); rest expected by tomorrow morning.",
- "story": "Diagnose → fix. A live world state, shared by human and machine, tells for each failure whether the frozen π0.5 SAW wrong (perception) or ACTED wrong (control), then fixes the perception failures by editing what the VLA sees.",
- "sections": [
+ "updated": "2026-12-03T14:00:00-08:00",
+ "now": "Measuring success rate of π0.5 RoboTwin on randomized scenes with 10 perception methods.",
+ "running": {
+  "what": "π0.5 RoboTwin (official checkpoint, no training) · randomized scenes · 10 perception methods × 10 hardest tasks × 50 seeds",
+  "progress": "30 / 100 jobs done (3 tasks) · 8 running · 62 queued",
+  "eta": "tomorrow morning (2026-12-04)",
+  "details": [
+   "One SLURM job per task × method (~5–8 run at once).",
+   "Same seeds for every method, so methods are compared on identical scenes (paired test vs raw).",
+   "Some seeds fail RoboTwin's start-up check, so each task has ~42–45 scored episodes.",
+   "Output: mask_eval/sweep_v1/base/rand/&lt;method&gt;/&lt;task&gt;/episodes.jsonl; job ids in mask_eval/sweep_v1_jobs.tsv."
+  ]
+ },
+ "todo": [
   {
-   "title": "Tracking: this dashboard + results archive",
-   "items": [
-    {
-     "text": "Progress dashboard (this page), updated with every piece of work",
-     "state": "done",
-     "date": "2026-12-02"
-    },
-    {
-     "text": "Archive of all past results: 56 entries (Exp 1–19, execution horizon, robomimic)",
-     "state": "done",
-     "date": "2026-12-02"
-    },
-    {
-     "text": "Exp 16 success rates: never measured (all track evals crashed on an empty seed list) — rerun?",
-     "state": "todo",
-     "note": "needs user OK"
-    }
-   ]
+   "text": "Success rate of π0.5 RoboTwin × 10 perception methods (randomized)",
+   "state": "doing",
+   "note": "30/100 jobs"
   },
   {
-   "title": "Masking sweep: which image edit helps a frozen π0.5 most?",
-   "items": [
-    {
-     "text": "Harness: edits + live state, eval client, recorder, viewer, McNemar aggregate",
-     "state": "done",
-     "date": "2026-12-01"
-    },
-    {
-     "text": "Pick setting: randomized split (clean = reference); 10 techniques × 10 hardest tasks × 50 seeds",
-     "state": "done",
-     "date": "2026-12-02"
-    },
-    {
-     "text": "Fix hide_distractors (RoboTwin empties cluttered_objs)",
-     "state": "done",
-     "date": "2026-12-02"
-    },
-    {
-     "text": "Preview v2 checked: clutter hidden; shadows of hidden objects remain",
-     "state": "done",
-     "date": "2026-12-02",
-     "note": "job 7320527"
-    },
-    {
-     "text": "Eval job takes WS_POLICY=base|exp16 (base = official π0.5 RoboTwin ckpt; inference only, no training needed)",
-     "state": "done",
-     "date": "2026-12-02"
-    },
-    {
-     "text": "2-seed timing test: π0.5 RoboTwin (click_bell; raw, tint, hide_distractors)",
-     "state": "done",
-     "date": "2026-12-02",
-     "note": "job 7327224: runs end to end, ~2-3 min/episode"
-    },
-    {
-     "text": "Full sweep, π0.5 RoboTwin only: 10 tasks × 10 edits × 50 seeds, randomized (needs user OK)",
-     "state": "doing",
-     "date": "2026-12-02",
-     "note": "30/100 jobs done at 13:30 (click_bell, hanging_mug, place_mouse_pad)"
-    }
-   ]
+   "text": "Final table + significance vs raw (McNemar)",
+   "state": "todo",
+   "note": "when sweep finishes"
   },
   {
-   "title": "On hold: one π0.5 policy per scene type (clean / randomized / cluttered)",
-   "items": [
-    {
-     "text": "Clean policy: exp16_mt_control @5000 (50 tasks × 50 clean demos)",
-     "state": "done"
-    },
-    {
-     "text": "Collection configs + job (same as clean except the scene)",
-     "state": "done",
-     "date": "2026-12-02"
-    },
-    {
-     "text": "Test collection on adjust_bottle (both scene types)",
-     "state": "done",
-     "date": "2026-12-02",
-     "note": "jobs 7325186, 7325187"
-    },
-    {
-     "text": "Collect 50 tasks × 50 demos × {randomized, cluttered}",
-     "state": "doing",
-     "date": "2026-12-02",
-     "note": "randomized 537/2500, cluttered 542/2500 demos at 22:05; ids in world_state/demos/collect_jobs.tsv"
-    },
-    {
-     "text": "Check demos, convert to LeRobot",
-     "state": "todo",
-     "note": "on hold (user, 2026-12-02): try clean-trained → randomized first"
-    },
-    {
-     "text": "Train both policies, same recipe as clean, 5000 steps (show sbatch first)",
-     "state": "todo",
-     "note": "on hold (user, 2026-12-02): try clean-trained → randomized first"
-    },
-    {
-     "text": "Eval each policy on its own split and across splits, paired seeds 300000+",
-     "state": "todo",
-     "note": "on hold (user, 2026-12-02): try clean-trained → randomized first"
-    }
-   ]
+   "text": "Failure attribution: did the policy see wrong or act wrong?",
+   "state": "todo",
+   "note": "design written, needs your OK"
   },
   {
-   "title": "Failure attribution: saw wrong vs acted wrong",
-   "items": [
-    {
-     "text": "Design written (docs/PLAN.md): rewind ~2 s before failure, rerun 5× raw vs edits vs perfect hiding",
-     "state": "done",
-     "date": "2026-12-02"
-    },
-    {
-     "text": "User OK on the design",
-     "state": "todo"
-    },
-    {
-     "text": "Feasibility: SAPIEN full-state save/restore mid-episode",
-     "state": "todo"
-    },
-    {
-     "text": "Validate with injected faults (wrong tint, shifted goal dot)",
-     "state": "todo"
-    }
-   ]
+   "text": "Real perception (SAM 3) instead of perfect simulator masks",
+   "state": "todo",
+   "note": "later"
   },
   {
-   "title": "Later",
-   "items": [
-    {
-     "text": "Real perception (SAM 3) instead of oracle masks",
-     "state": "todo"
-    },
-    {
-     "text": "Human one-entry edits through the interface",
-     "state": "todo"
-    },
-    {
-     "text": "State-as-text arm S (train ws_mt_state) — on hold",
-     "state": "todo"
-    }
-   ]
+   "text": "Per-scene-type training (randomized / cluttered policies)",
+   "state": "hold",
+   "note": "~540 demos each collected"
+  },
+  {
+   "text": "Exp 16 success rates (evals crashed on empty seed list)",
+   "state": "hold",
+   "note": "rerun?"
+  },
+  {
+   "text": "Perception harness: 10 image edits, eval client, viewer",
+   "state": "done"
+  },
+  {
+   "text": "This dashboard + archive of all past results",
+   "state": "done"
   }
  ],
  "log": [
@@ -207,6 +112,10 @@
   {
    "t": "2026-12-03 13:30",
    "text": "Sweep 3/10 tasks done. Pooled success: plain_bg 26% vs raw 15%; box and outline_labels 8% (hurt)."
+  },
+  {
+   "t": "2026-12-03 14:00",
+   "text": "Dashboard simplified: results tables first, one short to-do."
   }
  ]
 }

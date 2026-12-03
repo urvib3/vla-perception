@@ -2,6 +2,250 @@
  "generated": "2026-12-02",
  "entries": [
   {
+   "id": "ws-sweep-v1-pi05-robotwin-rand",
+   "experiment": "Perception sweep v1",
+   "thread": "perception",
+   "date": "2026-12-03",
+   "title": "Success rate of π0.5 RoboTwin on randomized scenes, by perception method",
+   "policy": "π0.5 RoboTwin official multi-task checkpoint (RoboTwin-lerobot_v30-aloha_agilex-joint-0, step 29999), inference only",
+   "setting": "RoboTwin 2.0 ws_randomized (random background, lights, table height, clutter), 10 hardest tasks, eval seeds 300000+ (same valid seeds for every method), fixed H=25",
+   "status": "partial",
+   "headline": "3/10 tasks done. Pooled: plain_bg 26% vs raw 15%; box and outline_labels 8% (hurt).",
+   "columns": [
+    "method",
+    "click_bell",
+    "hanging_mug",
+    "place_mouse_pad",
+    "put_object_cabinet",
+    "turn_switch",
+    "blocks_ranking_size",
+    "move_stapler_pad",
+    "stamp_seal",
+    "open_microwave",
+    "scan_object"
+   ],
+   "rows": [
+    [
+     "raw",
+     "6/43",
+     "7/45",
+     "7/42",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "plain_bg",
+     "18/43",
+     "6/45",
+     "10/42",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "dim",
+     "9/43",
+     "3/45",
+     "10/42",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "tint",
+     "6/43",
+     "2/45",
+     "6/42",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "box",
+     "7/43",
+     "3/45",
+     "0/42",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "outline_labels",
+     "8/43",
+     "2/45",
+     "1/42",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "grasp_dot",
+     "7/43",
+     "3/45",
+     "9/42",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "goal_dot",
+     "7/43",
+     "6/45",
+     "7/42",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "hide_done",
+     "6/43",
+     "3/45",
+     "8/42",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "hide_distractors",
+     "3/43",
+     "4/45",
+     "9/42",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…",
+     "…"
+    ]
+   ],
+   "matrix": {
+    "tasks": [
+     "click_bell",
+     "hanging_mug",
+     "place_mouse_pad",
+     "put_object_cabinet",
+     "turn_switch",
+     "blocks_ranking_size",
+     "move_stapler_pad",
+     "stamp_seal",
+     "open_microwave",
+     "scan_object"
+    ],
+    "methods": [
+     "raw",
+     "plain_bg",
+     "dim",
+     "tint",
+     "box",
+     "outline_labels",
+     "grasp_dot",
+     "goal_dot",
+     "hide_done",
+     "hide_distractors"
+    ],
+    "n": {
+     "click_bell": 43,
+     "hanging_mug": 45,
+     "place_mouse_pad": 42
+    },
+    "succ": {
+     "raw": {
+      "click_bell": 6,
+      "hanging_mug": 7,
+      "place_mouse_pad": 7
+     },
+     "plain_bg": {
+      "click_bell": 18,
+      "hanging_mug": 6,
+      "place_mouse_pad": 10
+     },
+     "dim": {
+      "click_bell": 9,
+      "hanging_mug": 3,
+      "place_mouse_pad": 10
+     },
+     "tint": {
+      "click_bell": 6,
+      "hanging_mug": 2,
+      "place_mouse_pad": 6
+     },
+     "box": {
+      "click_bell": 7,
+      "hanging_mug": 3,
+      "place_mouse_pad": 0
+     },
+     "outline_labels": {
+      "click_bell": 8,
+      "hanging_mug": 2,
+      "place_mouse_pad": 1
+     },
+     "grasp_dot": {
+      "click_bell": 7,
+      "hanging_mug": 3,
+      "place_mouse_pad": 9
+     },
+     "goal_dot": {
+      "click_bell": 7,
+      "hanging_mug": 6,
+      "place_mouse_pad": 7
+     },
+     "hide_done": {
+      "click_bell": 6,
+      "hanging_mug": 3,
+      "place_mouse_pad": 8
+     },
+     "hide_distractors": {
+      "click_bell": 3,
+      "hanging_mug": 4,
+      "place_mouse_pad": 9
+     }
+    }
+   },
+   "source": [
+    "/scratch2/ubhuwani/robotwin/data/experiments/world_state/mask_eval/sweep_v1/base/rand/<method>/<task>/episodes.jsonl",
+    "mask_eval/sweep_v1_jobs.tsv"
+   ],
+   "notes": "Partial snapshot 2026-12-03 13:30. Will be replaced by the final table with McNemar vs raw."
+  },
+  {
    "id": "eh-exp1-robotwin-requery-bakeoff-clean",
    "experiment": "Exp 1 (execution horizon, Experiment A)",
    "thread": "execution horizon",
