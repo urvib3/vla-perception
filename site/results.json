@@ -10,7 +10,7 @@
    "policy": "π0.5 RoboTwin official multi-task checkpoint (RoboTwin-lerobot_v30-aloha_agilex-joint-0, step 29999), inference only",
    "setting": "RoboTwin 2.0 ws_randomized (random background, lights, table height, clutter), 10 hardest tasks, eval seeds 300000+ (same valid seeds for every method), fixed H=25",
    "status": "partial",
-   "headline": "3/10 tasks done (n=42–45; top-up to n=50 running). Pooled: plain_bg 26% vs raw 15%; box and outline_labels 8%.",
+   "headline": "8/10 tasks done (top-up to n=50 finishing). Pooled: hide_distractors 28% vs raw 20% (paired p=0.002); plain_bg 23% (n.s.); tint, box, outline_labels significantly worse.",
    "columns": [
     "method",
     "click_bell",
@@ -29,12 +29,12 @@
      "raw",
      "6/43",
      "7/45",
-     "7/42",
-     "…",
-     "…",
-     "…",
-     "…",
-     "…",
+     "9/50",
+     "7/50",
+     "9/50",
+     "19/50",
+     "8/42",
+     "8/43",
      "…",
      "…"
     ],
@@ -42,12 +42,12 @@
      "plain_bg",
      "18/43",
      "6/45",
-     "10/42",
-     "…",
-     "…",
-     "…",
-     "…",
-     "…",
+     "13/50",
+     "9/50",
+     "7/50",
+     "13/50",
+     "11/42",
+     "10/43",
      "…",
      "…"
     ],
@@ -55,12 +55,12 @@
      "dim",
      "9/43",
      "3/45",
-     "10/42",
-     "…",
-     "…",
-     "…",
-     "…",
-     "…",
+     "13/50",
+     "7/50",
+     "5/50",
+     "16/50",
+     "8/42",
+     "10/43",
      "…",
      "…"
     ],
@@ -68,12 +68,12 @@
      "tint",
      "6/43",
      "2/45",
-     "6/42",
-     "…",
-     "…",
-     "…",
-     "…",
-     "…",
+     "6/50",
+     "9/50",
+     "4/50",
+     "15/50",
+     "3/42",
+     "6/43",
      "…",
      "…"
     ],
@@ -81,12 +81,12 @@
      "box",
      "7/43",
      "3/45",
-     "0/42",
-     "…",
-     "…",
-     "…",
-     "…",
-     "…",
+     "0/50",
+     "7/50",
+     "6/50",
+     "2/50",
+     "2/42",
+     "3/43",
      "…",
      "…"
     ],
@@ -94,12 +94,12 @@
      "outline_labels",
      "8/43",
      "2/45",
-     "1/42",
-     "…",
-     "…",
-     "…",
-     "…",
-     "…",
+     "1/50",
+     "7/50",
+     "6/50",
+     "5/50",
+     "3/42",
+     "5/43",
      "…",
      "…"
     ],
@@ -107,12 +107,12 @@
      "grasp_dot",
      "7/43",
      "3/45",
-     "9/42",
-     "…",
-     "…",
-     "…",
-     "…",
-     "…",
+     "9/50",
+     "8/50",
+     "16/50",
+     "19/50",
+     "10/42",
+     "6/43",
      "…",
      "…"
     ],
@@ -120,12 +120,12 @@
      "goal_dot",
      "7/43",
      "6/45",
-     "7/42",
-     "…",
-     "…",
-     "…",
-     "…",
-     "…",
+     "9/50",
+     "6/50",
+     "12/50",
+     "11/50",
+     "8/42",
+     "3/43",
      "…",
      "…"
     ],
@@ -133,12 +133,12 @@
      "hide_done",
      "6/43",
      "3/45",
-     "8/42",
-     "…",
-     "…",
-     "…",
-     "…",
-     "…",
+     "11/50",
+     "6/50",
+     "11/50",
+     "5/50",
+     "12/42",
+     "7/43",
      "…",
      "…"
     ],
@@ -146,12 +146,12 @@
      "hide_distractors",
      "3/43",
      "4/45",
-     "9/42",
-     "…",
-     "…",
-     "…",
-     "…",
-     "…",
+     "13/50",
+     "16/50",
+     "26/50",
+     "18/50",
+     "7/42",
+     "17/43",
      "…",
      "…"
     ]
@@ -184,59 +184,270 @@
     "n": {
      "click_bell": 43,
      "hanging_mug": 45,
-     "place_mouse_pad": 42
+     "place_mouse_pad": 50,
+     "put_object_cabinet": 50,
+     "turn_switch": 50,
+     "blocks_ranking_size": 50,
+     "move_stapler_pad": 42,
+     "stamp_seal": 43
     },
     "succ": {
      "raw": {
       "click_bell": 6,
       "hanging_mug": 7,
-      "place_mouse_pad": 7
+      "place_mouse_pad": 9,
+      "put_object_cabinet": 7,
+      "turn_switch": 9,
+      "blocks_ranking_size": 19,
+      "move_stapler_pad": 8,
+      "stamp_seal": 8
      },
      "plain_bg": {
       "click_bell": 18,
       "hanging_mug": 6,
-      "place_mouse_pad": 10
+      "place_mouse_pad": 13,
+      "put_object_cabinet": 9,
+      "turn_switch": 7,
+      "blocks_ranking_size": 13,
+      "move_stapler_pad": 11,
+      "stamp_seal": 10
      },
      "dim": {
       "click_bell": 9,
       "hanging_mug": 3,
-      "place_mouse_pad": 10
+      "place_mouse_pad": 13,
+      "put_object_cabinet": 7,
+      "turn_switch": 5,
+      "blocks_ranking_size": 16,
+      "move_stapler_pad": 8,
+      "stamp_seal": 10
      },
      "tint": {
       "click_bell": 6,
       "hanging_mug": 2,
-      "place_mouse_pad": 6
+      "place_mouse_pad": 6,
+      "put_object_cabinet": 9,
+      "turn_switch": 4,
+      "blocks_ranking_size": 15,
+      "move_stapler_pad": 3,
+      "stamp_seal": 6
      },
      "box": {
       "click_bell": 7,
       "hanging_mug": 3,
-      "place_mouse_pad": 0
+      "place_mouse_pad": 0,
+      "put_object_cabinet": 7,
+      "turn_switch": 6,
+      "blocks_ranking_size": 2,
+      "move_stapler_pad": 2,
+      "stamp_seal": 3
      },
      "outline_labels": {
       "click_bell": 8,
       "hanging_mug": 2,
-      "place_mouse_pad": 1
+      "place_mouse_pad": 1,
+      "put_object_cabinet": 7,
+      "turn_switch": 6,
+      "blocks_ranking_size": 5,
+      "move_stapler_pad": 3,
+      "stamp_seal": 5
      },
      "grasp_dot": {
       "click_bell": 7,
       "hanging_mug": 3,
-      "place_mouse_pad": 9
+      "place_mouse_pad": 9,
+      "put_object_cabinet": 8,
+      "turn_switch": 16,
+      "blocks_ranking_size": 19,
+      "move_stapler_pad": 10,
+      "stamp_seal": 6
      },
      "goal_dot": {
       "click_bell": 7,
       "hanging_mug": 6,
-      "place_mouse_pad": 7
+      "place_mouse_pad": 9,
+      "put_object_cabinet": 6,
+      "turn_switch": 12,
+      "blocks_ranking_size": 11,
+      "move_stapler_pad": 8,
+      "stamp_seal": 3
      },
      "hide_done": {
       "click_bell": 6,
       "hanging_mug": 3,
-      "place_mouse_pad": 8
+      "place_mouse_pad": 11,
+      "put_object_cabinet": 6,
+      "turn_switch": 11,
+      "blocks_ranking_size": 5,
+      "move_stapler_pad": 12,
+      "stamp_seal": 7
      },
      "hide_distractors": {
       "click_bell": 3,
       "hanging_mug": 4,
-      "place_mouse_pad": 9
+      "place_mouse_pad": 13,
+      "put_object_cabinet": 16,
+      "turn_switch": 26,
+      "blocks_ranking_size": 18,
+      "move_stapler_pad": 7,
+      "stamp_seal": 17
      }
+    },
+    "p": {
+     "raw": {
+      "click_bell": 1.0,
+      "hanging_mug": 1.0,
+      "place_mouse_pad": 1.0,
+      "put_object_cabinet": 1.0,
+      "turn_switch": 1.0,
+      "blocks_ranking_size": 1.0,
+      "move_stapler_pad": 1.0,
+      "stamp_seal": 1.0
+     },
+     "plain_bg": {
+      "click_bell": 0.0005,
+      "hanging_mug": 1.0,
+      "place_mouse_pad": 0.424,
+      "put_object_cabinet": 0.6875,
+      "turn_switch": 0.7539,
+      "blocks_ranking_size": 0.2101,
+      "move_stapler_pad": 0.5488,
+      "stamp_seal": 0.7744
+     },
+     "dim": {
+      "click_bell": 0.25,
+      "hanging_mug": 0.125,
+      "place_mouse_pad": 0.3438,
+      "put_object_cabinet": 1.0,
+      "turn_switch": 0.2188,
+      "blocks_ranking_size": 0.6072,
+      "move_stapler_pad": 1.0,
+      "stamp_seal": 0.6875
+     },
+     "tint": {
+      "click_bell": 1.0,
+      "hanging_mug": 0.125,
+      "place_mouse_pad": 0.5488,
+      "put_object_cabinet": 0.5,
+      "turn_switch": 0.125,
+      "blocks_ranking_size": 0.424,
+      "move_stapler_pad": 0.125,
+      "stamp_seal": 0.625
+     },
+     "box": {
+      "click_bell": 1.0,
+      "hanging_mug": 0.125,
+      "place_mouse_pad": 0.0039,
+      "put_object_cabinet": 1.0,
+      "turn_switch": 0.4531,
+      "blocks_ranking_size": 0.0001,
+      "move_stapler_pad": 0.0703,
+      "stamp_seal": 0.1797
+     },
+     "outline_labels": {
+      "click_bell": 0.625,
+      "hanging_mug": 0.0625,
+      "place_mouse_pad": 0.0078,
+      "put_object_cabinet": 1.0,
+      "turn_switch": 0.4531,
+      "blocks_ranking_size": 0.0005,
+      "move_stapler_pad": 0.1797,
+      "stamp_seal": 0.5488
+     },
+     "grasp_dot": {
+      "click_bell": 1.0,
+      "hanging_mug": 0.125,
+      "place_mouse_pad": 1.0,
+      "put_object_cabinet": 1.0,
+      "turn_switch": 0.0156,
+      "blocks_ranking_size": 1.0,
+      "move_stapler_pad": 0.7266,
+      "stamp_seal": 0.625
+     },
+     "goal_dot": {
+      "click_bell": 1.0,
+      "hanging_mug": 1.0,
+      "place_mouse_pad": 1.0,
+      "put_object_cabinet": 1.0,
+      "turn_switch": 0.4531,
+      "blocks_ranking_size": 0.0574,
+      "move_stapler_pad": 1.0,
+      "stamp_seal": 0.1797
+     },
+     "hide_done": {
+      "click_bell": 1.0,
+      "hanging_mug": 0.2188,
+      "place_mouse_pad": 0.5,
+      "put_object_cabinet": 1.0,
+      "turn_switch": 0.5,
+      "blocks_ranking_size": 0.0013,
+      "move_stapler_pad": 0.2891,
+      "stamp_seal": 1.0
+     },
+     "hide_distractors": {
+      "click_bell": 0.375,
+      "hanging_mug": 0.5078,
+      "place_mouse_pad": 0.3877,
+      "put_object_cabinet": 0.0039,
+      "turn_switch": 0.0002,
+      "blocks_ranking_size": 1.0,
+      "move_stapler_pad": 1.0,
+      "stamp_seal": 0.049
+     }
+    },
+    "pooled_p": {
+     "raw": 1.0,
+     "plain_bg": 0.1797,
+     "dim": 0.8899,
+     "tint": 0.0032,
+     "box": 0.0,
+     "outline_labels": 0.0,
+     "grasp_dot": 0.5831,
+     "goal_dot": 0.169,
+     "hide_done": 0.0884,
+     "hide_distractors": 0.0019
+    },
+    "pairs": {
+     "raw": [
+      0,
+      0
+     ],
+     "plain_bg": [
+      54,
+      40
+     ],
+     "dim": [
+      25,
+      27
+     ],
+     "tint": [
+      15,
+      37
+     ],
+     "box": [
+      7,
+      50
+     ],
+     "outline_labels": [
+      12,
+      48
+     ],
+     "grasp_dot": [
+      29,
+      24
+     ],
+     "goal_dot": [
+      21,
+      32
+     ],
+     "hide_done": [
+      15,
+      27
+     ],
+     "hide_distractors": [
+      63,
+      32
+     ]
     }
    },
    "source": [
@@ -246,9 +457,9 @@
    "notes": "Partial snapshot 2026-12-03 13:30. Will be replaced by the final table with McNemar vs raw.",
    "relevant": true,
    "why": [
-    "click_bell (perception): failed episodes never get closer than ~13 cm to the bell. In the filmstrips the arm goes to a different object (e.g. the blue toy car), so the policy picks the wrong target. plain_bg helps (6→18/43). hide_distractors removes the clutter but leaves its shadows, and the arm still reaches toward them (3/43).",
-    "hanging_mug (control): the mug is grasped and lifted (~30 cm) in every failed episode, then left next to the rack instead of on the hook. Perception edits do not help because the policy already sees and grabs the mug; the hang itself is the failure.",
-    "place_mouse_pad (mostly control): the mouse is grasped in ~all failures and put down ~4–6 cm from the pad center, i.e. off the pad. box drops success to 0/42 because the box drawn around the mouse breaks the grasp (mouse lift 1 cm vs 11 cm in raw)."
+    "Seeing the wrong thing (perception edits help): click_bell — the arm goes to another object (e.g. a toy car) and never gets within ~13 cm of the bell; plain_bg 14→42%. turn_switch — in raw failures the gripper stays ~14 cm from the switch; hiding clutter brings it to ~6 cm and success 18→52%. put_object_cabinet — hide_distractors 14→32%.",
+    "Acting wrong (perception edits do not help): hanging_mug — the mug is grasped and lifted in every failure, then left beside the rack. place_mouse_pad and move_stapler_pad — the object is grasped, then put down ~4–6 cm off the pad. blocks_ranking_size — blocks are grasped in nearly all failures; the order/placement is wrong.",
+    "Edits that hurt: box and outline_labels draw on top of objects and break grasps (mouse lift 1 cm vs 11 cm in raw; blocks 38→4%). hide_distractors leaves shadows of hidden objects; on click_bell the arm reaches toward them (14→7%)."
    ]
   },
   {

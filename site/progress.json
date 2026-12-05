@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-03T16:30:00-08:00",
- "now": "Measuring success rate of π0.5 RoboTwin on randomized scenes with 10 perception methods.",
+ "updated": "2026-12-04T11:30:00-08:00",
+ "now": "Sweep done for 8/10 tasks; topping every task × method up to exactly n=50, then final table with significance.",
  "running": {
   "what": "π0.5 RoboTwin (official checkpoint, no training) · randomized scenes · 10 perception methods × 10 hardest tasks × 50 seeds",
-  "progress": "30 / 100 jobs done (3 tasks) · 8 running · 62 queued",
-  "eta": "tomorrow morning (2026-12-04)",
+  "progress": "100 / 100 sweep jobs done · top-up: 34 jobs left",
+  "eta": "this afternoon (2026-12-04)",
   "details": [
    "One SLURM job per task × method (~5–8 run at once).",
    "Same seeds for every method, so methods are compared on identical scenes (paired test vs raw).",
@@ -16,12 +16,12 @@
   {
    "text": "Success rate of π0.5 RoboTwin × 10 perception methods (randomized)",
    "state": "doing",
-   "note": "30/100 jobs"
+   "note": "sweep done; top-ups finishing"
   },
   {
    "text": "Top up every task × method to exactly 50 seeds",
    "state": "doing",
-   "note": "30 jobs for the 3 finished tasks"
+   "note": "66/100 done"
   },
   {
    "text": "Final table + significance vs raw (McNemar)",
@@ -129,6 +129,10 @@
   {
    "t": "2026-12-03 16:30",
    "text": "Hover images on the sweep table; failure analysis: click_bell = wrong target (perception), hanging_mug and place_mouse_pad = control/placement."
+  },
+  {
+   "t": "2026-12-04 11:30",
+   "text": "All 100 sweep jobs done. hide_distractors best so far (28% vs raw 20%, p=0.002): big gains on turn_switch and put_object_cabinet. Top-ups running."
   }
  ]
 }

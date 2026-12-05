@@ -75,3 +75,10 @@
 - hanging_mug = control: mug grasped + lifted in all failures, left beside the rack. place_mouse_pad = placement precision
   (4–6 cm off pad); box breaks the mouse grasp.
 - Related work noted: BYOVLA, ARRO, PEEK, OBEYED-VLA, CGVD, HSC-VLA, RobustVLA.
+
+## 2026-12-04 11:30 — sweep_v1 all 100 jobs done; top-ups
+- scripts/ws_sweep_table.py: first 50 seeds shared by all methods per task + McNemar vs raw -> site/results.json.
+- 8 tasks in table: pooled hide_distractors 27.9% vs raw 19.6% (63 better / 32 worse, p=0.002); plain_bg 23.3% (p=0.18);
+  tint 13.7% (p=0.003), box 8.0%, outline_labels 9.9% (p<0.001) worse. turn_switch hide_distractors 18->52%.
+- Top-ups: 70 done; 4 preempted/IO-error retried (7357135-8); last 30 (stamp_seal, open_microwave, scan_object) pending.
+- NEXT: when ws_up_ jobs are done: rerun ws_sweep_table.py + ws_sweep_media.py (in a job), final report.
