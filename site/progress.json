@@ -1,32 +1,33 @@
 {
- "updated": "2026-12-04T11:30:00-08:00",
- "now": "Sweep done for 8/10 tasks; topping every task × method up to exactly n=50, then final table with significance.",
+ "updated": "2026-12-07T16:00:00-08:00",
+ "now": "8/10 tasks final at n=50. Last 3 runs (open_microwave ×2, scan_object ×1) were on the wrong seeds and are being rerun on the shared seeds; then the 10-task table is final.",
  "running": {
   "what": "π0.5 RoboTwin (official checkpoint, no training) · randomized scenes · 10 perception methods × 10 hardest tasks × 50 seeds",
-  "progress": "100 / 100 sweep jobs done · top-up: 34 jobs left",
-  "eta": "this afternoon (2026-12-04)",
+  "progress": "100/100 sweep jobs + top-ups done · 3 fix jobs queued (7394573, 7394574, 7394575)",
+  "eta": "~5 h after the jobs start (2026-12-07/08)",
   "details": [
    "One SLURM job per task × method (~5–8 run at once).",
    "Same seeds for every method, so methods are compared on identical scenes (paired test vs raw).",
    "Seeds the RoboTwin expert cannot solve on a randomized scene are skipped; a top-up pass (seeds 300050+) brings every task × method to exactly n=50. Top-up jobs in mask_eval/sweep_v1_topup_jobs.tsv.",
-   "Output: mask_eval/sweep_v1/base/rand/&lt;method&gt;/&lt;task&gt;/episodes.jsonl; job ids in mask_eval/sweep_v1_jobs.tsv."
+   "Output: mask_eval/sweep_v1/base/rand/&lt;method&gt;/&lt;task&gt;/episodes.jsonl; job ids in mask_eval/sweep_v1_jobs.tsv.",
+   "Fix 2026-12-07: open_microwave hide_done/hide_distractors and scan_object tint never got the seeds 300000–300049 the other methods used (original job preempted), so they overlapped on only 5/3 seeds. Rerunning those seeds; done seeds are resumed, not rerun."
   ]
  },
  "todo": [
   {
    "text": "Success rate of π0.5 RoboTwin × 10 perception methods (randomized)",
    "state": "doing",
-   "note": "sweep done; top-ups finishing"
+   "note": "8/10 tasks final; 3 fix jobs for the last 2"
   },
   {
    "text": "Top up every task × method to exactly 50 seeds",
-   "state": "doing",
-   "note": "66/100 done"
+   "state": "done",
+   "note": "8/10; 3 fix jobs"
   },
   {
    "text": "Final table + significance vs raw (McNemar)",
-   "state": "todo",
-   "note": "when sweep finishes"
+   "state": "doing",
+   "note": "done for 8 tasks (McNemar in table)"
   },
   {
    "text": "Failure attribution: did the policy see wrong or act wrong?",
@@ -44,6 +45,11 @@
    "note": "~540 demos each collected"
   },
   {
+   "text": "Live site: results + perception interface (real runs) + interface mock",
+   "state": "done",
+   "note": "needs Pages enabled once"
+  },
+  {
    "text": "Exp 16 success rates (evals crashed on empty seed list)",
    "state": "hold",
    "note": "rerun?"
@@ -58,6 +64,10 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-07 16:00",
+   "text": "8/10 tasks at n=50: hide_distractors 27.5% vs raw 20.2% (p=0.005). Perception interface now shows the sweep runs; linked from the dashboard with the interface mock."
+  },
   {
    "t": "2026-12-01",
    "text": "Masking harness built."

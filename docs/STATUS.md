@@ -82,3 +82,13 @@
   tint 13.7% (p=0.003), box 8.0%, outline_labels 9.9% (p<0.001) worse. turn_switch hide_distractors 18->52%.
 - Top-ups: 70 done; 4 preempted/IO-error retried (7357135-8); last 30 (stamp_seal, open_microwave, scan_object) pending.
 - NEXT: when ws_up_ jobs are done: rerun ws_sweep_table.py + ws_sweep_media.py (in a job), final report.
+
+## 2026-12-07 16:00 — sweep_v1 at n=50 for 8/10 tasks; live site pages
+- Top-ups finished. 8 tasks have exactly n=50 shared seeds for all 10 methods. Pooled (400 paired eps): raw 20.2%,
+  hide_distractors 27.5% (64/35, McNemar p=0.005), plain_bg 24.2% (p=0.14), grasp_dot 21.8%, dim 20.2%, goal_dot 17.8%,
+  hide_done 17.0% (p=0.07), tint 14.2% (p=0.002), outline_labels 10.5%, box 9.0% (both p<1e-4).
+- open_microwave hide_done/hide_distractors and scan_object tint ran the wrong seed window (original job preempted, top-up
+  started at 300050), so only 5/3 shared seeds. Fix jobs 7394573/4/5 rerun seeds 300000–300049 (WS_SEED_START=300000 WS_POOL=50).
+- ws_sweep_table.py pools only over tasks with the full n. ws_mask_export_site.py: N_MATCH arg (same seeds as the table).
+- Site: mask_viewer.html ("Perception interface") now serves the sweep_v1 runs (site/data/summary.json + data/ep, 1 seed per
+  task × method); interface.html = the mock. Both linked from the dashboard nav. GitHub Pages still needs enabling in Settings.

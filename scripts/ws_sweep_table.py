@@ -2,7 +2,7 @@
 
   python ws_sweep_table.py [TAG/POLICY/SPLIT=sweep_v1/base/rand] [N=50]
 Per task: seeds = the first N (by seed number) that EVERY method has an episode for (seeds the expert cannot solve are
-skipped by the harness, so they never appear). A task with fewer than N shared seeds is shown with its current n.
+skipped by the harness, so they never appear). A task with fewer than N shared seeds is shown with its current n and left out of the pooled numbers.
 McNemar: exact two-sided binomial test on discordant pairs, per task and pooled over tasks.
 """
 import json
@@ -50,12 +50,14 @@ def main(tag="sweep_v1/base/rand", N=50):
             succ[t][task] = sum(eps[t][s] for s in seeds)
             b = sum(eps[t][s] and not eps["raw"][s] for s in seeds)
             c = sum(eps["raw"][s] and not eps[t][s] for s in seeds)
-            pairs[t][0] += b; pairs[t][1] += c
+            if len(seeds) == N:  # pooled stats only over tasks that have the full n
+                pairs[t][0] += b; pairs[t][1] += c
             per_task_p[t][task] = round(mcnemar(b, c), 4)
     rows = [[t] + [f"{succ[t][k]}/{n[k]}" if k in n else "…" for k in TASKS] for t in TECHS]
     pooled_p = {t: round(mcnemar(*pairs[t]), 4) for t in TECHS}
     for t in TECHS:
-        tot = sum(succ[t].values()); nn = sum(n.values())
+        full = [k for k in n if n[k] == N]
+        tot = sum(succ[t][k] for k in full); nn = sum(n[k] for k in full)
         print(f"{t:17s} pooled {tot}/{nn} = {100 * tot / max(nn, 1):.1f}%  better/worse vs raw {pairs[t][0]}/{pairs[t][1]}  p={pooled_p[t]}")
     print("n per task:", n)
     d = json.load(open(SITE))

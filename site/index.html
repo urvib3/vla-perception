@@ -24,6 +24,8 @@ h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.01em}
 .sub{color:var(--mute);font-size:13px}
 nav{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:10px}
 nav button{border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:7px 16px;border-radius:7px;cursor:pointer}
+nav a.ext{color:var(--mute);font-weight:600;padding:7px 14px;border-radius:7px;text-decoration:none;border-left:1px solid var(--line, #ddd)}
+nav a.ext:hover{color:var(--ink)}
 nav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
 h2{font-size:15px;margin:0 0 4px;font-weight:700}
@@ -80,7 +82,7 @@ ul.plain{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px}
 <div class="wrap">
 <header>
   <div><h1>VLA Perception</h1><div class="sub" id="upd">loading…</div></div>
-  <nav><button class="on" data-p="res">Results</button><button data-p="todo">To-do</button><button data-p="arc">Archive</button></nav>
+  <nav><button class="on" data-p="res">Results</button><button data-p="todo">To-do</button><button data-p="arc">Archive</button><a class="ext" href="mask_viewer.html">Perception interface ↗</a><a class="ext" href="interface.html">Interface mock ↗</a></nav>
 </header>
 
 <section id="res">
@@ -123,7 +125,7 @@ const short=t=>t.replace(/_/g," ");
 const delta=d=>`<span class="dlt ${d>0?"up":d<0?"dn":""}">${d>0?"+":""}${d}</span>`;
 
 function sweepCard(e,prog){
-  const m=e.matrix, done=m.tasks.filter(t=>m.n[t]);
+  const m=e.matrix, done=m.tasks.filter(t=>m.n[t]===50);  // pooled only over tasks with the full n=50
   const pooled={};
   m.methods.forEach(me=>{let k=0,n=0;done.forEach(t=>{k+=m.succ[me][t];n+=m.n[t]});pooled[me]=n?k/n:0});
   const best={};done.forEach(t=>best[t]=Math.max(...m.methods.map(me=>m.succ[me][t])));

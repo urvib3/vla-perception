@@ -1,6 +1,6 @@
 """Sweep media + failure stats from the mask-eval recordings (no rollouts; reads rec/seed_*.npz).
 
-  python ws_sweep_media.py TAG/POLICY/SPLIT
+  python ws_sweep_media.py TAG/POLICY/SPLIT [TASK,TASK,...]
   -> site/img/sweep/<task>/<tech>.jpg   what the policy's head camera saw for each method, on the task's reference seed
                                          (first seed every method ran): left = first query, right = mid-episode
   -> <mask_eval>/<TAG>/analysis/<task>.json   per method x seed trajectory features (see feats())
@@ -65,12 +65,14 @@ def feats(m):
     return out
 
 
-def main(tag):
+def main(tag, only=None):
     base = f"{ROOT}/{tag}"
     run = tag.split("/")[0]
     adir = f"{ROOT}/{run}/analysis"
     tasks = sorted({p.split("/")[-2] for p in glob.glob(f"{base}/raw/*/episodes.jsonl")})
     for task in tasks:
+        if only and task not in only:
+            continue
         eps = {}
         for t in TECHS:
             f = f"{base}/{t}/{task}/episodes.jsonl"
@@ -124,4 +126,4 @@ def main(tag):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2].split(",") if len(sys.argv) > 2 else None)

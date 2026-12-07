@@ -1,6 +1,6 @@
 """Masking prelim: build the viewer site from the eval recordings.
 
-  python ws_mask_export_site.py TAG/SPLIT [SEEDS_PER_TASK=3]
+  python ws_mask_export_site.py TAG/SPLIT [SEEDS_PER_TASK=3] [N_MATCH=0: >0 = restrict to the first N seeds all techniques share]
   -> /scratch2/ubhuwani/robotwin/data/experiments/world_state/mask_site/<TAG>/
        index.html                        (copied from world_state/site/mask_viewer.html)
        data/summary.json                 success per task x technique (all seeds) + the exported seeds
@@ -54,7 +54,7 @@ def sprite(z):
     return np.vstack(frames) if frames else None, (frames[0].shape[1], frames[0].shape[0]) if frames else (0, 0)
 
 
-def main(tag, per_task=3):
+def main(tag, per_task=3, n_match=0):
     src, out = f"{BASE}/{tag}", f"{OUTB}/{tag}"
     os.makedirs(f"{out}/data/ep", exist_ok=True)
     seeds_all = json.load(open(SEEDS))
@@ -64,9 +64,14 @@ def main(tag, per_task=3):
     for task in tasks:
         summ["tasks"].append(task)
         pick = seeds_all[task][:per_task]
+        allrows = {t: last_rows(f"{src}/{t}/{task}/episodes.jsonl") for t in summ["techniques"]}
+        if n_match:  # same seeds as ws_sweep_table.py: first n_match seeds every technique ran
+            common = sorted(set.intersection(*[set(r) for r in allrows.values()]))[:n_match]
+            allrows = {t: {s: r[s] for s in common} for t, r in allrows.items()}
+            pick = common[:per_task]
         for tech in summ["techniques"]:
             d = f"{src}/{tech}/{task}"
-            rows = last_rows(f"{d}/episodes.jsonl")
+            rows = allrows[tech]
             if not rows:
                 continue
             summ["cells"][f"{task}|{tech}"] = {"n": len(rows), "succ": sum(r["success"] for r in rows.values()),
@@ -96,4 +101,5 @@ def main(tag, per_task=3):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 3)
+    a = sys.argv[1:]
+    main(a[0], int(a[1]) if len(a) > 1 else 3, int(a[2]) if len(a) > 2 else 0)
