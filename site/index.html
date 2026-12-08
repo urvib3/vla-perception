@@ -26,6 +26,10 @@ nav{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:10px}
 nav button{border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:7px 16px;border-radius:7px;cursor:pointer}
 nav a.ext{color:var(--mute);font-weight:600;padding:7px 14px;border-radius:7px;text-decoration:none;border-left:1px solid var(--line, #ddd)}
 nav a.ext:hover{color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dot.on{background:#2fb36b;box-shadow:0 0 0 3px rgba(47,179,107,.2)} .dot.old{background:#e0a020} .dot.off{background:#c44}
+.lvbar{display:inline-block;width:120px;height:7px;background:var(--soft);border-radius:4px;vertical-align:middle;overflow:hidden}
+.lvbar i{display:block;height:100%;background:#2fb36b}
 nav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
 h2{font-size:15px;margin:0 0 4px;font-weight:700}
@@ -86,6 +90,7 @@ ul.plain{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px}
 </header>
 
 <section id="res">
+  <div class="card" id="live"><h2>Live status</h2><div class="meta">connecting…</div></div>
   <div class="card" id="sweep"></div>
   <div class="card">
     <h2>Related results</h2>
@@ -153,6 +158,29 @@ function sweepCard(e,prog){
     <ul class="plain">${(r.details||[]).map(x=>`<li>${x}</li>`).join("")}</ul></details>`;}
   return h;
 }
+
+// Live status: written every 5 min on the cluster (scripts/site_live_job.sh) to the `live` branch; read every 60 s.
+const LIVE_URL="https://raw.githubusercontent.com/urvib3/vla-perception/live/live.json";
+async function live(){
+  const el=document.getElementById("live");
+  let L=null;
+  try{L=await (await fetch(LIVE_URL+"?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}
+  if(!L){try{L=await (await fetch("live.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}}
+  if(!L){el.innerHTML=`<h2><span class="dot off"></span>Live status</h2><div class="meta">Live feed not reachable.</div>`;return}
+  const age=(Date.now()-new Date(L.updated))/60000, cls=age<15?"on":age<60?"old":"off";
+  const ago=age<1?"just now":age<90?Math.round(age)+" min ago":Math.round(age/60)+" h ago";
+  const jobs=(L.jobs||[]).filter(j=>j.name);
+  const run=jobs.filter(j=>j.state==="RUNNING").length, pend=jobs.length-run;
+  const todo=Object.entries(L.shared_n).filter(([t,n])=>n<L.N);
+  let h=`<h2><span class="dot ${cls}"></span>Live status <span class="meta" style="font-weight:400">· cluster checked ${ago} (${new Date(L.updated).toLocaleTimeString([],{timeStyle:"short"})}) · refreshes every minute</span></h2>
+  <div class="meta"><b>${L.tasks_complete}/${L.tasks}</b> tasks have all 10 methods at n=${L.N} on shared seeds · <b>${run}</b> job${run===1?"":"s"} running, <b>${pend}</b> queued</div>`;
+  if(todo.length) h+=`<div class="meta" style="margin-top:6px">${todo.map(([t,n])=>`${esc(short(t))} <span class="lvbar"><i style="width:${100*n/L.N}%"></i></span> ${n}/${L.N} shared seeds`).join("<br>")}</div>`;
+  if(jobs.length) h+=`<details><summary>Jobs (${jobs.length})</summary><div class="scroll"><table><thead><tr><th>Job</th><th>State</th><th>Elapsed / limit</th><th>Node / reason</th></tr></thead><tbody>${
+    jobs.map(j=>`<tr><td>${esc(j.name.replace(/^ws_(sw|up|fix)_/,""))} <span class="meta">${esc(j.id)}</span></td><td>${esc(j.state.toLowerCase())}</td><td>${esc(j.elapsed)} / ${esc(j.limit)}</td><td>${esc(j.where)}</td></tr>`).join("")}</tbody></table></div></details>`;
+  else h+=`<div class="meta">No perception jobs in the queue.</div>`;
+  el.innerHTML=h;
+}
+live(); setInterval(live,60000);
 
 function table(e){
   return `<div class="scroll"><table><thead><tr>${e.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${
